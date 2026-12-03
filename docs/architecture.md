@@ -2,6 +2,9 @@
 
 React + TypeScript + Vite (SPA responsiva) no frontend; NestJS + TypeScript no backend, monólito modular. PostgreSQL relacional, Kysely + driver pg, SQL-first. pnpm workspace simples; Tailwind CSS, shadcn/ui, TanStack Query, React Hook Form, Zod. Roteamento SPA a definir em S01 (biblioteca adicional somente com aprovação). Contratos compartilhados para transporte, não exportar entidades de persistência como DTO. API HTTP, OpenAPI progressivo. Sem Next.js, ORM tradicional, microserviços, Nx/Turborepo ou Redis obrigatório.
 
+## Temas e apresentação
+CSS custom properties como fonte de tokens semânticos, integradas ao Tailwind e shadcn/ui; separar paleta de modo claro/escuro/system desde S01. Componentes não chumbam cores. Resolução de tema preparada para paletas institucionais futuras, sem banco/API/editor antecipados; validar dados e evitar vazamento de tema entre tenants. Contrato e critérios em [design.md](design.md).
+
 ## Limites
 Módulos surgem conforme necessidade: identidade, organização, acervo, distribuição, comunicação, administração e serviços transversais. Cada tabela tem proprietário; escrita por API/serviço do módulo proprietário; consultas cruzadas somente leitura e autorizadas. Evitar ciclos e abstrações genéricas prematuras. Regra de negócio no backend, integridade no banco, interface nunca decide segurança.
 

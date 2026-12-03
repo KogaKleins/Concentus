@@ -1,7 +1,7 @@
 # Produto e escopo
 
 ## Finalidade
-Centralizar organização de músicos, acervo, distribuição musical e comunicação. Um músico encontra sua partitura vigente sem procurar em conversas; um gestor prepara partes e acompanha faltantes. Mobile-first no consumo; desktop para operações complexas. Identidade visual única do produto, contexto da organização por nome/símbolo; sem white-label na V1.
+Centralizar organização de músicos, acervo, distribuição musical e comunicação. Um músico encontra sua partitura vigente sem procurar em conversas; um gestor prepara partes e acompanha faltantes. Mobile-first no consumo; desktop para operações complexas. Identidade estrutural única, contexto por nome/símbolo, direção instrumental e contemporânea (B). Claro/escuro/system desde S01; paletas desacopladas dos componentes e preparadas para personalização institucional futura. Editor e persistência de paletas por organização fora da V1 inicial; sem white-label completo.
 
 ## Escopo aprovado
 - Identidade: conta global, autenticação, recuperação, convites, vínculos independentes.

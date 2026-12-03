@@ -4,7 +4,7 @@
 
 ## Como começar no VS Code
 1. Integrar a baseline após revisão humana; atualizar checkout local da main. Ler AGENTS.md e este roteiro.
-2. Abrir sessão nova com o modelo indicado, branch própria e contrato específico em docs/sessions. Usar o prompt padrão abaixo. S01 inclui design: duas propostas e decisão humana antes de homologar; não adotar paleta/layout genéricos por omissão.
+2. Abrir sessão nova com o modelo indicado, branch própria e contrato específico em docs/sessions. Usar o prompt padrão abaixo. S01 inclui refinamento da direção B aprovada, claro/escuro/system e troca de paleta por tokens desde o início; aprovação humana dos valores finais e layouts antes de homologar.
 3. Agente lê contexto, planeja, prepara critérios/testes, implementa, verifica e entrega relatório. Para regras críticas, autor dos testes de aceite e revisor são sessões independentes; humano aprova critérios. Não autorizar produção.
 4. Revisar diff, resultados CI e evidências; corrigir achados na mesma sessão se localizado, em sessão diagnóstica se bloqueado. Humano integra PR e registra aceite. Não iniciar próximo contrato com bloqueante, verificação obrigatória ausente ou requisito pendente.
 5. Abrir nova conversa seguindo o próximo ID e modelo indicados no relatório. Não reutilizar conversas de outras sessões como fonte de verdade.

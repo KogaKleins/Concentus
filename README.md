@@ -9,7 +9,7 @@ Plataforma de gestão orquestral: organização musical, acervo, distribuição 
 - Agente: [AGENTS.md](AGENTS.md), depois o contrato da sessão indicado no roteiro.
 - Produto: [escopo](docs/product.md) e [domínio e autorização](docs/domain.md).
 - Engenharia: [arquitetura](docs/architecture.md), [segurança](docs/security.md), [desenvolvimento](docs/development.md), [testes](docs/testing.md).
-- Interface: [direção visual e aprovação](docs/design.md).
+- Interface: [direção visual B, temas e aprovação](docs/design.md).
 - [Índice dos contratos](docs/sessions/README.md).
 
 A primeira sessão é S01, com GPT-6.2 Sol Alto. Não há comandos de execução do aplicativo até a fundação ser implementada. Não iniciar S02 antes da homologação de S01.
