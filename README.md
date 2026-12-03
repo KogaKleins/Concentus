@@ -18,4 +18,4 @@ A especificação de julho foi substituída, não apagada do histórico: [baseli
 
 Nenhuma funcionalidade ou controle técnico é declarado implementado por esta documentação.
 
-Antes de iniciar S01, configure a proteção básica da `main` conforme [desenvolvimento](docs/development.md). Os critérios de entrega da versão 1.0 e checkpoints de decisão estão no [roteiro](docs/roadmap.md); política de demonstração, corpus, rastreabilidade, regressão visual e carga em [testes](docs/testing.md). As 16 sessões e cinco auditorias permanecem inalteradas.
+A proteção da `main` e o uso de PR são opcionais. Agentes podem integrar alterações verificadas diretamente na `main`, conforme [desenvolvimento](docs/development.md). Os critérios de entrega da versão 1.0 e checkpoints de decisão estão no [roteiro](docs/roadmap.md); política de demonstração, corpus, rastreabilidade, regressão visual e carga em [testes](docs/testing.md). As 16 sessões e cinco auditorias permanecem inalteradas.

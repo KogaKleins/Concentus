@@ -3,10 +3,10 @@
 16 sessões de implementação (S01–S16), cinco auditorias formais (R01–R05), total de 21 marcos planejados. Cada sessão é um pacote de trabalho, não um único commit nem garantia de caber em um contexto. Auditorias e revisões independentes adicionais de mudanças críticas são proporcionais à criticidade. Nenhuma sessão iniciada. A sequência abaixo é a ordem efetiva, incluindo auditorias intercaladas.
 
 ## Como começar no VS Code
-1. Integrar a baseline após revisão humana; configurar e verificar proteção básica da main antes de S01 conforme development.md (sem push direto/force push, PR obrigatório). Atualizar checkout local da main. Ler AGENTS.md e este roteiro. Em S02 adicionar checks reais obrigatórios; R01 confirma.
-2. Abrir sessão nova com o modelo indicado, branch própria e contrato específico em docs/sessions. Usar o prompt padrão abaixo. S01 inclui refinamento da direção B aprovada, claro/escuro/system e troca de paleta por tokens desde o início; aprovação humana dos valores finais e layouts antes de homologar.
+1. Atualizar checkout local da main. Ler AGENTS.md e este roteiro. Proteção da main e PR são opcionais; S02 configura CI para push e PR e R01 verifica as evidências.
+2. Abrir sessão nova com o modelo indicado, main ou branch própria e contrato específico em docs/sessions. Usar o prompt padrão abaixo. S01 inclui refinamento da direção B aprovada, claro/escuro/system e troca de paleta por tokens desde o início; aprovação humana dos valores finais e layouts antes de homologar.
 3. Agente lê contexto, planeja, prepara critérios/testes, implementa, verifica e entrega relatório. Para regras críticas, autor dos testes de aceite e revisor são sessões independentes; humano aprova critérios. Não autorizar produção.
-4. Revisar diff, resultados CI e evidências; corrigir achados na mesma sessão se localizado, em sessão diagnóstica se bloqueado. Humano integra PR e registra aceite. Não iniciar próximo contrato com bloqueante, verificação obrigatória ausente ou requisito pendente.
+4. Revisar diff, resultados CI e evidências; corrigir achados na mesma sessão se localizado, em sessão diagnóstica se bloqueado. Agente pode integrar na main após verificações e revisões aplicáveis; humano registra aceite da sessão. Não iniciar próximo contrato com bloqueante, verificação obrigatória ausente ou requisito pendente.
 5. Abrir nova conversa seguindo o próximo ID e modelo indicados no relatório. Não reutilizar conversas de outras sessões como fonte de verdade.
 
 ## Ordem e modelo exatos
@@ -45,10 +45,10 @@ Agrupar dúvidas estruturais no início da sessão afetada; humano decide, agent
 Três tentativas consecutivas sem progresso material na mesma falha: parar, evidenciar hipóteses e propor diagnóstico. Nova decisão estrutural, ampliação relevante de domínio, contradição ou contexto insuficiente: bloquear parte afetada, solicitar decisão e criar novo pacote somente com aprovação. Não dividir CRUDs relacionados sem motivo, nem fundir etapas de segurança distintas. Uma sessão pode gerar vários commits/PRs; aceite é por critérios, não por volume. Não avançar automaticamente.
 
 ## Prompt padrão (copiar no VS Code)
-> Execute a sessão [ID] do Concentus conforme docs/roadmap.md. Leia AGENTS.md, o contrato da sessão e referências. Verifique pré-requisitos, branch e estado do código. Defina critérios e testes antes de implementar; siga a separação de funções para tarefas críticas. Execute somente o escopo autorizado. Não altere requisitos, testes de aceite ou gates para ocultar falhas. Não faça merge nem deploy. Encerre com relatório verificável ou bloqueio. Informe expressamente o próximo ID, caminho e modelo recomendado; aguarde aprovação humana.
+> Execute a sessão [ID] do Concentus conforme docs/roadmap.md. Leia AGENTS.md, o contrato da sessão e referências. Verifique pré-requisitos, branch e estado do código. Defina critérios e testes antes de implementar; siga a separação de funções para tarefas críticas. Execute somente o escopo autorizado. Não altere requisitos, testes de aceite ou gates para ocultar falhas. Integre conforme development.md, sem force-push nem deploy. Encerre com relatório verificável ou bloqueio. Informe expressamente o próximo ID, caminho e modelo recomendado; aguarde aprovação humana.
 
 ## Estado e homologação
-Estados: planejada, em execução, bloqueada, pronta para revisão, homologada. O humano aprova transições de homologação; registrar no roteiro o PR/commit e evidências, sem duplicar relatório integral. O contrato indica critérios mínimos; detalhar progressivamente, sem modificar baseline por conta própria. Marcos semver são indicativos; 1.0 somente após R05 e aprovação humana. Revisões não substituem testes da própria sessão.
+Estados: planejada, em execução, bloqueada, pronta para revisão, homologada. O humano aprova transições de homologação; registrar no roteiro o commit/PR e evidências, sem duplicar relatório integral. O contrato indica critérios mínimos; detalhar progressivamente, sem modificar baseline por conta própria. Marcos semver são indicativos; 1.0 somente após R05 e aprovação humana. Revisões não substituem testes da própria sessão.
 
 ## Definition of Done — versão 1.0
 R05 só recomenda lançamento quando:

@@ -1,6 +1,7 @@
 # Changelog
 
 ## [Unreleased] — 2026-12-03
+- Governança simplificada por decisão do responsável: PR e proteção da main opcionais; integração direta pelos agentes permitida após verificações e revisões aplicáveis. Mantidos homologação humana, testes, segurança e auditorias. Ausência de ruleset não bloqueia S01.
 - Ajustes da simulação de execução: autonomia técnica delimitada, proteção da main antes de S01, critérios atômicos, demonstração e corpus progressivos, inspeção e regressão visual, carga e Definition of Done.
 - Dependências de públicos, versões, jobs/eventos e notificações alinhadas; experiência operacional básica e checkpoints de decisão incorporados às sessões existentes.
 
