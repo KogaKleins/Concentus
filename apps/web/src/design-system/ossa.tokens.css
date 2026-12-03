@@ -1,0 +1,57 @@
+/* OSSA — adicionar após as declarações de presets existentes, sem alterar Concentus/Alto. */
+:root[data-palette='ossa'] {
+  --palette-background: #F5F1E8;
+  --palette-surface: #FFFCF5;
+  --palette-foreground: #24211C;
+  --palette-muted: #665D4C;
+  --palette-subtle: #ECE5D7;
+  --palette-border: #D5C9B4;
+  --palette-control: #887A63;
+  --palette-primary: #85601E;
+  --palette-on-primary: #FFFFFF;
+  --palette-accent: #79551A;
+  --palette-accent-wash: #EFE3C9;
+  --palette-focus: #85601E;
+  --palette-success: #37634B;
+  --palette-warning: #79501A;
+  --palette-warning-wash: #F7EBD7;
+  --palette-danger: #983747;
+  --palette-paper: #FFFDF6;
+  --palette-ink: #20272A;
+  --palette-inverse: #111112;
+  --palette-on-inverse: #F4F0E6;
+  --palette-inverse-muted: #C8BEA6;
+  --palette-inverse-line: #887A63;
+  --palette-inverse-accent: #C9A35A;
+  --palette-motif: #E4D4B5;
+  --palette-shadow: #24211C19;
+}
+
+:root[data-palette='ossa'][data-mode='dark'] {
+  --palette-background: #0F0F10;
+  --palette-surface: #1A1A1C;
+  --palette-foreground: #F4F0E6;
+  --palette-muted: #C8BEA6;
+  --palette-subtle: #242426;
+  --palette-border: #494337;
+  --palette-control: #93846B;
+  --palette-primary: #C9A35A;
+  --palette-on-primary: #171410;
+  --palette-accent: #D6B779;
+  --palette-accent-wash: #34291A;
+  --palette-focus: #E1C58C;
+  --palette-success: #A5D9BD;
+  --palette-warning: #F1CC94;
+  --palette-warning-wash: #4A3927;
+  --palette-danger: #FFB4BD;
+  --palette-paper: #FFFDF6;
+  --palette-ink: #20272A;
+  --palette-inverse: #111112;
+  --palette-on-inverse: #F4F0E6;
+  --palette-inverse-muted: #C8BEA6;
+  --palette-inverse-line: #93846B;
+  --palette-inverse-accent: #C9A35A;
+  --palette-motif: #42341D;
+  --palette-shadow: #00000049;
+}
+
