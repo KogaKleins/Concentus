@@ -2,8 +2,9 @@ import '@fontsource-variable/instrument-sans/wght.css';
 import '@fontsource/instrument-serif/latin-400.css';
 import '@fontsource/instrument-serif/latin-400-italic.css';
 import './styles.css';
-import { ArrowRight, AudioLines } from 'lucide-react';
-import { StrictMode } from 'react';
+import { ArrowRight } from 'lucide-react';
+import symbolDark from './design-system/brand/simbolo-escuro.svg?url';
+import { StrictMode, Suspense, lazy } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   AppearanceControl,
@@ -14,6 +15,8 @@ import { Demo } from './demo/Demo';
 import { organizationId } from './demo/fixtures';
 import { useLocation, usePageFocus } from './routes';
 import { Brand, RouteLink } from './ui';
+
+const DesignLab = import.meta.env.DEV ? lazy(() => import('./design-system/DesignLab')) : null;
 
 function Foundation({
   missing,
@@ -40,9 +43,10 @@ function Foundation({
             {missing ? 'Voltar ao início' : 'Explorar protótipos'}
             <ArrowRight size={17} aria-hidden="true" />
           </RouteLink>
+          {import.meta.env.DEV && !missing && <p><RouteLink href="/design-lab">Abrir Design Lab</RouteLink></p>}
         </div>
         <div className="foundation-mark" aria-hidden="true">
-          <AudioLines strokeWidth={1} />
+          <img src={symbolDark} alt="" />
         </div>
       </main>
     </div>
@@ -54,16 +58,19 @@ function App() {
   const appearance = useAppearance();
   const url = new URL(location, window.location.origin);
   const path = url.pathname.replace(/\/+$/, '') || '/';
+  const lab = import.meta.env.DEV && path === '/design-lab';
   const demo = path === '/demo' || path.startsWith('/demo/');
   const organizationKey = organizationId(url.searchParams.get('orquestra') ?? '');
-  usePageFocus(location, demo ? 'Protótipos S01 · Concentus' : 'Concentus');
+  usePageFocus(location, lab ? 'Design Lab · Concentus' : demo ? 'Protótipos S01 · Concentus' : 'Concentus');
 
   return (
     <>
       <a href="#conteudo" className="skip-link">
         Ir ao conteúdo
       </a>
-      {demo ? (
+      {lab && DesignLab ? (
+        <Suspense fallback={<main id="conteudo" tabIndex={-1}>Carregando catálogo…</main>}><DesignLab appearance={appearance} /></Suspense>
+      ) : demo ? (
         <Demo
           key={organizationKey}
           path={path}

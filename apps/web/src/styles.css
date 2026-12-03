@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './appearance/tokens.css';
+@import './design-system/ossa.tokens.css';
 
 @custom-variant dark (&:where([data-mode='dark'], [data-mode='dark'] *));
 
@@ -758,3 +759,12 @@ th a:hover {
     font-size: 0.82rem;
   }
 }
+
+/* Approved vector mark: choose by surface, not organization palette. */
+.brand-art { display: inline-flex; min-width: 0; }
+.brand-logo { display: block; width: 10rem; max-width: 100%; height: auto; }
+.brand-logo--dark { display: none; }
+:root[data-mode='dark'] .brand-logo--light, .brand-art--dark-surface .brand-logo--light { display: none; }
+:root[data-mode='dark'] .brand-logo--dark, .brand-art--dark-surface .brand-logo--dark { display: block; }
+.foundation-mark img { width: 56%; height: auto; }
+@media (max-width: 600px) { .brand-logo { width: 8rem; } }

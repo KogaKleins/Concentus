@@ -14,6 +14,7 @@ test('FND-001.8 — preferências explícitas e fallback para sistema', () => {
 test('FND-001.11 — preset válido e fallback sem carregar estilos de outro contexto', () => {
   assert.equal(resolvePalette('concentus'), 'concentus');
   assert.equal(resolvePalette('alto'), 'alto');
+  assert.equal(resolvePalette('ossa'), 'ossa');
   for (const value of [
     undefined,
     'inexistente',

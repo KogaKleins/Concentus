@@ -15,3 +15,5 @@
 - Documentação anterior substituída na árvore ativa; histórico integral preservado no commit [715c814](https://github.com/KogaKleins/Concentus/tree/715c814fd5957771db3b9f5bda8603eb1488e444).
 
 A baseline documental de 2026-12-02 não publicou uma release. [Changelog histórico](https://github.com/KogaKleins/Concentus/blob/715c814fd5957771db3b9f5bda8603eb1488e444/CHANGELOG.md).
+
+- Complemento visual: marca vetorial própria, favicon, paleta OSSA, 24 ícones musicais, componentes reutilizáveis e Design Lab dev-only. Validação completa do monorepo pendente antes da integração.

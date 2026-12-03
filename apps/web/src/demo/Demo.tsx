@@ -1,17 +1,13 @@
 import {
   ArrowLeft,
   ArrowRight,
-  Bell,
   BookOpen,
   CalendarDays,
   ChevronDown,
   ChevronsUpDown,
   CircleCheck,
   Clock3,
-  FileMusic,
-  LibraryBig,
   LogIn,
-  Music2,
   Search,
   SlidersHorizontal,
   UsersRound,
@@ -28,38 +24,19 @@ import {
   type DemoWork,
 } from './fixtures';
 import { Score } from './Score';
+import { MusicalIcon } from '../design-system/MusicalIcon';
+import { Button, PageHeading, Status } from '../design-system/components';
 
 const sections = [
-  { label: 'Repertório', href: '/demo/repertorio', icon: Music2 },
-  { label: 'Acervo', href: '/demo/acervo', icon: LibraryBig },
-  { label: 'Comunicados', href: '/demo/comunicados', icon: Bell },
-  { label: 'Acesso', href: '/demo/acesso', icon: LogIn },
+  { label: 'Repertório', href: '/demo/repertorio', icon: 'repertoire' as const },
+  { label: 'Acervo', href: '/demo/acervo', icon: 'library' as const },
+  { label: 'Comunicados', href: '/demo/comunicados', icon: 'communication' as const },
+  { label: 'Acesso', href: '/demo/acesso', icon: null },
 ];
 
 function State({ state }: { state: DemoWork['state'] }) {
-  const tone =
-    state === 'Disponível' ? 'available' : state === 'Em preparação' ? 'pending' : 'draft';
-  return <span className={`state ${tone}`}>{state}</span>;
-}
-
-function PageHeading({
-  title,
-  subtitle,
-  children,
-}: {
-  title: string;
-  subtitle: string;
-  children?: React.ReactNode;
-}) {
-  return (
-    <div className="page-heading">
-      <div>
-        <h1>{title}</h1>
-        <p>{subtitle}</p>
-      </div>
-      {children}
-    </div>
-  );
+  const tone = state === 'Disponível' ? 'success' : state === 'Em preparação' ? 'warning' : 'neutral';
+  return <Status tone={tone}>{state}</Status>;
 }
 
 function Repertoire({
@@ -103,7 +80,7 @@ function Repertoire({
               <li key={work.code}>
                 <RouteLink href={`/demo/obra/${work.code}${suffix}`}>
                   <span className="tile-icon">
-                    <FileMusic size={21} aria-hidden="true" />
+                    <MusicalIcon name="score" size={21} />
                   </span>
                   <span className="work-title">
                     <strong>{work.title}</strong>
@@ -184,7 +161,7 @@ function Catalog({
                   <th scope="row">
                     <RouteLink href={`/demo/obra/${work.code}${suffix}`}>
                       <span className="tile-icon">
-                        <FileMusic size={19} aria-hidden="true" />
+                        <MusicalIcon name="work" size={19} />
                       </span>
                       <span className="work-title">
                         <strong>{work.title}</strong>
@@ -223,7 +200,7 @@ function Work({ work, suffix }: { work: DemoWork; suffix: string }) {
       <section className="viewer" aria-label="Visualizador de partitura">
         <div className="viewer-toolbar">
           <span>
-            <FileMusic size={17} aria-hidden="true" /> {work.instrument} · 1 página
+            <MusicalIcon name="parts" size={17} /> {work.instrument} · 1 página
           </span>
           <label className="field">
             <span className="sr-only">Zoom da partitura</span>
@@ -254,7 +231,7 @@ function Communications({ organization }: { organization: DemoOrganization }) {
       <div className="communications">
         <article>
           <span className="message-label">
-            <Bell size={16} aria-hidden="true" /> Comunicado
+            <MusicalIcon name="communication" size={16} /> Comunicado
           </span>
           <h2>Ensaio geral de {organization.program}</h2>
           <p>Traga a parte do programa e chegue com antecedência para a montagem do palco.</p>
@@ -303,9 +280,7 @@ function Access({ organization }: { organization: DemoOrganization }) {
             <label>
               Senha <input type="password" />
             </label>
-            <button className="button" type="button">
-              Entrar
-            </button>
+            <Button type="button">Entrar</Button>
           </fieldset>
         </section>
         <section className="profiles" aria-labelledby="demo-profiles">
@@ -365,7 +340,7 @@ export function Demo({
   return (
     <div className="demo-shell">
       <aside className="sidebar" aria-label="Menu do protótipo">
-        <Brand />
+        <Brand darkSurface />
         <label className="organization-control">
           <span className="organization-icon" aria-hidden="true">
             {organization.initials}
@@ -390,7 +365,7 @@ export function Demo({
               href={href + suffix}
               aria-current={active === href ? 'page' : undefined}
             >
-              <Icon size={19} strokeWidth={1.75} aria-hidden="true" />
+              {Icon ? <MusicalIcon name={Icon} size={19} /> : <LogIn size={19} strokeWidth={1.75} aria-hidden="true" />}
               <span>{label}</span>
             </RouteLink>
           ))}
@@ -414,6 +389,7 @@ export function Demo({
                 <option value="">Paleta da orquestra</option>
                 <option value="concentus">Concentus</option>
                 <option value="alto">Alto</option>
+                <option value="ossa">OSSA</option>
               </select>
               <ChevronDown size={13} aria-hidden="true" />
             </label>

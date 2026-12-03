@@ -27,3 +27,6 @@ Revisão: R01 independente obrigatório; Sol Extra.
 Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Integre diretamente na main ou por branch/PR conforme development.md, após verificações e revisões exigidas; humano homologa a sessão.
 Próxima sessão (somente após homologação): **R01 — Auditoria da fundação**; modelo **GPT-6.2 Sol Extra**; [contrato](R01-foundation-review.md).
 Se bloqueado, declarar bloqueio e recomendar esforço adequado para investigação, sem avançar.
+
+## Verificação do complemento visual
+Antes de S03, verificar o Design System 1.0 aprovado conforme docs/design.md: marca, favicon, preset OSSA, 24 SVGs, sprite, componentes e Design Lab exclusivo de desenvolvimento. Preservar trabalho S02 e S01 homologada. Executar build/typecheck/test, teste do sprite e fallback, navegador nos três presets e ambos modos; confirmar que catálogo dev não entra no bundle de produção. Revisar capturas e fidelidade dos vetores com humano; registrar resultados reais. R01 audita a integração; sem nova sessão principal.

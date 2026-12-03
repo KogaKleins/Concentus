@@ -82,3 +82,6 @@ A proteção da `main` e o uso de PR são opcionais. Agentes podem integrar
 alterações verificadas diretamente na `main`, conforme a
 [política de desenvolvimento](docs/development.md). A S02 começa após a
 homologação humana da S01.
+
+## Design Lab
+No servidor de desenvolvimento, abra <http://127.0.0.1:5173/design-lab>. Catálogo interno de marca, 24 ícones, tokens, componentes e paletas Concentus, Alto e OSSA; não destinado à produção. Consulte [regras do Design System](docs/design.md). A integração visual deve ser verificada no checkout antes de S03.
