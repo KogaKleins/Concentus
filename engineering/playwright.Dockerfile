@@ -6,14 +6,18 @@ WORKDIR /opt/concentus
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
     HOME=/tmp
 
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-COPY apps/api/package.json apps/api/package.json
-COPY apps/web/package.json apps/web/package.json
-RUN corepack enable pnpm && pnpm install --frozen-lockfile
+ARG TEST_UID=1000
+ARG TEST_GID=1000
+RUN corepack enable pnpm && chown "${TEST_UID}:${TEST_GID}" /opt/concentus
+USER ${TEST_UID}:${TEST_GID}
+COPY --chown=${TEST_UID}:${TEST_GID} package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY --chown=${TEST_UID}:${TEST_GID} apps/api/package.json apps/api/package.json
+COPY --chown=${TEST_UID}:${TEST_GID} apps/web/package.json apps/web/package.json
+RUN pnpm install --frozen-lockfile
 
-COPY tsconfig.base.json playwright.config.mts ./
-COPY apps/ apps/
-COPY tests/e2e/ tests/e2e/
+COPY --chown=${TEST_UID}:${TEST_GID} tsconfig.base.json playwright.config.mts ./
+COPY --chown=${TEST_UID}:${TEST_GID} apps/ apps/
+COPY --chown=${TEST_UID}:${TEST_GID} tests/e2e/ tests/e2e/
 RUN pnpm build
 
 ENTRYPOINT ["pnpm", "exec", "playwright", "test"]
