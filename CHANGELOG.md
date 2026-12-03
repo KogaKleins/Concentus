@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased] — 2026-12-03
+- Fundação S01 com workspace pnpm, SPA React/Vite, health HTTP em NestJS e Compose local de PostgreSQL.
+- Galeria sintética da direção B com temas Claro, Escuro e Sistema e dois presets de cor e aprovação visual registrada.
 - Governança simplificada por decisão do responsável: PR e proteção da main opcionais; integração direta pelos agentes permitida após verificações e revisões aplicáveis. Mantidos homologação humana, testes, segurança e auditorias. Ausência de ruleset não bloqueia S01.
 - Ajustes da simulação de execução: autonomia técnica delimitada, proteção da main antes de S01, critérios atômicos, demonstração e corpus progressivos, inspeção e regressão visual, carga e Definition of Done.
 - Dependências de públicos, versões, jobs/eventos e notificações alinhadas; experiência operacional básica e checkpoints de decisão incorporados às sessões existentes.
@@ -12,4 +14,4 @@
 - Direção visual B (instrumental e contemporânea) aprovada como base; paleta/layout finais em S01. Claro/escuro/system e tokens centralizados desde S01; preparação para paletas institucionais futuras, sem editor ou persistência prematuros.
 - Documentação anterior substituída na árvore ativa; histórico integral preservado no commit [715c814](https://github.com/KogaKleins/Concentus/tree/715c814fd5957771db3b9f5bda8603eb1488e444).
 
-Nenhuma release, implementação ou teste de software concluído nesta revisão. [Changelog histórico](https://github.com/KogaKleins/Concentus/blob/715c814fd5957771db3b9f5bda8603eb1488e444/CHANGELOG.md).
+A baseline documental de 2026-12-02 não publicou uma release. [Changelog histórico](https://github.com/KogaKleins/Concentus/blob/715c814fd5957771db3b9f5bda8603eb1488e444/CHANGELOG.md).

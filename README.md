@@ -1,21 +1,84 @@
 # Concentus
 
-Plataforma de gestão orquestral: organização musical, acervo, distribuição personalizada e comunicação institucional. Orquestras são o público principal; outras formações podem utilizar o domínio sem personalizações prematuras.
+Plataforma de gestão orquestral para organização musical, acervo, distribuição
+personalizada e comunicação institucional. Orquestras são o público principal.
+Outras formações podem usar o mesmo domínio.
 
-**Estado:** baseline de planejamento consolidada em 02/12/2026; implementação ainda não iniciada.
+A fundação S01 inclui uma página inicial que liga para a galeria de
+protótipos da direção B, com dados fictícios.
 
-## Comece aqui
-- Desenvolvedor humano: [roteiro completo e modelos recomendados](docs/roadmap.md).
-- Agente: [AGENTS.md](AGENTS.md), depois o contrato da sessão indicado no roteiro.
-- Produto: [escopo](docs/product.md) e [domínio e autorização](docs/domain.md).
-- Engenharia: [arquitetura](docs/architecture.md), [segurança](docs/security.md), [desenvolvimento](docs/development.md), [testes](docs/testing.md).
-- Interface: [direção visual B, temas e aprovação](docs/design.md).
-- [Índice dos contratos](docs/sessions/README.md).
+## Executar localmente
 
-A primeira sessão é S01, com GPT-6.2 Sol Alto. Não há comandos de execução do aplicativo até a fundação ser implementada. Não iniciar S02 antes da homologação de S01.
+Pré-requisitos de referência: Node.js **24.23.0** (LTS), pnpm **11.29.0**
+definido em `packageManager` e Docker com plugin Compose para o PostgreSQL.
+Com Corepack disponível, ative o pnpm com `corepack enable pnpm`.
 
-A especificação de julho foi substituída, não apagada do histórico: [baseline histórica imutável](https://github.com/KogaKleins/Concentus/tree/715c814fd5957771db3b9f5bda8603eb1488e444). Ela serve como referência, não como requisito vigente. Os PDFs de exemplo são preservados; não são dados de produção nem autorização para redistribuir obras.
+```bash
+pnpm install --frozen-lockfile
+cp .env.example .env
+```
 
-Nenhuma funcionalidade ou controle técnico é declarado implementado por esta documentação.
+Preencha `POSTGRES_PASSWORD` no `.env` com uma senha local descartável.
+A porta do PostgreSQL é 5432 em loopback. Use `POSTGRES_PORT` para escolher
+outra quando necessário.
 
-A proteção da `main` e o uso de PR são opcionais. Agentes podem integrar alterações verificadas diretamente na `main`, conforme [desenvolvimento](docs/development.md). Os critérios de entrega da versão 1.0 e checkpoints de decisão estão no [roteiro](docs/roadmap.md); política de demonstração, corpus, rastreabilidade, regressão visual e carga em [testes](docs/testing.md). As 16 sessões e cinco auditorias permanecem inalteradas.
+```bash
+docker compose up -d --wait
+docker compose ps
+pnpm dev
+```
+
+- Web em <http://127.0.0.1:5173>.
+- API em <http://127.0.0.1:3000/api/health>. A mesma rota está disponível pela origem do Vite.
+- Galeria em <http://127.0.0.1:5173/demo>. A API e a galeria são executáveis sem o banco nesta sessão.
+- Para recarregar uma alteração no backend, reinicie `pnpm dev`.
+- `docker compose stop` interrompe o PostgreSQL e preserva o volume local.
+
+A verificação de vida retorna `{"status":"ok"}`. Para verificar a prontidão
+do PostgreSQL após o Compose informar o estado `healthy`:
+
+```bash
+docker compose exec -T postgres psql -U concentus_local -d concentus_dev -tAc 'SELECT 1'
+```
+
+## Verificações da fundação
+
+```bash
+pnpm typecheck
+pnpm build
+pnpm test
+```
+
+O smoke inicia os processos do build nas portas locais 3000 e 4173.
+Encerre `pnpm dev` antes de executá-lo. As verificações adicionais de
+engenharia são previstas na [S02](docs/sessions/S02-engineering.md).
+
+## Galeria de protótipos
+
+As fixtures versionadas da S01 ficam em
+[`apps/web/src/demo/fixtures.ts`](apps/web/src/demo/fixtures.ts).
+Aurora e Horizonte têm perfis fictícios ativos e inativos e catálogos distintos.
+A galeria usa essas fixtures diretamente. A notação da partitura é sintética,
+gerada em código. Os campos de entrada ilustram o login em estado desabilitado.
+
+Em qualquer tela, use **Aparência** para escolher Claro, Escuro ou Sistema.
+Na galeria, o seletor **Paleta de demonstração** permite aplicar Concentus ou
+Alto ao mesmo layout. **Paleta da orquestra** segue o exemplo do contexto ativo
+(Concentus para Aurora e Alto para Horizonte). A escolha de aparência fica neste
+navegador. A prévia de paleta reinicia ao trocar de orquestra.
+
+## Documentação
+
+- [Instruções para agentes](AGENTS.md).
+- [Roteiro e modelos recomendados](docs/roadmap.md) e [índice dos contratos](docs/sessions/README.md).
+- [Contrato da S01](docs/sessions/S01-foundation.md), [critérios e cenários](docs/sessions/S01-criteria.md) e [identidade visual aprovada](docs/sessions/S01-design-proposal.md).
+- [Produto](docs/product.md), [domínio](docs/domain.md), [arquitetura](docs/architecture.md), [segurança](docs/security.md), [desenvolvimento](docs/development.md), [testes](docs/testing.md) e [direção visual B](docs/design.md).
+- [Baseline histórica de julho](https://github.com/KogaKleins/Concentus/tree/715c814fd5957771db3b9f5bda8603eb1488e444).
+
+Os PDFs de `exemplo/` são preservados e ficam fora da demonstração.
+A presença no repositório não autoriza redistribuição.
+
+A proteção da `main` e o uso de PR são opcionais. Agentes podem integrar
+alterações verificadas diretamente na `main`, conforme a
+[política de desenvolvimento](docs/development.md). A S02 começa após a
+homologação humana da S01.

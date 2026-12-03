@@ -33,3 +33,6 @@ coverage/
 
 # Local Codex/agent state
 .codex/
+
+# Evidências locais de execução
+artifacts/

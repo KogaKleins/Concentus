@@ -1,6 +1,6 @@
 # Design do Concentus — direção B aprovada como base
 
-Direção **Instrumental e contemporânea**, escolhida pelo responsável em 02/12/2026: acervo profissional, precisão, discrição e legibilidade, sem estética genérica de IA. Paletas finais, tipografia, marca e layouts ainda precisam de aprovação em S01. Não reabrir a escolha entre A e B; apresentar refinamentos coerentes com B. Fundação técnica pode avançar em paralelo, mas interfaces definitivas dependem do aceite visual.
+Direção **Instrumental e contemporânea**, escolhida pelo responsável em 02/12/2026: acervo profissional, precisão, discrição e legibilidade, sem estética genérica de IA. O refinamento visual da S01 foi aprovado em 03/12/2026, conforme o [registro de aceite](sessions/S01-design-proposal.md).
 
 ## Experiência
 Mobile-first para músicos, desktop para gestão. Identidade e componentes comuns a todas as organizações, contexto por nome/símbolo e imagens em espaços controlados. Partitura protagonista; hierarquia tipográfica, espaçamento com respiros, alinhamento, densidade adequada, estados claros. Evitar gradientes gratuitos, excesso de cards, sombras, ícones decorativos, arredondamentos exagerados, métricas sem finalidade e aparência padrão do framework. Interface inicial em português; WCAG 2.2 AA como meta.
@@ -18,4 +18,4 @@ Apresentar uma proposta refinada da direção B, com variantes claras/escuras e,
 
 Toda alteração visual exige execução real, interação, inspeção de capturas e acessibilidade nos tamanhos de referência e ambos os modos (docs/testing.md). S01 mantém protótipos explicitamente separados do produto real; sem botões fictícios apresentados como funcionais. S02 estabelece regressão visual com baseline aprovado; atualizar apenas com diff e aceite humano. Revisar respiros, alinhamento, overflow, densidade, tipografia, foco, estados e legibilidade da partitura.
 
-Após aceite, referenciar neste documento os arquivos de tokens e componentes (não duplicar valores). Cada sessão implementa e testa ambos os modos desde sua primeira tela. S15 revisa consistência e acessibilidade, não introduz dark pela primeira vez.
+As referências aprovadas estão nos [tokens semânticos](../apps/web/src/appearance/tokens.css), nos [componentes da galeria](../apps/web/src/demo/Demo.tsx) e no [seletor de aparência](../apps/web/src/appearance/AppearanceControl.tsx). Cada sessão implementa e testa ambos os modos desde sua primeira tela. S15 revisa consistência e acessibilidade, não introduz dark pela primeira vez.
