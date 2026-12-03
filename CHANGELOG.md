@@ -19,3 +19,5 @@ A baseline documental de 2026-12-02 não publicou uma release. [Changelog histó
 - Complemento visual: marca vetorial própria, favicon, paleta OSSA, 24 ícones musicais, componentes reutilizáveis e Design Lab dev-only. Validação completa do monorepo pendente antes da integração.
 
 - Consolidação S01-CV: escalas e dimensões compartilhadas, densidade, componentes com variantes e estados, catálogo React de dez capítulos, critérios VIS atômicos e gate de homologação antes de S02. Build e interação integral pendentes no ambiente real.
+
+- Preparação da S02: política de higiene e retenção, delegação limitada de subagentes, revalidação focal e critérios ENG-002 para auditoria estrutural e limpeza segura. Ferramentas ainda não implementadas.
