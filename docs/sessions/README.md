@@ -1,8 +1,9 @@
 # Contratos de execução
 
-Leia o [roteiro oficial](../roadmap.md) antes de escolher um contrato. Cada arquivo define escopo, exclusões, requisitos, critérios, testes, modelo e transição. A ordem inclui as auditorias; os IDs não são ordem alfabética. Nenhuma sessão foi executada nesta baseline.
+Leia o [roteiro oficial](../roadmap.md) antes de escolher um contrato. Cada arquivo define escopo, exclusões, requisitos, critérios, testes, modelo e transição. A ordem inclui as auditorias; os IDs não são ordem alfabética. A S01 está homologada; consulte o roadmap para o estado vigente.
 
 - [S01 — Fundação técnica e direção visual](S01-foundation.md) — GPT-6.2 Sol Alto
+  - [S01-CV — Complemento visual anterior à S02](S01-CV-design-system.md) — GPT-6.2 Sol Alto; revisão Sol Extra
 - [S02 — Engenharia, testes e qualidade](S02-engineering.md) — GPT-6.2 Sol Alto
 - [R01 — Auditoria da fundação](R01-foundation-review.md) — GPT-6.2 Sol Extra
 - [S03 — Identidade e autenticação](S03-identity.md) — GPT-6.2 Sol Extra

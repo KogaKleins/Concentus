@@ -2,7 +2,7 @@
 
 Status inicial: planejada. Marco: 0.1.0.
 Modelo recomendado: **GPT-6.2 Sol Alto**.
-Pré-requisito: [S01 — Fundação técnica e direção visual](S01-foundation.md) homologada.
+Pré-requisito: [S01 — Fundação técnica e direção visual](S01-foundation.md) homologada e [S01-CV — Consolidação do Design System](S01-CV-design-system.md) homologado e integrado.
 
 ## Instruções e escopo
 Leia ../../AGENTS.md, ../roadmap.md e as referências abaixo. Critérios são mínimos e vinculantes; concretize detalhes técnicos da entrega sem alterar regras aprovadas. Para ambiguidades de negócio/segurança, obtenha decisão humana antes de implementar a parte afetada. Atualize critérios específicos e IDs somente com aprovação. Não iniciar a próxima sessão sem homologação humana. Consulte docs/testing.md para critérios negativos aplicáveis, e não simule controles.
@@ -28,5 +28,5 @@ Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Int
 Próxima sessão (somente após homologação): **R01 — Auditoria da fundação**; modelo **GPT-6.2 Sol Extra**; [contrato](R01-foundation-review.md).
 Se bloqueado, declarar bloqueio e recomendar esforço adequado para investigação, sem avançar.
 
-## Verificação do complemento visual
-Antes de S03, verificar o Design System 1.0 aprovado conforme docs/design.md: marca, favicon, preset OSSA, 24 SVGs, sprite, componentes e Design Lab exclusivo de desenvolvimento. Preservar trabalho S02 e S01 homologada. Executar build/typecheck/test, teste do sprite e fallback, navegador nos três presets e ambos modos; confirmar que catálogo dev não entra no bundle de produção. Revisar capturas e fidelidade dos vetores com humano; registrar resultados reais. R01 audita a integração; sem nova sessão principal.
+## Baseline visual
+S01-CV deve estar homologado antes desta sessão. Usar seus critérios atômicos, evidências e capturas aprovadas como entrada para configurar CI, catálogo e regressão visual Playwright. Preservar marca, iconografia, tokens e componentes; não recriar a identidade. Incluir as três paletas e os dois modos, foco/teclado, dispositivos de referência, ausência do Lab na produção e testes negativos de atualização indevida de snapshots. R01 audita o conjunto.

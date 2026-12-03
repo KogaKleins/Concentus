@@ -17,3 +17,5 @@
 A baseline documental de 2026-12-02 não publicou uma release. [Changelog histórico](https://github.com/KogaKleins/Concentus/blob/715c814fd5957771db3b9f5bda8603eb1488e444/CHANGELOG.md).
 
 - Complemento visual: marca vetorial própria, favicon, paleta OSSA, 24 ícones musicais, componentes reutilizáveis e Design Lab dev-only. Validação completa do monorepo pendente antes da integração.
+
+- Consolidação S01-CV: escalas e dimensões compartilhadas, densidade, componentes com variantes e estados, catálogo React de dez capítulos, critérios VIS atômicos e gate de homologação antes de S02. Build e interação integral pendentes no ambiente real.

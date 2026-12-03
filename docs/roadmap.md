@@ -9,6 +9,9 @@
 4. Revisar diff, resultados CI e evidências; corrigir achados na mesma sessão se localizado, em sessão diagnóstica se bloqueado. Agente pode integrar na main após verificações e revisões aplicáveis; humano registra aceite da sessão. Não iniciar próximo contrato com bloqueante, verificação obrigatória ausente ou requisito pendente.
 5. Abrir nova conversa seguindo o próximo ID e modelo indicados no relatório. Não reutilizar conversas de outras sessões como fonte de verdade.
 
+## Checkpoint visual anterior à S02
+A S01 permanece homologada. O [complemento S01-CV](sessions/S01-CV-design-system.md), aprovado para execução, consolida a identidade, os tokens, componentes e Design Lab antes da S02. Estado inicial: em implementação e validação; não iniciar S02 até homologação humana e integração do complemento. Modelo de implementação/validação: GPT-6.2 Sol Alto; revisão independente: GPT-6.2 Sol Extra. Não conta como sessão principal adicional.
+
 ## Ordem e modelo exatos
 
 | ID | Marco | Objetivo | Modelo recomendado | Estado |

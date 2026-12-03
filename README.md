@@ -62,8 +62,7 @@ A galeria usa essas fixtures diretamente. A notação da partitura é sintética
 gerada em código. Os campos de entrada ilustram o login em estado desabilitado.
 
 Em qualquer tela, use **Aparência** para escolher Claro, Escuro ou Sistema.
-Na galeria, o seletor **Paleta de demonstração** permite aplicar Concentus ou
-Alto ao mesmo layout. **Paleta da orquestra** segue o exemplo do contexto ativo
+Na galeria, o seletor **Paleta de demonstração** permite aplicar Concentus, Alto ou OSSA ao mesmo layout. **Paleta da orquestra** segue o exemplo do contexto ativo
 (Concentus para Aurora e Alto para Horizonte). A escolha de aparência fica neste
 navegador. A prévia de paleta reinicia ao trocar de orquestra.
 
@@ -81,7 +80,7 @@ A presença no repositório não autoriza redistribuição.
 A proteção da `main` e o uso de PR são opcionais. Agentes podem integrar
 alterações verificadas diretamente na `main`, conforme a
 [política de desenvolvimento](docs/development.md). A S02 começa após a
-homologação humana da S01.
+homologação humana da S01 e do complemento S01-CV.
 
 ## Design Lab
-No servidor de desenvolvimento, abra <http://127.0.0.1:5173/design-lab>. Catálogo interno de marca, 24 ícones, tokens, componentes e paletas Concentus, Alto e OSSA; não destinado à produção. Consulte [regras do Design System](docs/design.md). A integração visual deve ser verificada no checkout antes de S03.
+No servidor de desenvolvimento, abra <http://127.0.0.1:5173/design-lab>. Catálogo interno de marca, 24 ícones, tokens, componentes e paletas Concentus, Alto e OSSA; não destinado à produção. Consulte [regras do Design System](docs/design.md). O catálogo possui dez capítulos e controles de densidade, tema, paleta e tamanho dos ícones. A integração visual deve ser verificada e homologada antes de S02, conforme [S01-CV](docs/sessions/S01-CV-design-system.md).
