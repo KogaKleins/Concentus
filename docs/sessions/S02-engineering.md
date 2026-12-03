@@ -1,6 +1,7 @@
 # S02 — Engenharia, testes e qualidade
 
-Status inicial: planejada. Marco: 0.1.0.
+Status: homologada integralmente em 03/12/2026. Marco: 0.1.0.
+[Registro de homologação e evidências](../roadmap.md#homologação-da-s02).
 Modelo recomendado: **GPT-6.2 Sol Alto**.
 Pré-requisito: [S01 — Fundação técnica e direção visual](S01-foundation.md) homologada e [S01-CV — Consolidação do Design System](S01-CV-design-system.md) homologado e integrado.
 

@@ -10,14 +10,14 @@
 5. Abrir nova conversa seguindo o próximo ID e modelo indicados no relatório. Não reutilizar conversas de outras sessões como fonte de verdade.
 
 ## Checkpoint visual anterior à S02
-A S01 permanece homologada. O [complemento S01-CV](sessions/S01-CV-design-system.md) consolida a identidade, os tokens, os componentes e o Design Lab. É um checkpoint da S01. A S02 segue planejada.
+A S01 permanece homologada. O [complemento S01-CV](sessions/S01-CV-design-system.md) consolida a identidade, os tokens, os componentes e o Design Lab e serviu de referência para a S02.
 
 ## Ordem e modelo exatos
 
 | ID | Marco | Objetivo | Modelo recomendado | Estado |
 |---|---|---|---|---|
 | [S01](sessions/S01-foundation.md) | 0.1.0 | Fundação técnica e direção visual | GPT-6.2 Sol Alto | Homologada |
-| [S02](sessions/S02-engineering.md) | 0.1.0 | Engenharia, testes e qualidade | GPT-6.2 Sol Alto | Planejada |
+| [S02](sessions/S02-engineering.md) | 0.1.0 | Engenharia, testes e qualidade | GPT-6.2 Sol Alto | Homologada |
 | [R01](sessions/R01-foundation-review.md) | 0.1.0 | Auditoria da fundação | GPT-6.2 Sol Extra | Planejada |
 | [S03](sessions/S03-identity.md) | 0.2.0 | Identidade e autenticação | GPT-6.2 Sol Extra | Planejada |
 | [S04](sessions/S04-tenancy-authorization.md) | 0.3.0 | Multi-tenancy, RBAC e administração | GPT-6.2 Sol Extra | Planejada |
@@ -69,6 +69,21 @@ o commit `00daed1`, com revalidação independente em GPT-6.2 Sol Extra.
 A entrega é rastreada no [PR #3](https://github.com/KogaKleins/Concentus/pull/3).
 O [registro de aceite e transição](sessions/S01-CV-design-system.md#homologação-humana)
 reúne as evidências e a pendência leve de completude dos ativos.
+
+### Homologação da S02
+
+**S02 homologada integralmente pelo responsável em 03/12/2026.** A entrega
+foi integrada à `main` no commit
+[`76bf3f9`](https://github.com/KogaKleins/Concentus/commit/76bf3f9ea9be1ee19911d19c91794d22f5fe1913),
+com revisão crítica independente registrada. `pnpm verify` passou localmente e
+no [CI do PR #4](https://github.com/KogaKleins/Concentus/actions/runs/47230544062)
+e do [push na main](https://github.com/KogaKleins/Concentus/actions/runs/47231009901),
+com 32 testes Vitest e 20 Playwright, sem skips.
+
+O responsável aceitou as [36 referências do ambiente Docker](sessions/S02-visual-approval.md)
+e a [triagem dos avisos moderados transitivos de desenvolvimento](sessions/S02-dependency-review.md).
+O relatório, os ZIPs de CI, as capturas e os traces ficam em `artifacts/s02/`,
+preservados para R01 conforme a [política de retenção](development.md#higiene-e-ciclo-de-vida-do-repositório).
 
 ## Definition of Done — versão 1.0
 R05 só recomenda lançamento quando:

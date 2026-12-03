@@ -4,5 +4,17 @@
     "commit": "a074a2ba1d095df5a56db12f6e0a9e0750c31e5a",
     "reference": "docs/sessions/S02-visual-approval.md",
     "method": "Aprovação humana expressa das 36 candidatas Docker idênticas às capturas da execução 47227320663, verificadas byte a byte e por SHA-256."
+  },
+  {
+    "id": "ENG-001.12",
+    "commit": "76bf3f9ea9be1ee19911d19c91794d22f5fe1913",
+    "reference": "docs/roadmap.md#homologação-da-s02",
+    "method": "Homologação humana integral após verify local e execuções aprovadas do CI no PR #4 e no push na main."
+  },
+  {
+    "id": "ENG-002.4",
+    "commit": "76bf3f9ea9be1ee19911d19c91794d22f5fe1913",
+    "reference": "docs/roadmap.md#homologação-da-s02",
+    "method": "Homologação humana integral com aceite da triagem documentada e preservação das evidências de encerramento para R01."
   }
 ]
