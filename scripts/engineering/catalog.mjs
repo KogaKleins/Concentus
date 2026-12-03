@@ -1,6 +1,7 @@
-import { readFile, readdir, writeFile } from 'node:fs/promises';
+import { readFile, readdir, realpath, writeFile } from 'node:fs/promises';
 import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { git } from './git.mjs';
 
 const idPattern = /\b[A-Z][A-Z-]*-\d{3}(?:\.\d+)?\b/g;
 const key = ({ layer, path, title }) => JSON.stringify([layer, path, title]);
@@ -60,8 +61,8 @@ export function buildCatalog({
     else if (states.includes('skipped')) status = 'skipped';
     else if (states.includes('not-run')) status = 'not-run';
     else if (observations.some((entry) => entry.status === 'homologated')) status = 'homologated';
-    else if (states.includes('passed')) status = 'tested';
     else if (criterion.manual) status = 'pending-review';
+    else if (states.includes('passed')) status = 'tested';
     return { ...criterion, status, tests: linked, evidence: observations };
   });
 
@@ -202,9 +203,18 @@ export async function criteriaFromContracts() {
     throw new Error('ID de critério repetido no contrato.');
   const approvals = JSON.parse(await readFile('engineering/manual-evidence.json', 'utf8'));
   const manual = new Set(criteria.filter(({ manual }) => manual).map(({ id }) => id));
+  if (new Set(approvals.map(({ id }) => id)).size !== approvals.length) {
+    throw new Error('Há mais de um aceite para o mesmo critério.');
+  }
   for (const { id, commit, reference, method } of approvals) {
     if (!manual.has(id) || !/^[0-9a-f]{40}$/.test(commit) || !reference || !method) {
       throw new Error(`Registro de evidência manual incompleto: ${id}`);
+    }
+    const root = process.cwd();
+    git(root, 'merge-base', '--is-ancestor', commit, 'HEAD');
+    if (!reference.startsWith('https://')) {
+      const document = await realpath(resolve(root, reference.split('#')[0]));
+      if (!document.startsWith(root + '/')) throw new Error(`Evidência fora do checkout: ${id}`);
     }
     evidence.push({ id, commit, reference, method, status: 'homologated' });
   }
@@ -229,6 +239,7 @@ const engineeringProof = {
   typecheck: ['ENG-001.1'],
   build: ['ENG-001.1'],
   coverage: ['ENG-001.3'],
+  'visual-approval': ['ENG-001.9'],
   load: ['ENG-001.11'],
   audit: ['ENG-002.1', 'ENG-002.3'],
 };
@@ -287,8 +298,10 @@ export async function writeCatalog(directory, stages = {}) {
 }
 
 export function catalogGate(report) {
-  const invalid = report.criteria.filter(
-    ({ status }) => !valid.has(status) && status !== 'pending-review',
+  const invalid = report.criteria.filter(({ id, status }) =>
+    id === 'ENG-001.9'
+      ? status !== 'homologated'
+      : !valid.has(status) && status !== 'pending-review',
   );
   return { invalid: invalid.map(({ id, status }) => ({ id, status })), issues: report.issues };
 }

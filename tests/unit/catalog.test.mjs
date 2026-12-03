@@ -69,6 +69,17 @@ test('ENG-001.10 — lê matrizes formatadas e reconhece requisitos de sessões 
   expect(planned).toContain('ID-001');
 });
 
+test('ENG-001.10 — resultado verde não substitui aceite manual', () => {
+  const criterion = { id: 'ENG-001.12', session: 'S02', manual: true };
+  const item = { path: 'tests/evidence.mjs', title: 'ENG-001.12 execução local', layer: 'unit' };
+  const report = buildCatalog({
+    criteria: [criterion],
+    discovered: [item],
+    results: [{ ...item, status: 'passed' }],
+  });
+  expect(report.criteria[0].status).toBe('pending-review');
+});
+
 test('ENG-001.10 — reconcilia os títulos aninhados do Vitest com o caminho e a camada', () => {
   const root = '/fixture';
   const file = root + '/layer.test.ts';

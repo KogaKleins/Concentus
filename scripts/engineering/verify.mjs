@@ -3,6 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { copyFile, mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { catalogGate, writeCatalog } from './catalog.mjs';
+import { verifyVisualApproval } from './verify-visual-approval.mjs';
 
 if (process.env.CONCENTUS_VISUAL_CANDIDATES) {
   console.error('pnpm verify exige comparação com snapshots aprovados.');
@@ -40,8 +41,16 @@ run('lint', ['lint'], installed);
 run('format', ['format:check'], installed);
 run('typecheck', ['typecheck'], installed);
 run('build', ['build'], installed);
-run('audit', ['audit:repo'], installed);
+run('audit', ['audit:repo', join(directory, 'repo-audit.json')], installed);
 run('dependencies', ['audit', '--audit-level', 'high'], installed);
+try {
+  const count = await verifyVisualApproval(process.cwd());
+  console.log(`[verify] visual-approval: ${count} referências conferidas`);
+  stages['visual-approval'] = 'passed';
+} catch (error) {
+  console.error(`[verify] visual-approval: ${error.message}`);
+  stages['visual-approval'] = 'failed';
+}
 
 const vitestDiscovery = join(directory, 'vitest-discovery.json');
 run(
@@ -96,13 +105,6 @@ run('playwright', ['exec', 'playwright', 'test', '--reporter=json'], {
 run('load', ['test:load'], { requires: ['build'] });
 if (stages.load === 'passed')
   await copyFile('artifacts/s02/load.json', join(directory, 'load.json'));
-if (stages.audit === 'passed' || stages.audit === 'failed') {
-  await copyFile('test-results/repo-audit.json', join(directory, 'repo-audit.json')).catch(
-    (error) => {
-      if (error.code !== 'ENOENT') throw error;
-    },
-  );
-}
 await writeFile(join(directory, 'stages.json'), JSON.stringify(stages, null, 2) + '\n');
 const outcome = catalogGate(await writeCatalog(directory, stages));
 console.log(JSON.stringify({ directory: resolve(directory), stages, catalog: outcome }, null, 2));

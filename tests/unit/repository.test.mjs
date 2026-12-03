@@ -27,7 +27,10 @@ afterEach(async () => {
 });
 
 test('ENG-002.1 ENG-002.3 — análise não destrutiva separa falha, candidatos e exceções exatas', async () => {
-  await writeFile(path('README.md'), '# Hello\n[valid](#hello)\n[invalid](./inexistente.md)\n');
+  await writeFile(
+    path('README.md'),
+    '# Hello\n[valid](#hello)\n[query](./README.md?plain=1#hello)\n[invalid](./inexistente.md)\n',
+  );
   await mkdir(path('apps/web'), { recursive: true });
   await mkdir(path('apps/api'), { recursive: true });
   await writeFile(path('apps/web/a.ts'), "import '../../apps/api/b.js';\n// TODO tratar depois\n");
@@ -36,6 +39,7 @@ test('ENG-002.1 ENG-002.3 — análise não destrutiva separa falha, candidatos 
   git('add', '.');
   git('add', '-f', output);
   const bad = await inspectTree(root);
+  expect(bad.filter(({ kind }) => kind === 'broken-link')).toHaveLength(1);
   expect(bad).toEqual(
     expect.arrayContaining([
       expect.objectContaining({ kind: 'tracked-generated', level: 'violation', file: output }),

@@ -70,7 +70,8 @@ async function inspectLinks(root, file, source) {
   const found = [];
   for (const [, raw] of [...inline, ...definitions]) {
     if (/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(raw)) continue;
-    const [location, encodedAnchor] = raw.split('#', 2);
+    const [pathAndQuery, encodedAnchor] = raw.split('#', 2);
+    const location = pathAndQuery.split('?', 1)[0];
     try {
       const target = location
         ? resolve(root, dirname(file), decodeURIComponent(location))
@@ -328,9 +329,15 @@ async function audit(root, output) {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
-    const report = await audit(process.cwd(), 'test-results/repo-audit.json');
+    const args = process.argv.slice(2);
+    const safeOutput = /^test-results\/engineering-[A-Za-z0-9]{6}\/repo-audit\.json$/;
+    if (args.length && (args.length !== 1 || !safeOutput.test(args[0]))) {
+      throw new Error('Destino de auditoria inválido.');
+    }
+    const output = args[0] ?? 'test-results/repo-audit.json';
+    const report = await audit(process.cwd(), output);
     console.log(
-      `Auditoria estrutural: ${report.status}; ${report.findings.length} registros em test-results/repo-audit.json.`,
+      `Auditoria estrutural: ${report.status}; ${report.findings.length} registros em ${output}.`,
     );
     process.exitCode = { ok: 0, violation: 1, 'tool-error': 2 }[report.status];
   } catch {

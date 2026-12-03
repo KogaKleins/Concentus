@@ -1,6 +1,6 @@
 import { constants } from 'node:fs';
-import { lstat, open, unlink } from 'node:fs/promises';
-import { dirname, join, resolve } from 'node:path';
+import { link, lstat, mkdtemp, open, realpath, rename, rmdir, unlink } from 'node:fs/promises';
+import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkRoot, files, git } from './git.mjs';
 
@@ -21,38 +21,104 @@ const checks = new Map([
   ],
 ]);
 
-async function checkedFile(root, target, known) {
-  const targetPath = join(root, target);
+const identity = (state) => `${state.dev}:${state.ino}:${state.size}:${state.mtimeMs}`;
+
+async function inspectFile(file, target, known) {
+  const state = await lstat(file);
+  if (!state.isFile() || state.nlink !== 1) throw new Error(`Arquivo inseguro: ${target}`);
+  const handle = await open(file, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
   try {
-    const parent = await lstat(dirname(targetPath));
-    if (!parent.isDirectory() || parent.isSymbolicLink())
-      throw new Error(`Diretório inseguro: ${target}`);
-    const state = await lstat(targetPath);
-    if (!state.isFile() || state.nlink !== 1) throw new Error(`Arquivo inseguro: ${target}`);
-    const handle = await open(targetPath, constants.O_RDONLY | constants.O_NOFOLLOW);
-    try {
-      const opened = await handle.stat();
-      if (state.dev !== opened.dev || state.ino !== opened.ino || opened.nlink !== 1) {
-        throw new Error(`Arquivo alterado durante a conferência: ${target}`);
-      }
-      let valid = false;
-      try {
-        valid = known(JSON.parse(await handle.readFile('utf8')));
-      } catch {
-        // O conteúdo local não é exibido.
-      }
-      if (!valid) throw new Error(`Arquivo com assinatura desconhecida: ${target}`);
-      return {
-        targetPath,
-        identity: `${opened.dev}:${opened.ino}:${opened.size}:${opened.mtimeMs}`,
-      };
-    } finally {
-      await handle.close();
+    const opened = await handle.stat();
+    if (!opened.isFile() || opened.nlink !== 1 || identity(state) !== identity(opened)) {
+      throw new Error(`Arquivo alterado durante a conferência: ${target}`);
     }
+    let valid = false;
+    try {
+      valid = known(JSON.parse(await handle.readFile('utf8')));
+    } catch {
+      // O conteúdo local não é exibido.
+    }
+    if (!valid) throw new Error(`Arquivo com assinatura desconhecida: ${target}`);
+    return identity(opened);
+  } finally {
+    await handle.close();
+  }
+}
+
+async function inGeneratedDirectory(root, target, callback) {
+  const parent = dirname(join(root, target));
+  const handle = await open(
+    parent,
+    constants.O_RDONLY | constants.O_DIRECTORY | constants.O_NOFOLLOW,
+  );
+  try {
+    const anchor = `/proc/self/fd/${handle.fd}`;
+    const assertParent = async () => {
+      if ((await realpath(anchor)) !== parent) throw new Error(`Diretório movido: ${target}`);
+    };
+    await assertParent();
+    return await callback(anchor, assertParent);
+  } finally {
+    await handle.close();
+  }
+}
+
+async function checkedFile(root, target, known) {
+  try {
+    return await inGeneratedDirectory(root, target, (anchor) =>
+      inspectFile(join(anchor, basename(target)), target, known),
+    );
   } catch (error) {
     if (error.code === 'ENOENT') return null;
     throw error;
   }
+}
+
+async function removeCheckedFile(root, target, known, expected) {
+  await inGeneratedDirectory(root, target, async (anchor, assertParent) => {
+    const file = join(anchor, basename(target));
+    if (
+      (await inspectFile(file, target, known)) !== expected ||
+      files(root, '--cached', '--', target).length
+    ) {
+      throw new Error(`O checkout mudou durante a conferência: ${target}`);
+    }
+    const temporary = await mkdtemp(join(anchor, '.clean-generated-'));
+    const retained = join(temporary, 'output');
+    let moved = false;
+    try {
+      await rename(file, retained);
+      moved = true;
+      await assertParent();
+      const staged = await lstat(retained);
+      if (
+        !staged.isFile() ||
+        staged.nlink !== 1 ||
+        identity(staged) !== expected ||
+        files(root, '--cached', '--', target).length
+      ) {
+        throw new Error(`Arquivo substituído durante a limpeza: ${target}`);
+      }
+      await unlink(retained);
+      moved = false;
+    } catch (error) {
+      if (moved) {
+        try {
+          // Restaurar sem sobrescrever uma entrada criada simultaneamente.
+          await link(retained, file);
+          await unlink(retained);
+          moved = false;
+        } catch {
+          throw new Error(
+            `Arquivo preservado em ${await realpath(temporary)}/output após mudança concorrente.`,
+          );
+        }
+      }
+      throw error;
+    } finally {
+      if (!moved) await rmdir(temporary);
+    }
+  });
 }
 
 export async function cleanGenerated(root, targets, apply = false) {
@@ -74,11 +140,7 @@ export async function cleanGenerated(root, targets, apply = false) {
   for (const { target, known, checked } of plan) {
     let action = checked ? 'would-remove' : 'absent';
     if (checked && apply) {
-      const latest = await checkedFile(root, target, known);
-      if (latest?.identity !== checked.identity || files(root, '--cached', '--', target).length) {
-        throw new Error(`O checkout mudou durante a conferência: ${target}`);
-      }
-      await unlink(latest.targetPath);
+      await removeCheckedFile(root, target, known, checked);
       action = 'removed';
     }
     results.push({ path: target, action });

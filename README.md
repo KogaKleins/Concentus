@@ -112,6 +112,9 @@ O comando simula com os caminhos informados. Após conferir a saída, passe
 traces e evidências seguem a [política de retenção](docs/development.md#higiene-e-ciclo-de-vida-do-repositório).
 Use o [modelo de relatório](docs/sessions/report-template.md) para a entrega.
 
+A limpeza usa descritores de diretório do Linux para manter a operação
+restrita ao diretório conferido, mesmo se o caminho for alterado durante a execução.
+
 ## Galeria de protótipos
 
 As fixtures versionadas da S01 ficam em

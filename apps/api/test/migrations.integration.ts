@@ -41,17 +41,18 @@ test('ENG-001.4 — erro de SQL reverte DDL e histórico da transação', async 
       join(migrationsDirectory, '001_foundation.sql'),
       join(folder, '001_foundation.sql'),
     );
-    await writeFile(
-      join(folder, '900_probe.sql'),
-      'create table transient_probe (id integer); select nonexistent_function();',
-    );
+    await writeFile(join(folder, '900_probe.sql'), 'create table transient_probe (id integer);');
+    await writeFile(join(folder, '901_fail.sql'), 'select nonexistent_function();');
     await expect(migrate(database, folder)).rejects.toThrow('nonexistent_function');
     expect(
       (await sql`select to_regclass('transient_probe') as name`.execute(database)).rows,
     ).toEqual([{ name: null }]);
     expect(
-      (await sql`select name from kysely_migration where name = '900_probe'`.execute(database))
-        .rows,
+      (
+        await sql`select name from kysely_migration where name in ('900_probe', '901_fail')`.execute(
+          database,
+        )
+      ).rows,
     ).toEqual([]);
   } finally {
     await rm(folder, { recursive: true });
