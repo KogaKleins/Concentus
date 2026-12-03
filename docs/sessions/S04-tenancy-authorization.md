@@ -21,9 +21,9 @@ Admin não-MFA não executa ação de plataforma; papéis não atravessam tenant
 
 ## Verificações e evidências
 TDD e integração real: duas organizações, leitura/escrita por ID alheio, pool/contexto residual, papel de banco real, autoelevação, admin concorrente, MFA e revogação, E2E troca de organização, inclusive cache anterior, acesso direto e configurações. Verificar lint, formatação, typecheck, build, testes e catálogo aplicáveis conforme scripts existentes; executar pnpm verify quando disponível. Indicar explicitamente qualquer verificação inexistente, falha ou não executada, sem tratar como sucesso.
-Revisão: Testes independentes Sol Extra; revisão Astra Médio antes do merge.
+Revisão: Testes independentes Sol Extra; revisão Astra Médio antes da integração.
 
 ## Encerramento e transição
-Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Humano revisa diff, testes e autoriza integração; não faça merge.
+Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Integre diretamente na main ou por branch/PR conforme development.md, após verificações e revisões exigidas; humano homologa a sessão.
 Próxima sessão (somente após homologação): **S05 — Membros, convites e recuperação**; modelo **GPT-6.2 Sol Alto**; [contrato](S05-members.md).
 Se bloqueado, declarar bloqueio e recomendar esforço adequado para investigação, sem avançar.

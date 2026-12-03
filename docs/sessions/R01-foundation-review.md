@@ -7,7 +7,7 @@ Pré-requisito: [S02 — Engenharia, testes e qualidade](S02-engineering.md) hom
 ## Instruções e escopo
 Leia ../../AGENTS.md, ../roadmap.md e as referências abaixo. Critérios são mínimos e vinculantes; concretize detalhes técnicos da entrega sem alterar regras aprovadas. Para ambiguidades de negócio/segurança, obtenha decisão humana antes de implementar a parte afetada. Atualize critérios específicos e IDs somente com aprovação. Não iniciar a próxima sessão sem homologação humana. Consulte docs/testing.md para critérios negativos aplicáveis, e não simule controles.
 
-Revisar S01–S02 com diff e execução independente; procurar scripts que passam sem testar, cobertura enganosa, catálogo incompleto, CI com privilégios excessivos, lockfile, migração, design não aprovado, instruções inconsistentes. Verificar proteção básica e checks obrigatórios, revisão de arquivos sensíveis, catálogo por critérios atômicos, snapshots aprovados, demonstração isolada, harness de carga e qualidade do handoff.
+Revisar S01–S02 com diff e execução independente; procurar scripts que passam sem testar, cobertura enganosa, catálogo incompleto, CI com privilégios excessivos, lockfile, migração, design não aprovado, instruções inconsistentes. Verificar CI real, evidências de verificações e política de integração simplificada, revisão de arquivos sensíveis, catálogo por critérios atômicos, snapshots aprovados, demonstração isolada, harness de carga e qualidade do handoff.
 
 ## Fora do escopo
 Implementar identidade; corrigir código silenciosamente; alterar gates para aprovação.
@@ -17,7 +17,7 @@ IDs: AUD-FND-001. [development](../development.md) · [testing](../testing.md) �
 Não editar produção; achados devem citar requisito, arquivo/linha, reprodução, severidade e correção proposta.
 
 ## Critérios de aceite
-Achados classificados bloqueante/alto/médio/baixo com caminho, evidência, impacto e recomendação; comandos reproduzíveis; nenhum bloqueante/alto aberto para seguir, proteção de main verificada pelo humano. Correções em tarefa autorizada e reauditoria dos achados.
+Achados classificados bloqueante/alto/médio/baixo com caminho, evidência, impacto e recomendação; comandos reproduzíveis; nenhum bloqueante/alto aberto para seguir, verificações aplicáveis comprovadas; proteção da main opcional, sem bloqueio por sua ausência. Correções em tarefa autorizada e reauditoria dos achados.
 
 ## Verificações e evidências
 Reexecutar verify, catálogo e amostra negativa; conferir workflow, permissões e artefatos; conferir aprovação visual. Verificar lint, formatação, typecheck, build, testes e catálogo aplicáveis conforme scripts existentes; executar pnpm verify quando disponível. Indicar explicitamente qualquer verificação inexistente, falha ou não executada, sem tratar como sucesso.

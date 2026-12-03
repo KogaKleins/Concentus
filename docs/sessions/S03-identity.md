@@ -24,6 +24,6 @@ TDD independente: cadastro duplicado concorrente, credenciais inválidas, token 
 Revisão: Agente de testes Sol Extra e revisão independente Sol Extra antes da integração.
 
 ## Encerramento e transição
-Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Humano revisa diff, testes e autoriza integração; não faça merge.
+Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Integre diretamente na main ou por branch/PR conforme development.md, após verificações e revisões exigidas; humano homologa a sessão.
 Próxima sessão (somente após homologação): **S04 — Multi-tenancy, RBAC e administração**; modelo **GPT-6.2 Sol Extra**; [contrato](S04-tenancy-authorization.md).
 Se bloqueado, declarar bloqueio e recomendar esforço adequado para investigação, sem avançar.

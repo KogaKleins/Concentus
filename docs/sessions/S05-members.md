@@ -24,6 +24,6 @@ Concorrência de consumo, convites revogados/expirados/email errado, recuperaç�
 Revisão: Testes críticos Sol Extra; revisão independente Sol Extra; R02 obrigatório.
 
 ## Encerramento e transição
-Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Humano revisa diff, testes e autoriza integração; não faça merge.
+Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Integre diretamente na main ou por branch/PR conforme development.md, após verificações e revisões exigidas; humano homologa a sessão.
 Próxima sessão (somente após homologação): **R02 — Auditoria de identidade e isolamento**; modelo **GPT-6.2 Astra Médio**; [contrato](R02-identity-security-review.md).
 Se bloqueado, declarar bloqueio e recomendar esforço adequado para investigação, sem avançar.

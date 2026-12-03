@@ -2,7 +2,7 @@
 
 Status inicial: planejada. Marco: 0.1.0.
 Modelo recomendado: **GPT-6.2 Sol Alto**.
-Pré-requisito: baseline documental integrada pelo responsável; ambiente local, proteção básica da main verificada pelo responsável e branch de trabalho. Se a proteção faltar, sinalizar bloqueio de integração.
+Pré-requisito: baseline documental integrada pelo responsável; ambiente local e checkout de trabalho. Proteção da main e branch dedicada são opcionais; ausência de ruleset não bloqueia integração.
 
 ## Instruções e escopo
 Leia ../../AGENTS.md, ../roadmap.md e as referências abaixo. Critérios são mínimos e vinculantes; concretize detalhes técnicos da entrega sem alterar regras aprovadas. Para ambiguidades de negócio/segurança, obtenha decisão humana antes de implementar a parte afetada. Atualize critérios específicos e IDs somente com aprovação. Não iniciar a próxima sessão sem homologação humana. Consulte docs/testing.md para critérios negativos aplicáveis, e não simule controles.
@@ -24,6 +24,6 @@ Smoke de API e frontend, build/typecheck, inicialização Compose; inspeção vi
 Revisão: Revisão humana de design e versões; Sol Alto.
 
 ## Encerramento e transição
-Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Humano revisa diff, testes e autoriza integração; não faça merge.
+Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Integre diretamente na main ou por branch/PR conforme development.md, após verificações e revisões exigidas; humano homologa a sessão.
 Próxima sessão (somente após homologação): **S02 — Engenharia, testes e qualidade**; modelo **GPT-6.2 Sol Alto**; [contrato](S02-engineering.md).
 Se bloqueado, declarar bloqueio e recomendar esforço adequado para investigação, sem avançar.
