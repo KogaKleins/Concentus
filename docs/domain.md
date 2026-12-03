@@ -1,6 +1,6 @@
 # Domínio e regras de negócio
 
-Os IDs abaixo são requisitos estáveis de baseline, não IDs de tabelas. Cada sessão acrescenta critérios específicos numerados sem renumerar ou redefinir os existentes. A implementação e os testes referenciam esses IDs.
+Os IDs abaixo são requisitos estáveis de baseline, não IDs de tabelas. Cada sessão acrescenta critérios específicos numerados sem renumerar ou redefinir os existentes. A implementação e os testes referenciam esses IDs e seus critérios atômicos ativados na sessão conforme testing.md. Decisões de negócio pendentes estão agrupadas por sessão no roadmap; não inferir regras a partir de protótipos.
 
 ## Identidade e organização
 - ID-001: conta global com e-mail normalizado único; vínculo independente por organização; conta autenticada não implica acesso institucional.
@@ -19,7 +19,7 @@ Os IDs abaixo são requisitos estáveis de baseline, não IDs de tabelas. Cada s
 - AUT-001: RBAC cumulativo e contextual; separar cargos institucionais personalizáveis, papéis e capacidades. Papéis iniciais: admin plataforma, admin organização, gestor de membros, gestor de acervo, gestor de comunicação, líder contextual, membro. Não há pesos nem editor genérico de papéis. Negar por padrão.
 - AUT-002: admin organização administra sua organização; gestores atuam em seus domínios; líder restrito ao próprio naipe/grupo e recursos explicitamente elegíveis; membro consome conteúdo destinado a ele. Toda ação deve ter autorização no servidor; UI não é barreira. Matriz por operação deve ser definida e testada na sessão correspondente; delegação de papéis administrativos é exclusiva do admin autorizado, sem autoelevação.
 - AUT-003: conteúdo institucional pertence à organização; autoria preservada, sem hierarquia de criadores. Rascunho privado por padrão, acesso administrativo excepcional definido e auditado; detalhar recuperação/retenção antes de S08. Administrar não implica receber no repertório.
-- AUT-004: biblioteca estabelece limite máximo de público; descendentes herdam ou restringem, nunca ampliam; sem ACL genérica nem fluxo de solicitações. Líder não pode afetar recursos/públicos fora do escopo. Mudança de público não revoga cópia já baixada.
+- AUT-004: biblioteca estabelece limite máximo de público; descendentes herdam ou restringem, nunca ampliam; sem ACL genérica nem fluxo de solicitações. Público não especificado em descendente herda; restrição explícita nunca amplia; serviço comum nasce na S08 e recebe regras de plano musical na S10. Líder não pode afetar recursos/públicos fora do escopo. Mudança de público não revoga cópia já baixada.
 
 ## Acervo e arquivos
 - ACE-001: biblioteca contém pastas opcionais, obras e materiais independentes; obra representa peça, material representa partitura/áudio/documento e arquivo é objeto digital. Impedir ciclos, ancestrais de outro tenant e dupla localização ambígua.

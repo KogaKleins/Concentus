@@ -17,3 +17,5 @@ A primeira sessão é S01, com GPT-6.2 Sol Alto. Não há comandos de execução
 A especificação de julho foi substituída, não apagada do histórico: [baseline histórica imutável](https://github.com/KogaKleins/Concentus/tree/715c814fd5957771db3b9f5bda8603eb1488e444). Ela serve como referência, não como requisito vigente. Os PDFs de exemplo são preservados; não são dados de produção nem autorização para redistribuir obras.
 
 Nenhuma funcionalidade ou controle técnico é declarado implementado por esta documentação.
+
+Antes de iniciar S01, configure a proteção básica da `main` conforme [desenvolvimento](docs/development.md). Os critérios de entrega da versão 1.0 e checkpoints de decisão estão no [roteiro](docs/roadmap.md); política de demonstração, corpus, rastreabilidade, regressão visual e carga em [testes](docs/testing.md). As 16 sessões e cinco auditorias permanecem inalteradas.
