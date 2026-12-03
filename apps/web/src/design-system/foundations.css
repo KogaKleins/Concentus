@@ -1,0 +1,56 @@
+/* Shared design dimensions. Palette values remain in the existing preset files. */
+:root {
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-title: clamp(1.75rem, 3vw, 2.5rem);
+  --text-page: clamp(2.25rem, 5vw, 4.7rem);
+  --leading-tight: 1.1;
+  --leading-normal: 1.5;
+  --weight-normal: 400;
+  --weight-medium: 550;
+  --weight-semibold: 650;
+  --control-height-sm: 2.25rem;
+  --control-height: 2.75rem;
+  --control-height-lg: 3.25rem;
+  --text-control: var(--text-sm);
+  --text-caption: var(--text-xs);
+  --icon-sm: 16px;
+  --icon-md: 20px;
+  --icon-lg: 24px;
+  --icon-xl: 32px;
+  --icon-stroke: 1.75;
+  --border-width: 1px;
+  --focus-width: 2px;
+  --focus-offset: 3px;
+  --radius-lg: 0.875rem;
+  --shadow-low: 0 2px 8px var(--palette-shadow);
+  --motion-fast: 120ms;
+  --motion-normal: 200ms;
+  --content-max: 84rem;
+  --nav-width: 15rem;
+  --destructive-foreground: var(--surface);
+}
+
+[data-density='compact'] {
+  --control-height-sm: 2rem;
+  --control-height: 2.25rem;
+  --control-height-lg: 2.75rem;
+}
+
+@media (pointer: coarse) {
+  :root, [data-density='compact'] {
+    --control-height-sm: 2.75rem;
+    --control-height: 2.75rem;
+    --control-height-lg: 3.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-normal: 0ms;
+  }
+}

@@ -151,10 +151,6 @@
   --space-12: calc(12 * var(--space));
   --radius: 0.625rem;
   --radius-sm: 0.375rem;
-  --control-height: 2.75rem;
-  --text-control: 0.875rem;
-  --text-caption: 0.75rem;
-  --destructive-foreground: var(--surface);
 }
 
 :root[data-mode='dark'] {

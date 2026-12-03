@@ -1,5 +1,5 @@
 import type { SVGProps } from 'react';
-import spriteUrl from './musical-icons.svg?url';
+import spriteUrl from './musical-icons.svg?no-inline';
 export const musicalIcons = {
   "repertoire": {
     "label": "Repertório",
