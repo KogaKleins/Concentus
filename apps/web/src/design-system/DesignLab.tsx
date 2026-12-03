@@ -2,14 +2,14 @@ import { useLayoutEffect, useState } from 'react';
 import { AppearanceControl, type AppearanceSettings } from '../appearance/AppearanceControl';
 import { resolvePalette, type PaletteId } from '../appearance/theme';
 import { Brand, RouteLink } from '../ui';
-import { MusicalIcon, musicalIcons, type MusicalIconName } from './MusicalIcon';
+import { MusicalIcon, musicalIcons, type MusicalIconName } from './index';
 import lightLogo from './brand/concentus-claro.svg?url';
 import darkLogo from './brand/concentus-escuro.svg?url';
 import symbol from './brand/simbolo-escuro.svg?url';
 import {
   Button, Field, TextInput, Select, TextArea, Checkbox, Status, Notice,
   PageHeading, Table, EmptyState, Progress, ConfirmAction, Tabs,
-} from './components';
+} from './index';
 import './lab.css';
 
 const chapters = [
@@ -52,11 +52,12 @@ export default function DesignLab({ appearance }: {appearance: AppearanceSetting
     normalized(`${name} ${musicalIcons[name].label}`).includes(normalized(query)),
   );
 
-  function sampleTable() {
+  function sampleTable(term = '') {
+    const rows = [{code:'055',title:'Adeste Fideles',state:'Publicado',tone:'success' as const},{code:'056',title:'Gloria',state:'Em preparação',tone:'warning' as const}].filter(row => normalized(row.code+' '+row.title).includes(normalized(term)));
+    if (!rows.length) return <EmptyState>Nenhuma obra encontrada.</EmptyState>;
     return <Table><caption className="sr-only">Obras de exemplo</caption>
       <thead><tr><th scope="col">Catálogo</th><th scope="col">Obra</th><th scope="col">Estado</th></tr></thead>
-      <tbody><tr><td>055</td><td>Adeste Fideles</td><td><Status tone="success">Publicado</Status></td></tr>
-        <tr><td>056</td><td>Gloria</td><td><Status tone="warning">Em preparação</Status></td></tr></tbody>
+      <tbody>{rows.map(row => <tr key={row.code}><td>{row.code}</td><td>{row.title}</td><td><Status tone={row.tone}>{row.state}</Status></td></tr>)}</tbody>
     </Table>;
   }
 
@@ -182,7 +183,7 @@ export default function DesignLab({ appearance }: {appearance: AppearanceSetting
             <section className="ds-lab-panel"><h2>Listagem administrativa</h2>
               <div className="ds-lab-toolbar"><Field label="Pesquisa"><TextInput placeholder="Buscar obra..." type="search" value={query} onChange={e => setQuery(e.target.value)} /></Field>
                 <Button onClick={() => setFeedback('Nova obra — exemplo.')}>Nova obra</Button></div>
-              {normalized('055 Adeste Fideles 056 Gloria').includes(normalized(query)) ? sampleTable() : <EmptyState>Nenhuma obra encontrada.</EmptyState>}
+              {sampleTable(query)}
               <p>Exemplo de composição. Paginação e consultas reais são implementadas nos respectivos domínios.</p>
             </section>
             <section className="ds-lab-panel"><h2>Formulário e navegação</h2>{sampleForm()}

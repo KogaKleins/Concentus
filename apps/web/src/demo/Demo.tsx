@@ -23,8 +23,7 @@ import {
   type DemoWork,
 } from './fixtures';
 import { Score } from './Score';
-import { MusicalIcon } from '../design-system/MusicalIcon';
-import { Button, Field, TextInput, Select, PageHeading, Status, Table, EmptyState } from '../design-system/components';
+import { MusicalIcon, Button, Field, TextInput, Select, PageHeading, Status, Table, EmptyState } from '../design-system';
 
 const sections = [
   { label: 'Repertório', href: '/demo/repertorio', icon: 'repertoire' as const },
