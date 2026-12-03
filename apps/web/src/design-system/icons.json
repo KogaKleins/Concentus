@@ -1,0 +1,122 @@
+[
+  {
+    "id": "repertoire",
+    "label": "Repertório",
+    "group": "domain"
+  },
+  {
+    "id": "work",
+    "label": "Obra",
+    "group": "domain"
+  },
+  {
+    "id": "score",
+    "label": "Partitura",
+    "group": "domain"
+  },
+  {
+    "id": "parts",
+    "label": "Parte",
+    "group": "domain"
+  },
+  {
+    "id": "distribution",
+    "label": "Distribuição",
+    "group": "domain"
+  },
+  {
+    "id": "library",
+    "label": "Acervo",
+    "group": "domain"
+  },
+  {
+    "id": "ensemble",
+    "label": "Formação",
+    "group": "domain"
+  },
+  {
+    "id": "section",
+    "label": "Naipe",
+    "group": "domain"
+  },
+  {
+    "id": "voice",
+    "label": "Voz",
+    "group": "domain"
+  },
+  {
+    "id": "conducting",
+    "label": "Regência",
+    "group": "domain"
+  },
+  {
+    "id": "communication",
+    "label": "Comunicação",
+    "group": "domain"
+  },
+  {
+    "id": "rehearsal",
+    "label": "Ensaio",
+    "group": "domain"
+  },
+  {
+    "id": "strings",
+    "label": "Cordas",
+    "group": "family"
+  },
+  {
+    "id": "woodwinds",
+    "label": "Madeiras",
+    "group": "family"
+  },
+  {
+    "id": "brass",
+    "label": "Metais",
+    "group": "family"
+  },
+  {
+    "id": "percussion",
+    "label": "Percussão",
+    "group": "family"
+  },
+  {
+    "id": "choir",
+    "label": "Coro",
+    "group": "family"
+  },
+  {
+    "id": "keyboards",
+    "label": "Teclas",
+    "group": "family"
+  },
+  {
+    "id": "violin",
+    "label": "Violino",
+    "group": "instrument"
+  },
+  {
+    "id": "trumpet",
+    "label": "Trompete",
+    "group": "instrument"
+  },
+  {
+    "id": "flute",
+    "label": "Flauta",
+    "group": "instrument"
+  },
+  {
+    "id": "clarinet",
+    "label": "Clarinete",
+    "group": "instrument"
+  },
+  {
+    "id": "trombone",
+    "label": "Trombone",
+    "group": "instrument"
+  },
+  {
+    "id": "saxophone",
+    "label": "Saxofone",
+    "group": "instrument"
+  }
+]
