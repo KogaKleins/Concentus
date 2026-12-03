@@ -35,7 +35,13 @@ function normalized(s: string) {
   return s.toLocaleLowerCase('pt-BR').normalize('NFD').replace(/\p{Diacritic}/gu, '');
 }
 
-export default function DesignLab({ appearance }: {appearance: AppearanceSettings}) {
+export default function DesignLab({
+  appearance,
+  contentRef,
+}: {
+  appearance: AppearanceSettings;
+  contentRef: (element: HTMLElement | null) => void;
+}) {
   const [palette, setPalette] = useState<PaletteId>('ossa');
   const [density, setDensity] = useState('comfortable');
   const [chapter, setChapter] = useState<Chapter>('overview');
@@ -99,7 +105,7 @@ export default function DesignLab({ appearance }: {appearance: AppearanceSetting
             onClick={() => { setChapter(id); }}>{label}</button>)}
           <RouteLink href="/demo">Protótipos S01</RouteLink>
         </nav>
-        <main className="ds-lab-main" id="conteudo" tabIndex={-1}>
+        <main className="ds-lab-main" id="conteudo" tabIndex={-1} ref={contentRef}>
           <PageHeading title={chapters.find(([id]) => id === chapter)?.[1] ?? 'Design Lab'}
             subtitle="Catálogo de desenvolvimento — componentes reais, operações ilustrativas." />
           {chapter === 'overview' && <>

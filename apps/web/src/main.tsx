@@ -4,7 +4,7 @@ import '@fontsource/instrument-serif/latin-400-italic.css';
 import './styles.css';
 import { ArrowRight } from 'lucide-react';
 import symbolDark from './design-system/brand/simbolo-escuro.svg?url';
-import { StrictMode, Suspense, lazy } from 'react';
+import { StrictMode, Suspense, lazy, useCallback, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   AppearanceControl,
@@ -17,6 +17,28 @@ import { useLocation, usePageFocus } from './routes';
 import { Brand, RouteLink } from './ui';
 
 const DesignLab = import.meta.env.DEV ? lazy(() => import('./design-system/DesignLab')) : null;
+
+function DesignLabRoute({ appearance }: { appearance: AppearanceSettings }) {
+  const transferFocus = useRef(false);
+  const loadingRef = useCallback((element: HTMLElement | null) => {
+    if (!element) return;
+    return () => {
+      transferFocus.current = document.activeElement === element;
+    };
+  }, []);
+  const contentRef = useCallback((element: HTMLElement | null) => {
+    if (element && transferFocus.current) {
+      element.focus({ preventScroll: true });
+      transferFocus.current = false;
+    }
+  }, []);
+
+  return DesignLab && (
+    <Suspense fallback={<main id="conteudo" tabIndex={-1} ref={loadingRef}>Carregando catálogo…</main>}>
+      <DesignLab appearance={appearance} contentRef={contentRef} />
+    </Suspense>
+  );
+}
 
 function Foundation({
   missing,
@@ -68,8 +90,8 @@ function App() {
       <a href="#conteudo" className="skip-link">
         Ir ao conteúdo
       </a>
-      {lab && DesignLab ? (
-        <Suspense fallback={<main id="conteudo" tabIndex={-1}>Carregando catálogo…</main>}><DesignLab appearance={appearance} /></Suspense>
+      {lab ? (
+        <DesignLabRoute appearance={appearance} />
       ) : demo ? (
         <Demo
           key={organizationKey}
