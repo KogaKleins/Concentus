@@ -1,0 +1,16 @@
+{
+  "workspaces": {
+    ".": {
+      "entry": ["*.{mjs,mts}", "scripts/**/*.mjs", "tests/**/*.{mjs,mts}"],
+      "project": ["*.{mjs,mts}", "{engineering,scripts,tests}/**/*.{mjs,mts}"]
+    },
+    "apps/api": {
+      "entry": ["src/{main,migrate,print-openapi}.ts", "test/*.ts"],
+      "project": ["{src,test}/**/*.ts"]
+    },
+    "apps/web": {
+      "entry": ["src/main.tsx", "src/**/*.test.mjs", "src/**/*.component.tsx"],
+      "project": ["src/**/*.{ts,tsx,mjs}", "vite.config.ts"]
+    }
+  }
+}

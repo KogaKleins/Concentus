@@ -1,0 +1,18 @@
+[
+  {
+    "level": "candidate",
+    "kind": "knip-devDependencies",
+    "file": "apps/web/package.json",
+    "detail": "tailwindcss",
+    "reason": "O CSS principal importa o pacote e o plugin Vite processa a importação.",
+    "review": "Rever quando o analisador reconhecer a importação CSS ou a integração Tailwind mudar."
+  },
+  {
+    "level": "candidate",
+    "kind": "knip-devDependencies",
+    "file": "package.json",
+    "detail": "jscpd",
+    "reason": "A auditoria chama a CLI instalada pelo caminho do executável.",
+    "review": "Rever quando mudar o mecanismo de chamada ou de detecção de duplicação."
+  }
+]

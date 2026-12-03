@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import { test } from 'vitest';
 import { palettes, parseAppearance, resolvePalette } from './theme.ts';
 
 test('FND-001.8 — preferências explícitas e fallback para sistema', () => {

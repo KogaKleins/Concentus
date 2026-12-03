@@ -12,10 +12,7 @@ function subscribe(listener: () => void) {
 }
 
 export function useLocation(): string {
-  return useSyncExternalStore(
-    subscribe,
-    () => window.location.pathname + window.location.search,
-  );
+  return useSyncExternalStore(subscribe, () => window.location.pathname + window.location.search);
 }
 
 export function navigate(href: string) {

@@ -1,5 +1,7 @@
 import type { SVGProps } from 'react';
 import spriteUrl from './musical-icons.svg?no-inline';
+// Keep the literal JSON syntax used by the catalogue consistency test.
+// prettier-ignore
 export const musicalIcons = {
   "repertoire": {
     "label": "Repertório",
@@ -99,7 +101,24 @@ export const musicalIcons = {
   }
 } as const;
 export type MusicalIconName = keyof typeof musicalIcons;
-type Props = Omit<SVGProps<SVGSVGElement>, 'name' | 'children'> & { name: MusicalIconName; size?: number; label?: string };
-export function MusicalIcon({name,size=24,label,...props}: Props) {
-  return <svg {...props} width={size} height={size} viewBox="0 0 48 48" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true} focusable="false"><use href={`${spriteUrl}#${name}`} /></svg>;
+type Props = Omit<SVGProps<SVGSVGElement>, 'name' | 'children'> & {
+  name: MusicalIconName;
+  size?: number;
+  label?: string;
+};
+export function MusicalIcon({ name, size = 24, label, ...props }: Props) {
+  return (
+    <svg
+      {...props}
+      width={size}
+      height={size}
+      viewBox="0 0 48 48"
+      role={label ? 'img' : undefined}
+      aria-label={label}
+      aria-hidden={label ? undefined : true}
+      focusable="false"
+    >
+      <use href={`${spriteUrl}#${name}`} />
+    </svg>
+  );
 }

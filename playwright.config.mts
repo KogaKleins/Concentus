@@ -1,0 +1,36 @@
+import { defineConfig } from '@playwright/test';
+
+export default defineConfig({
+  testDir: './tests/e2e',
+  outputDir: 'test-results/playwright',
+  snapshotPathTemplate: '{testDir}/__snapshots__/{testFilePath}/{arg}{ext}',
+  updateSnapshots: 'none',
+  forbidOnly: true,
+  workers: 2,
+  use: {
+    browserName: 'chromium',
+    baseURL: 'http://127.0.0.1:5173',
+    locale: 'pt-BR',
+    timezoneId: 'America/Sao_Paulo',
+    deviceScaleFactor: 1,
+    reducedMotion: 'reduce',
+    trace: 'retain-on-failure',
+  },
+  webServer: [
+    {
+      command: 'pnpm --filter @concentus/web dev',
+      url: 'http://127.0.0.1:5173',
+      reuseExistingServer: false,
+    },
+    {
+      command: 'pnpm --filter @concentus/web preview',
+      url: 'http://127.0.0.1:4173',
+      reuseExistingServer: false,
+    },
+    {
+      command: 'pnpm --filter @concentus/api start',
+      url: 'http://127.0.0.1:3000/api/health',
+      reuseExistingServer: false,
+    },
+  ],
+});

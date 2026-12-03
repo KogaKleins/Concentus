@@ -1,0 +1,8 @@
+[
+  {
+    "id": "ENG-001.9",
+    "commit": "35891818fadb047f2280b9b1b1ea6c536d8c977a",
+    "reference": "docs/sessions/S02-visual-approval.md",
+    "method": "Aprovação humana expressa dos dois painéis, com confirmação SHA-256 das 36 imagens promovidas."
+  }
+]

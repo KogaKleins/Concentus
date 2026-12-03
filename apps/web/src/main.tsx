@@ -33,20 +33,22 @@ function DesignLabRoute({ appearance }: { appearance: AppearanceSettings }) {
     }
   }, []);
 
-  return DesignLab && (
-    <Suspense fallback={<main id="conteudo" tabIndex={-1} ref={loadingRef}>Carregando catálogo…</main>}>
-      <DesignLab appearance={appearance} contentRef={contentRef} />
-    </Suspense>
+  return (
+    DesignLab && (
+      <Suspense
+        fallback={
+          <main id="conteudo" tabIndex={-1} ref={loadingRef}>
+            Carregando catálogo…
+          </main>
+        }
+      >
+        <DesignLab appearance={appearance} contentRef={contentRef} />
+      </Suspense>
+    )
   );
 }
 
-function Foundation({
-  missing,
-  appearance,
-}: {
-  missing: boolean;
-  appearance: AppearanceSettings;
-}) {
+function Foundation({ missing, appearance }: { missing: boolean; appearance: AppearanceSettings }) {
   return (
     <div className="foundation">
       <header className="foundation-header">
@@ -57,15 +59,17 @@ function Foundation({
         <div>
           <h1>{missing ? 'Página indisponível' : 'Concentus'}</h1>
           <p>
-            {missing
-              ? 'Escolha uma seção para continuar.'
-              : 'Plataforma de gestão orquestral.'}
+            {missing ? 'Escolha uma seção para continuar.' : 'Plataforma de gestão orquestral.'}
           </p>
           <RouteLink className="ds-button ds-button--primary" href={missing ? '/' : '/demo'}>
             {missing ? 'Voltar ao início' : 'Explorar protótipos'}
             <ArrowRight size={17} aria-hidden="true" />
           </RouteLink>
-          {import.meta.env.DEV && !missing && <p><RouteLink href="/design-lab">Abrir Design Lab</RouteLink></p>}
+          {import.meta.env.DEV && !missing && (
+            <p>
+              <RouteLink href="/design-lab">Abrir Design Lab</RouteLink>
+            </p>
+          )}
         </div>
         <div className="foundation-mark" aria-hidden="true">
           <img src={symbolDark} alt="" />
@@ -83,7 +87,10 @@ function App() {
   const lab = import.meta.env.DEV && path === '/design-lab';
   const demo = path === '/demo' || path.startsWith('/demo/');
   const organizationKey = organizationId(url.searchParams.get('orquestra') ?? '');
-  usePageFocus(location, lab ? 'Design Lab · Concentus' : demo ? 'Protótipos S01 · Concentus' : 'Concentus');
+  usePageFocus(
+    location,
+    lab ? 'Design Lab · Concentus' : demo ? 'Protótipos S01 · Concentus' : 'Concentus',
+  );
 
   return (
     <>

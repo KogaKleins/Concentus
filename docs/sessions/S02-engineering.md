@@ -21,6 +21,8 @@ Tabelas de todos os domínios; autenticação; mutation testing completo; checks
 IDs: ENG-001, ENG-002 (higiene e sustentabilidade estrutural). [development](../development.md) · [testing](../testing.md) · [architecture](../architecture.md) · [security](../security.md).
 Registrar critérios específicos e casos antes do código, incluindo negações e efeitos de concorrência quando aplicáveis.
 
+A [matriz de execução da S02](S02-criteria.md) relaciona cenários e evidências a cada critério.
+
 ## Critérios de aceite
 Scripts ativos executam ferramentas reais; CI demonstra falha e sucesso controlados; catálogo identifica critério ativo sem evidência, skip, falha e pai parcialmente validado; snapshots estáveis e alterações exigem revisão; harness registra ambiente e medidas reproduzíveis; migração inicial e rollback operacional testável em banco descartável; relatório coverage e Playwright trace; CI real validado em push e PR quando aplicável; artefatos não contêm segredo.
 

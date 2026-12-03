@@ -16,14 +16,19 @@ import { AppearanceControl, type AppearanceSettings } from '../appearance/Appear
 import { palettes, resolvePalette } from '../appearance/theme';
 import { Brand, RouteLink } from '../ui';
 import { navigate } from '../routes';
-import {
-  organizationId,
-  organizations,
-  type DemoOrganization,
-  type DemoWork,
-} from './fixtures';
+import { organizationId, organizations, type DemoOrganization, type DemoWork } from './fixtures';
 import { Score } from './Score';
-import { MusicalIcon, Button, Field, TextInput, Select, PageHeading, Status, Table, EmptyState } from '../design-system';
+import {
+  MusicalIcon,
+  Button,
+  Field,
+  TextInput,
+  Select,
+  PageHeading,
+  Status,
+  Table,
+  EmptyState,
+} from '../design-system';
 
 const sections = [
   { label: 'Repertório', href: '/demo/repertorio', icon: 'repertoire' as const },
@@ -33,23 +38,15 @@ const sections = [
 ];
 
 function State({ state }: { state: DemoWork['state'] }) {
-  const tone = state === 'Disponível' ? 'success' : state === 'Em preparação' ? 'warning' : 'neutral';
+  const tone =
+    state === 'Disponível' ? 'success' : state === 'Em preparação' ? 'warning' : 'neutral';
   return <Status tone={tone}>{state}</Status>;
 }
 
-function Repertoire({
-  organization,
-  suffix,
-}: {
-  organization: DemoOrganization;
-  suffix: string;
-}) {
+function Repertoire({ organization, suffix }: { organization: DemoOrganization; suffix: string }) {
   return (
     <>
-      <PageHeading
-        title="Meu repertório"
-        subtitle="Partituras e partes para o próximo programa."
-      />
+      <PageHeading title="Meu repertório" subtitle="Partituras e partes para o próximo programa." />
       <section className="program" aria-labelledby="program-title">
         <div className="program-copy">
           <span className="program-label">
@@ -96,13 +93,7 @@ function Repertoire({
   );
 }
 
-function Catalog({
-  organization,
-  suffix,
-}: {
-  organization: DemoOrganization;
-  suffix: string;
-}) {
+function Catalog({ organization, suffix }: { organization: DemoOrganization; suffix: string }) {
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState('todos');
   const term = query.trim().toLocaleLowerCase('pt-BR');
@@ -270,8 +261,12 @@ function Access({ organization }: { organization: DemoOrganization }) {
           <p>Prévia dos campos de autenticação.</p>
           <fieldset disabled>
             <legend className="sr-only">Campos ilustrativos</legend>
-            <Field label="E-mail"><TextInput type="email" placeholder="nome@example.com" /></Field>
-            <Field label="Senha"><TextInput type="password" /></Field>
+            <Field label="E-mail">
+              <TextInput type="email" placeholder="nome@example.com" />
+            </Field>
+            <Field label="Senha">
+              <TextInput type="password" />
+            </Field>
             <Button type="button">Entrar</Button>
           </fieldset>
         </section>
@@ -357,7 +352,11 @@ export function Demo({
               href={href + suffix}
               aria-current={active === href ? 'page' : undefined}
             >
-              {Icon ? <MusicalIcon name={Icon} size={19} /> : <LogIn size={19} strokeWidth={1.75} aria-hidden="true" />}
+              {Icon ? (
+                <MusicalIcon name={Icon} size={19} />
+              ) : (
+                <LogIn size={19} strokeWidth={1.75} aria-hidden="true" />
+              )}
               <span>{label}</span>
             </RouteLink>
           ))}
@@ -379,7 +378,11 @@ export function Demo({
                 onChange={(event) => setPreviewPalette(event.target.value)}
               >
                 <option value="">Paleta da orquestra</option>
-                {Object.entries(palettes).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+                {Object.entries(palettes).map(([id, label]) => (
+                  <option key={id} value={id}>
+                    {label}
+                  </option>
+                ))}
               </Select>
               <ChevronDown size={13} aria-hidden="true" />
             </label>
@@ -402,7 +405,10 @@ export function Demo({
                 title="Prévia indisponível"
                 subtitle="Escolha uma seção para continuar."
               />
-              <RouteLink className="ds-button ds-button--primary" href={`/demo/repertorio${suffix}`}>
+              <RouteLink
+                className="ds-button ds-button--primary"
+                href={`/demo/repertorio${suffix}`}
+              >
                 Voltar ao repertório
               </RouteLink>
             </>

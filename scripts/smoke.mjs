@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
-import { after, before, test } from 'node:test';
+import { afterAll, beforeAll, test } from 'vitest';
 import { fileURLToPath } from 'node:url';
 
 const api = new URL('http://127.0.0.1:3000');
@@ -40,7 +40,7 @@ async function start(url, cwd, args) {
   throw new Error(`Tempo de inicialização excedido em ${url.host}.`);
 }
 
-before(async () => {
+beforeAll(async () => {
   await start(new URL('/api/health', api), new URL('../apps/api/', import.meta.url), [
     'dist/main.js',
   ]);
@@ -50,7 +50,7 @@ before(async () => {
   ]);
 });
 
-after(() => {
+afterAll(() => {
   for (const child of processes) child.kill('SIGTERM');
 });
 

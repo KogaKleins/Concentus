@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { test } from 'node:test';
+import { test } from 'vitest';
 
-const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
+const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const catalog = JSON.parse(read('icons.json'));
 const sprite = read('musical-icons.svg');
 const presentation = {
@@ -15,18 +15,25 @@ const presentation = {
 };
 
 function attributes(source) {
-  return Object.fromEntries([...source.matchAll(/([\w-]+)="([^"]*)"/g)]
-    .map(([, key, value]) => [key, value]));
+  return Object.fromEntries(
+    [...source.matchAll(/([\w-]+)="([^"]*)"/g)].map(([, key, value]) => [key, value]),
+  );
 }
 
 test('VIS-001.1 — 24 canonical SVGs and sprite match geometry and drawing attributes', () => {
   assert.equal(catalog.length, 24);
-  assert.equal(new Set(catalog.map(icon => icon.id)).size, 24);
-  assert.deepEqual(readdirSync(new URL('icons/', import.meta.url)).sort(),
-    catalog.map(icon => `${icon.id}.svg`).sort());
-  const symbols = [...sprite.matchAll(/<symbol\s+([^>]+)>([\s\S]*?)<\/symbol>/g)]
-    .map(([, attrs, geometry]) => ({ ...attributes(attrs), geometry }));
-  assert.deepEqual(symbols.map(symbol => symbol.id).sort(), catalog.map(icon => icon.id).sort());
+  assert.equal(new Set(catalog.map((icon) => icon.id)).size, 24);
+  assert.deepEqual(
+    readdirSync(new URL('icons/', import.meta.url)).sort(),
+    catalog.map((icon) => `${icon.id}.svg`).sort(),
+  );
+  const symbols = [...sprite.matchAll(/<symbol\s+([^>]+)>([\s\S]*?)<\/symbol>/g)].map(
+    ([, attrs, geometry]) => ({ ...attributes(attrs), geometry }),
+  );
+  assert.deepEqual(
+    symbols.map((symbol) => symbol.id).sort(),
+    catalog.map((icon) => icon.id).sort(),
+  );
 
   const geometries = new Set();
   for (const { id, label } of catalog) {
@@ -38,9 +45,15 @@ test('VIS-001.1 — 24 canonical SVGs and sprite match geometry and drawing attr
     const { xmlns, ...canonical } = attributes(svg[1]);
     assert.equal(xmlns, 'http://www.w3.org/2000/svg', id);
     assert.deepEqual(canonical, presentation, id);
-    assert.deepEqual(symbols.find(symbol => symbol.id === id), {
-      id, ...canonical, geometry: svg[3],
-    }, id);
+    assert.deepEqual(
+      symbols.find((symbol) => symbol.id === id),
+      {
+        id,
+        ...canonical,
+        geometry: svg[3],
+      },
+      id,
+    );
     geometries.add(svg[3]);
   }
   assert.equal(geometries.size, 24);

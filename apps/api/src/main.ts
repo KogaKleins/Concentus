@@ -1,12 +1,13 @@
 import 'reflect-metadata';
 import { Controller, Get, Module } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
+import { healthResponse } from './health-contract.js';
 
 @Controller('health')
 class HealthController {
   @Get()
   getHealth(): { status: 'ok' } {
-    return { status: 'ok' };
+    return healthResponse.parse({ status: 'ok' });
   }
 }
 

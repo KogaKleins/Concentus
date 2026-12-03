@@ -41,17 +41,76 @@ do PostgreSQL após o Compose informar o estado `healthy`:
 docker compose exec -T postgres psql -U concentus_local -d concentus_dev -tAc 'SELECT 1'
 ```
 
-## Verificações da fundação
+## Verificações de engenharia
 
 ```bash
-pnpm typecheck
-pnpm build
-pnpm test
+pnpm exec playwright install chromium --only-shell
+pnpm verify
 ```
 
-O smoke inicia os processos do build nas portas locais 3000 e 4173.
-Encerre `pnpm dev` antes de executá-lo. As verificações adicionais de
-engenharia são previstas na [S02](docs/sessions/S02-engineering.md).
+Execute com o Docker disponível para o PostgreSQL descartável e as portas
+3000, 4173 e 5173 livres. O `verify` usa instalação congelada, lint, formatação,
+tipos, build, testes, cobertura, auditorias, navegador e carga. A referência de
+execução do navegador no CI é Ubuntu 24.04. Para executar etapas específicas:
+
+```bash
+pnpm lint
+pnpm format:check
+pnpm build
+pnpm test
+pnpm test:integration
+pnpm test:coverage
+pnpm test:e2e
+pnpm test:load
+pnpm audit:repo
+pnpm test:catalog test-results/engineering-<id-da-execução>
+```
+
+`test`, `test:e2e` e `test:load` usam o build local. O catálogo cruza a
+descoberta e os resultados dos runners com a [matriz da sessão](docs/sessions/S02-criteria.md).
+Os aceites manuais de novos critérios registram ID, commit, método e referência
+persistente em `engineering/manual-evidence.json`.
+`test-results/engineering-*` recebe o catálogo, os relatórios de execução e a
+triagem. A cobertura HTML e JSON fica em `coverage/`, os traces e diffs em
+`test-results/playwright/`, e a medição inicial de `GET /api/health` em
+`artifacts/s02/load.json`. Os perfis de carga versionados descrevem volumes
+para sessões de domínio. A medição inicial usa apenas a resposta fixa do health.
+
+### Migrações e contrato HTTP
+
+Após `pnpm build`, execute `pnpm db:migrate` com `DATABASE_URL` definida para o
+PostgreSQL local de desenvolvimento. SQL em `database/migrations/` é aplicado
+explicitamente pelo Kysely, com histórico e transação no PostgreSQL. Os testes
+de integração iniciam e descartam seu próprio banco. A recuperação exercitada
+usa backup e restauração em banco separado. `pnpm openapi` imprime o contrato
+OpenAPI 3.1 do health a partir do schema Zod.
+
+### Regressão visual
+
+Para examinar novas candidatas visuais, escolha um subdiretório ainda vazio
+sob `artifacts/s02`. Exemplo após o build:
+
+```bash
+CONCENTUS_VISUAL_CANDIDATES=artifacts/s02/visual-revisao pnpm test:e2e tests/e2e/visual.spec.mts
+```
+
+A comparação comum usa os PNGs aprovados em `tests/e2e/__snapshots__/`.
+Guarde o diff e a aprovação explícita antes de promover qualquer candidata.
+
+### Auditoria e limpeza
+
+`pnpm audit:repo` escreve `test-results/repo-audit.json`. O comando sinaliza
+violações verificáveis, candidatos a revisão e erros de ferramenta.
+`engineering/audit-exceptions.json` registra exceções pontuais.
+
+```bash
+pnpm clean:generated test-results/repo-audit.json coverage/coverage-summary.json
+```
+
+O comando simula com os caminhos informados. Após conferir a saída, passe
+`--apply` antes dos caminhos para aplicar a seleção. As referências visuais,
+traces e evidências seguem a [política de retenção](docs/development.md#higiene-e-ciclo-de-vida-do-repositório).
+Use o [modelo de relatório](docs/sessions/report-template.md) para a entrega.
 
 ## Galeria de protótipos
 
@@ -83,4 +142,5 @@ alterações verificadas diretamente na `main`, conforme a
 homologação humana da S01 e do complemento S01-CV.
 
 ## Design Lab
+
 No servidor de desenvolvimento, abra <http://127.0.0.1:5173/design-lab>. Catálogo interno de marca, 24 ícones, tokens, componentes e paletas Concentus, Alto e OSSA; não destinado à produção. Consulte [regras do Design System](docs/design.md). O catálogo possui dez capítulos e controles de densidade, tema, paleta e tamanho dos ícones. O [aceite da S01-CV](docs/sessions/S01-CV-design-system.md#homologação-humana) registra a referência para a S02.

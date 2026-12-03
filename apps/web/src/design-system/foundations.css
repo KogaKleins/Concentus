@@ -42,7 +42,8 @@
 }
 
 @media (pointer: coarse) {
-  :root, [data-density='compact'] {
+  :root,
+  [data-density='compact'] {
     --control-height-sm: 2.75rem;
     --control-height: 2.75rem;
     --control-height-lg: 3.25rem;

@@ -10,7 +10,10 @@ export function RouteLink(props: ComponentProps<'a'>) {
 export function Brand({ darkSurface = false }: { darkSurface?: boolean } = {}) {
   return (
     <RouteLink href="/" className="brand" aria-label="Concentus · Início">
-      <span className={darkSurface ? 'brand-art brand-art--dark-surface' : 'brand-art'}><img className="brand-logo brand-logo--light" src={logoLight} alt="" /><img className="brand-logo brand-logo--dark" src={logoDark} alt="" /></span>
+      <span className={darkSurface ? 'brand-art brand-art--dark-surface' : 'brand-art'}>
+        <img className="brand-logo brand-logo--light" src={logoLight} alt="" />
+        <img className="brand-logo brand-logo--dark" src={logoDark} alt="" />
+      </span>
     </RouteLink>
   );
 }

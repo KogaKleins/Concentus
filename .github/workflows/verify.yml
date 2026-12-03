@@ -1,0 +1,48 @@
+name: Engenharia
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: Preparar ferramentas
+        run: |
+          corepack enable pnpm
+          pnpm install --frozen-lockfile
+          pnpm exec playwright install --with-deps chromium --only-shell
+      - name: Verificar
+        run: pnpm verify
+      - name: Guardar resultados
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: engineering-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            coverage/
+            test-results/engineering-*/stages.json
+            test-results/engineering-*/catalog.json
+            test-results/engineering-*/repo-audit.json
+            test-results/engineering-*/load.json
+            test-results/engineering-*/vitest-discovery.json
+            test-results/engineering-*/vitest-run.json
+            test-results/engineering-*/playwright-discovery.json
+            test-results/engineering-*/playwright-run.json
+            test-results/playwright/**/*.zip
+            test-results/playwright/**/*.png
