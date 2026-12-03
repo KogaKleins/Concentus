@@ -21,9 +21,9 @@ Limite da biblioteca nunca ampliado; atribuição específica preservada ao muda
 
 ## Verificações e evidências
 TDD independente: públicos sobrepostos, voz padrão vs específica, grupo/naipes, rascunho, retirada, vínculo inativo, cross-tenant, concorrência, snapshot, mudanças de voz/naipe, rollback de evento, busca/listagem e E2E maestro→músico; mutação seletiva. Verificar lint, formatação, typecheck, build, testes e catálogo aplicáveis conforme scripts existentes; executar pnpm verify quando disponível. Indicar explicitamente qualquer verificação inexistente, falha ou não executada, sem tratar como sucesso.
-Revisão: Testes Sol Extra; revisão independente Astra Médio antes do merge.
+Revisão: Testes Sol Extra; revisão independente Astra Médio antes da integração.
 
 ## Encerramento e transição
-Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Humano revisa diff, testes e autoriza integração; não faça merge.
+Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Integre diretamente na main ou por branch/PR conforme development.md, após verificações e revisões exigidas; humano homologa a sessão.
 Próxima sessão (somente após homologação): **S11 — Gestão avançada do acervo**; modelo **GPT-6.2 Sol Alto**; [contrato](S11-bulk-versioning.md).
 Se bloqueado, declarar bloqueio e recomendar esforço adequado para investigação, sem avançar.

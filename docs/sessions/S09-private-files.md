@@ -24,6 +24,6 @@ TDD independente; integração storage/scanner real de teste, arquivo EICAR segu
 Revisão: Testes Sol Extra; revisão independente Astra Médio.
 
 ## Encerramento e transição
-Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Humano revisa diff, testes e autoriza integração; não faça merge.
+Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Integre diretamente na main ou por branch/PR conforme development.md, após verificações e revisões exigidas; humano homologa a sessão.
 Próxima sessão (somente após homologação): **S10 — Distribuição e publicação musical**; modelo **GPT-6.2 Sol Extra**; [contrato](S10-distribution.md).
 Se bloqueado, declarar bloqueio e recomendar esforço adequado para investigação, sem avançar.

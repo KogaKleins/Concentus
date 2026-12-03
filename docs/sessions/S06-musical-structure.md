@@ -24,6 +24,6 @@ CRUD, validação, duplicatas conforme regra, integridade referencial, permissõ
 Revisão: Sol Médio para CRUD isolado; Sol Alto para revisão de relacionamentos.
 
 ## Encerramento e transição
-Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Humano revisa diff, testes e autoriza integração; não faça merge.
+Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Integre diretamente na main ou por branch/PR conforme development.md, após verificações e revisões exigidas; humano homologa a sessão.
 Próxima sessão (somente após homologação): **S07 — Grupos, vínculos e atribuições padrão**; modelo **GPT-6.2 Sol Alto**; [contrato](S07-musical-memberships.md).
 Se bloqueado, declarar bloqueio e recomendar esforço adequado para investigação, sem avançar.

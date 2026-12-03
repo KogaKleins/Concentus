@@ -24,6 +24,6 @@ FK e ciclo, número de catálogo, acesso de rascunho, limites de biblioteca, ten
 Revisão: Revisão de autorização Sol Extra; nenhuma regra de arquivo simulada como pronta.
 
 ## Encerramento e transição
-Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Humano revisa diff, testes e autoriza integração; não faça merge.
+Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Integre diretamente na main ou por branch/PR conforme development.md, após verificações e revisões exigidas; humano homologa a sessão.
 Próxima sessão (somente após homologação): **S09 — Infraestrutura de arquivos privados**; modelo **GPT-6.2 Sol Extra**; [contrato](S09-private-files.md).
 Se bloqueado, declarar bloqueio e recomendar esforço adequado para investigação, sem avançar.

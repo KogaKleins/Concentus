@@ -24,6 +24,6 @@ Combinações válidas/inválidas, múltiplas vozes, membro sem instrumento, lid
 Revisão: Sol Alto; Sol Extra se houver concorrência/decisão de autorização.
 
 ## Encerramento e transição
-Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Humano revisa diff, testes e autoriza integração; não faça merge.
+Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Integre diretamente na main ou por branch/PR conforme development.md, após verificações e revisões exigidas; humano homologa a sessão.
 Próxima sessão (somente após homologação): **S08 — Estrutura do acervo**; modelo **GPT-6.2 Sol Alto**; [contrato](S08-catalog.md).
 Se bloqueado, declarar bloqueio e recomendar esforço adequado para investigação, sem avançar.

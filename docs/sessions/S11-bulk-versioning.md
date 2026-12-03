@@ -24,6 +24,6 @@ Associação, aliases ambíguos, falhas parciais/retries, lote concorrente, vers
 Revisão: Sol Extra para concorrência e armazenamento; R03 obrigatório.
 
 ## Encerramento e transição
-Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Humano revisa diff, testes e autoriza integração; não faça merge.
+Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Integre diretamente na main ou por branch/PR conforme development.md, após verificações e revisões exigidas; humano homologa a sessão.
 Próxima sessão (somente após homologação): **R03 — Auditoria do núcleo musical**; modelo **GPT-6.2 Astra Médio**; [contrato](R03-musical-core-review.md).
 Se bloqueado, declarar bloqueio e recomendar esforço adequado para investigação, sem avançar.
