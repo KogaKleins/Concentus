@@ -5,7 +5,6 @@ import {
   CalendarDays,
   ChevronDown,
   ChevronsUpDown,
-  CircleCheck,
   Clock3,
   LogIn,
   Search,
@@ -25,7 +24,7 @@ import {
 } from './fixtures';
 import { Score } from './Score';
 import { MusicalIcon } from '../design-system/MusicalIcon';
-import { Button, PageHeading, Status } from '../design-system/components';
+import { Button, Field, TextInput, Select, PageHeading, Status, Table, EmptyState } from '../design-system/components';
 
 const sections = [
   { label: 'Repertório', href: '/demo/repertorio', icon: 'repertoire' as const },
@@ -147,7 +146,7 @@ function Catalog({
           </label>
         </div>
         {works.length ? (
-          <table>
+          <Table>
             <thead>
               <tr>
                 <th scope="col">Obra</th>
@@ -178,9 +177,9 @@ function Catalog({
                 </tr>
               ))}
             </tbody>
-          </table>
+          </Table>
         ) : (
-          <p className="empty">Nenhuma obra corresponde à busca ou ao filtro.</p>
+          <EmptyState>Nenhuma obra corresponde à busca ou ao filtro.</EmptyState>
         )}
       </section>
     </>
@@ -204,10 +203,10 @@ function Work({ work, suffix }: { work: DemoWork; suffix: string }) {
           </span>
           <label className="field">
             <span className="sr-only">Zoom da partitura</span>
-            <select value={zoom} onChange={(event) => setZoom(event.target.value)}>
+            <Select value={zoom} onChange={(event) => setZoom(event.target.value)}>
               <option value="normal">Ajustar</option>
               <option value="wide">Ampliar</option>
-            </select>
+            </Select>
           </label>
         </div>
         <div
@@ -238,9 +237,7 @@ function Communications({ organization }: { organization: DemoOrganization }) {
           <p className="message-meta">
             <CalendarDays size={16} aria-hidden="true" /> {organization.rehearsal}
           </p>
-          <span className="state available">
-            <CircleCheck size={14} aria-hidden="true" /> Ciência registrada no exemplo
-          </span>
+          <Status tone="success">Ciência registrada no exemplo</Status>
         </article>
         <article>
           <span className="message-label">
@@ -274,12 +271,8 @@ function Access({ organization }: { organization: DemoOrganization }) {
           <p>Prévia dos campos de autenticação.</p>
           <fieldset disabled>
             <legend className="sr-only">Campos ilustrativos</legend>
-            <label>
-              E-mail <input type="email" placeholder="nome@example.com" />
-            </label>
-            <label>
-              Senha <input type="password" />
-            </label>
+            <Field label="E-mail"><TextInput type="email" placeholder="nome@example.com" /></Field>
+            <Field label="Senha"><TextInput type="password" /></Field>
             <Button type="button">Entrar</Button>
           </fieldset>
         </section>
@@ -295,7 +288,7 @@ function Access({ organization }: { organization: DemoOrganization }) {
                   <strong>{profile.name}</strong>
                   <span>{profile.role}</span>
                 </span>
-                {!profile.active && <span className="state draft">Inativo</span>}
+                {!profile.active && <Status>Inativo</Status>}
               </li>
             ))}
           </ul>
