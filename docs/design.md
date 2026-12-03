@@ -48,7 +48,10 @@ e a [iconografia musical](design-system/referencias/iconografia_musical_concentu
   ópticas de contorno, abertura dos arcos e espaçamento do lettering em
   relação à prancha raster. O acervo atual tem assinaturas horizontais e
   símbolos isolados. As assinaturas verticais da prancha ainda carecem de
-  arquivos canônicos exportados.
+  arquivos canônicos exportados. Para o símbolo isolado, a prancha mostra
+  versões bicolores sobre as duas superfícies. Os ativos atuais incluem
+  a versão escura bicolor e uma versão monocromática adaptável. A versão
+  clara bicolor do símbolo aparece na assinatura horizontal.
 - Ícone compacto. O favicon usa a clave e o livro em dourado sobre fundo
   escuro, como as versões reduzidas da prancha. A versão grande com o
   símbolo completo corresponde à referência para a futura PWA em S15.

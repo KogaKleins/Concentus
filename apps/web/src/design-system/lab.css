@@ -31,7 +31,7 @@
 .ds-brand-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space-3); }
 .ds-brand-grid>div { display:grid; place-items:center; padding:var(--space-6); border:var(--border-width) solid var(--border); border-radius:var(--radius); }
 .ds-brand-grid img { width:100%; max-width:20rem; height:auto; }
-.ds-brand-grid img.ds-brand-symbol { width:6rem; }
+.ds-brand-grid img.ds-brand-symbol { width:min(100%,6rem); }
 /* Brand comparison intentionally uses stable paper/inverse surfaces, independent of mode. */
 .ds-brand-light { background:var(--paper); }
 .ds-brand-dark { background:var(--sidebar); }
@@ -41,13 +41,21 @@
 .ds-space-list span { background:var(--primary); height:var(--icon-md); }
 .ds-lab-toolbar { display:flex; flex-wrap:wrap; align-items:end; gap:var(--space-3); margin-block:var(--space-3); }
 .ds-lab-toolbar .ds-field { flex:1 1 12rem; }
-.ds-preview-scroll { overflow:auto; max-width:100%; padding-block:var(--space-4); }
+.ds-preview-scroll { overflow:auto; container-type:inline-size; max-width:100%; padding-block:var(--space-4); }
 .ds-preview-frame { display:grid; gap:var(--space-3); padding:var(--space-4); border:var(--border-width) solid var(--border); background:var(--background); }
-.ds-preview-frame > .ds-button { justify-self:start; }
+.ds-preview-frame > .ds-button {
+  justify-self:start;
+  max-inline-size:min(100%, calc(100cqi - 2 * var(--space-4) - 2 * var(--border-width)));
+}
 @media(max-width:64rem) { .ds-icon-grid,.ds-swatches { grid-template-columns:repeat(3,minmax(0,1fr)); } .ds-lab-examples { grid-template-columns:1fr; } }
 @media(max-width:48rem) {
   .ds-lab-shell { grid-template-columns:minmax(0,1fr); }
   .ds-lab-nav { flex-direction:row; flex-wrap:wrap; border-inline-end:0; border-bottom:var(--border-width) solid var(--border); }
   .ds-lab-header>.ds-row { margin-inline-start:0; }
 }
-@media(max-width:28rem) { .ds-lab-panel { padding:var(--space-3); } .ds-brand-grid { grid-template-columns:1fr; } .ds-swatches { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:28rem) {
+  .ds-lab-panel { padding:var(--space-3); }
+  .ds-brand-grid { grid-template-columns:minmax(0,1fr); }
+  .ds-brand-grid>div { padding:min(var(--space-6),7vw); }
+  .ds-swatches { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}

@@ -430,6 +430,10 @@ th a:hover {
 .catalog .ds-table td {
   font-size: 0.84rem;
 }
+.catalog .ds-table .work-title {
+  min-inline-size: min-content;
+  overflow-wrap: normal;
+}
 .catalog .ds-table tbody tr:hover {
   background: var(--subtle);
 }
@@ -555,6 +559,38 @@ th a:hover {
 }
 .profiles li:last-child {
   border: 0;
+}
+
+@media (max-width: 24rem) {
+  .workspace-main,
+  .topbar {
+    padding-inline: min(var(--space-4), 4vw);
+  }
+  .toolbar {
+    padding-inline: min(var(--space-3), 3vw);
+  }
+  .organization-control,
+  .topbar-controls .ds-input-group,
+  .field-filter {
+    --group-input-start: var(--space);
+    --group-input-end: var(--space);
+  }
+  .organization-control {
+    --group-input-end: calc(var(--icon-md) + var(--space-2));
+  }
+  .field-filter {
+    flex-basis: 100%;
+    --group-icon-start: var(--space);
+  }
+  .field-filter > .ds-input {
+    flex: 1;
+  }
+}
+
+@media (max-width: 11rem) {
+  .side-nav {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 359px) {

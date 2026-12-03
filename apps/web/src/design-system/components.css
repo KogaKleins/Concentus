@@ -32,7 +32,9 @@
   border:var(--border-width) solid var(--input); border-radius:var(--radius-sm);
   color:var(--muted-foreground); background:var(--surface);
 }
-.ds-input-group > svg:first-child { margin-inline-start:calc(var(--space-3) - var(--border-width)); }
+.ds-input-group > svg:first-child {
+  margin-inline-start:var(--group-icon-start, calc(var(--space-3) - var(--border-width)));
+}
 .ds-input-group > .ds-input {
   inline-size:var(--group-input-width, auto); max-inline-size:100%;
   min-block-size:calc(var(--input-group-height, var(--control-height)) - 2 * var(--border-width));

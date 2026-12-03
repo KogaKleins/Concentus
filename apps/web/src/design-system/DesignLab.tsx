@@ -212,7 +212,7 @@ export default function DesignLab({
           </>}
           {chapter === 'responsive' && <section className="ds-lab-panel"><h2>Composição sob largura limitada</h2>
             <Field label="Largura da área de exemplo"><Select value={width} onChange={e => setWidth(Number(e.target.value))}>
-              <option value={390}>390 px — mobile</option><option value={768}>768 px — tablet</option><option value={1440}>1440 px — desktop</option>
+              <option value={390}>390 px</option><option value={768}>768 px</option><option value={1440}>1440 px</option>
             </Select></Field>
             <div className="ds-preview-scroll" role="region" aria-label="Prévia com rolagem horizontal" tabIndex={0}><div className="ds-preview-frame" style={{width}}>
               <h3>Meu repertório</h3><Notice title="Próximo ensaio">Concerto de Inverno · Dados fictícios</Notice>{sampleTable()}
