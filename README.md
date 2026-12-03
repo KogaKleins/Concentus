@@ -1,26 +1,19 @@
 # Concentus
 
-Concentus é uma plataforma multi-orquestra, mobile-first, para gestão de membros,
-naipes, salas, bibliotecas, repertórios, comunicados e notificações.
+Plataforma de gestão orquestral: organização musical, acervo, distribuição personalizada e comunicação institucional. Orquestras são o público principal; outras formações podem utilizar o domínio sem personalizações prematuras.
 
-O nome de cada orquestra é um dado configurável do tenant, não parte da identidade
-do produto. Concentus mantém a mesma identidade visual em toda a plataforma. A
-orquestra aparece como contexto por nome, símbolo e imagens permitidas em espaços
-controlados, sem alterar cores, tipografia, componentes ou navegação do produto.
+**Estado:** baseline de planejamento consolidada em 02/12/2026; implementação ainda não iniciada.
 
-> Estado atual: especificação em definição, com versão-alvo 1.0.0. Ainda não há
-> implementação.
+## Comece aqui
+- Desenvolvedor humano: [roteiro completo e modelos recomendados](docs/roadmap.md).
+- Agente: [AGENTS.md](AGENTS.md), depois o contrato da sessão indicado no roteiro.
+- Produto: [escopo](docs/product.md) e [domínio e autorização](docs/domain.md).
+- Engenharia: [arquitetura](docs/architecture.md), [segurança](docs/security.md), [desenvolvimento](docs/development.md), [testes](docs/testing.md).
+- Interface: [direção visual e aprovação](docs/design.md).
+- [Índice dos contratos](docs/sessions/README.md).
 
-## Documentação
+A primeira sessão é S01, com GPT-6.2 Sol Alto. Não há comandos de execução do aplicativo até a fundação ser implementada. Não iniciar S02 antes da homologação de S01.
 
-A fonte central de verdade está em [docs/README.md](docs/README.md). A política de
-releases está em [Versionamento](docs/reference/versioning.md), e mudanças
-relevantes são registradas em [CHANGELOG.md](CHANGELOG.md).
+A especificação de julho foi substituída, não apagada do histórico: [baseline histórica imutável](https://github.com/KogaKleins/Concentus/tree/715c814fd5957771db3b9f5bda8603eb1488e444). Ela serve como referência, não como requisito vigente. Os PDFs de exemplo são preservados; não são dados de produção nem autorização para redistribuir obras.
 
-Comece por:
-
-1. [Foco atual](docs/current-focus.md)
-2. [Visão e escopo](docs/product/vision-and-scope.md)
-3. [Papéis, hierarquia e permissões](docs/product/roles-and-permissions.md)
-4. [Modelo conceitual de dados](docs/architecture/conceptual-data-model.md)
-5. [Fluxos e experiência mobile](docs/ux/flows-and-screens.md)
+Nenhuma funcionalidade ou controle técnico é declarado implementado por esta documentação.
