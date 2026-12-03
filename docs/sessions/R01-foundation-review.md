@@ -9,6 +9,8 @@ Leia ../../AGENTS.md, ../roadmap.md e as referências abaixo. Critérios são m�
 
 Revisar S01–S02 com diff e execução independente; procurar scripts que passam sem testar, cobertura enganosa, catálogo incompleto, CI com privilégios excessivos, lockfile, migração, design não aprovado, instruções inconsistentes. Verificar CI real, evidências de verificações e política de integração simplificada, revisão de arquivos sensíveis, catálogo por critérios atômicos, snapshots aprovados, demonstração isolada, harness de carga e qualidade do handoff.
 
+Validar ENG-002: executar audit:repo, inspecionar relatórios, testar gate negativo, conferir exceções e classificação heurística; provar segurança de clean:generated somente em fixture descartável, sem remover evidências reais. Conferir retenção e registros de delegação, versão revisada e independência. S01-CV homologado não é reaberto por refinamentos opcionais; revisar integração, regressões e controles de qualidade. Seguir encerramento proporcional de development.md.
+
 ## Fora do escopo
 Implementar identidade; corrigir código silenciosamente; alterar gates para aprovação.
 

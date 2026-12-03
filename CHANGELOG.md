@@ -7,6 +7,7 @@
 - Ajustes da simulação de execução: autonomia técnica delimitada, proteção da main antes de S01, critérios atômicos, demonstração e corpus progressivos, inspeção e regressão visual, carga e Definition of Done.
 - Dependências de públicos, versões, jobs/eventos e notificações alinhadas; experiência operacional básica e checkpoints de decisão incorporados às sessões existentes.
 - Complemento S01-CV homologado com marca vetorial, favicon, paleta OSSA, 24 ícones musicais, componentes reutilizáveis e Design Lab de desenvolvimento. A homologação registra a pendência leve de completude dos ativos.
+- Preparação da S02: política de higiene e retenção, delegação limitada de subagentes, revalidação focal e critérios ENG-002 para auditoria estrutural e limpeza segura. Ferramentas ainda não implementadas.
 
 ### Baseline de 2026-12-02
 - Baseline conceitual revisada: escopo, domínio musical, RBAC, acervo, distribuição e comunicação (enquetes essenciais).

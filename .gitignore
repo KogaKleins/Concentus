@@ -36,3 +36,10 @@ coverage/
 
 # Evidências locais de execução
 artifacts/
+
+# Experimentos descartáveis por sessão
+/.tmp/
+
+# Saídas geradas de verificações de navegador
+playwright-report/
+test-results/

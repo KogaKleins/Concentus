@@ -47,6 +47,10 @@ Agrupar dúvidas estruturais no início da sessão afetada; humano decide, agent
 ## Quando parar ou dividir
 Três tentativas consecutivas sem progresso material na mesma falha: parar, evidenciar hipóteses e propor diagnóstico. Nova decisão estrutural, ampliação relevante de domínio, contradição ou contexto insuficiente: bloquear parte afetada, solicitar decisão e criar novo pacote somente com aprovação. Não dividir CRUDs relacionados sem motivo, nem fundir etapas de segurança distintas. Uma sessão pode gerar vários commits/PRs; aceite é por critérios, não por volume. Não avançar automaticamente.
 
+## Sustentabilidade e limites de revisão
+A higiene é parte do encerramento de toda sessão, conforme development.md e testing.md; S02 implementa ENG-002, os comandos audit:repo e clean:generated e a integração de análise ao verify/CI. As auditorias existentes incluem foco estrutural proporcional: R01 valida ferramentas, retenção e gates; R02 revisa duplicação de serviços e dependências; R03 analisa acoplamento e código morto no núcleo; R04 revisa consistência entre módulos e dívida acumulada; R05 confirma limpeza de release e evidências protegidas. Não adicionar auditorias principais.
+Uma conversa principal por contrato, subagentes opcionais delimitados conforme development.md; R01–R05 independentes. Correções e revalidação focal não avançam automaticamente para outro contrato. Um ciclo ordinário de correção/revalidação; se permanecer bloqueio real, obter decisão humana para ampliação. Achados opcionais aceitos explicitamente não impedem avanço; critérios obrigatórios e riscos bloqueantes/altos permanecem vinculantes. Relatório inclui higiene e delegações; a aprovação humana permanece obrigatória.
+
 ## Prompt padrão (copiar no VS Code)
 > Execute a sessão [ID] do Concentus conforme docs/roadmap.md. Leia AGENTS.md, o contrato da sessão e referências. Verifique pré-requisitos, branch e estado do código. Defina critérios e testes antes de implementar; siga a separação de funções para tarefas críticas. Execute somente o escopo autorizado. Não altere requisitos, testes de aceite ou gates para ocultar falhas. Integre conforme development.md, sem force-push nem deploy. Encerre com relatório verificável ou bloqueio. Informe expressamente o próximo ID, caminho e modelo recomendado; aguarde aprovação humana.
 
@@ -73,6 +77,7 @@ R05 só recomenda lançamento quando:
 - Design B aprovado, claro/escuro/system, tokens e troca de paleta, capturas e regressão visual revisadas, mobile/tablet/desktop, acessibilidade e validação humana com músicos/gestores em staging autorizado.
 - Isolamento e autorização comprovados, MFA de plataforma, uploads privados/quarentena e dependências auditadas; nenhum defeito ou vulnerabilidade bloqueante/alta conhecida em aberto; demais riscos documentados e aceitos pelo humano, sem dispensar controles críticos.
 - Perfis de carga e limites acordados atendidos com medições reproduzíveis; implantação e atualização/rollback reproduzíveis, backup e restauração de banco+objetos demonstrados, HTTPS, logs, observabilidade e runbook. Sem produção ou release automática.
+- Higiene estrutural comprovada: auditoria de repositório executada, achados triados, sem resíduos indevidamente rastreados ou substituições obsoletas comprovadas; retenção de evidências e exceções justificadas conforme políticas.
 Não prometer ausência absoluta de bugs. Se algum item obrigatório não estiver comprovado, declarar bloqueio. O humano autoriza lançamento separadamente após R05.
 
 ## Referências
