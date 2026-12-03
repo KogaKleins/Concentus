@@ -10,6 +10,13 @@ Módulos surgem conforme necessidade: identidade, organização, acervo, distrib
 
 Migrações SQL explícitas, sequenciais, imutáveis após integração; sem sincronização automática. Kysely tipado, constraints, FKs compostas quando necessário para integridade entre tenants, índices justificados, transações explícitas. RLS reforça isolamento institucional, não substitui autorização. Modelar apenas a entrega atual, não reproduzir as 54 tabelas antigas. Seeds sintéticos e separados de produção.
 
+## Contratos entre entregas
+- S08 cria modelo e serviço único de públicos segmentados (organização/grupo/naipe/voz/membro), valida mesmo tenant, deduplicação e limite de biblioteca; público ausente em descendente herda, restrição explícita não amplia. Sem publicar/servir consumo musical até S10. S10 reutiliza e especializa esse serviço com atribuições por obra, fotografia, acesso efetivo; S12 reutiliza para comunicados (sem limite de biblioteca, mas com escopo institucional/contextual).
+- S09 representa material separado de versão de arquivo, relação imutável com blob e ponteiro vigente; inicial apenas uma versão, sem UI de histórico. Acesso técnico inicialmente só para gestor autorizado no escopo, sem consumo musical, sempre bloqueado durante quarentena. S10 habilita publicação e consumo autorizado; S11 acrescenta substituição, retenção e restauração sem remodelar o núcleo.
+- Processamento assíncrono confiável entra quando necessário (inclusive S09), usando pg-boss/worker ou outbox transacional aprovado; não aguardar S14 nem duplicar infraestrutura. S10 define eventos de publicação/retirada e S11/S12 reusam contratos; antes de S14, registrar evento durável quando necessário e não prometer notificação. S14 define marco de ativação: sem disparar retrospectivamente avisos antigos por padrão; replay explícito autorizado, deduplicado e testado. Não perder eventos após ativação. Registrar decisões de contrato e compatibilidade no código/testes.
+- Preferência de aparência local em S01; S03 pode sincronizar preferência explícita por conta conforme design, mantendo system por dispositivo, sem editor institucional antecipado.
+- API com paginação limitada, ordenação determinística e filtros autorizados, erros consistentes e operações repetíveis seguras. Verificar custos das consultas e volume sintético conforme testing.md.
+
 ## Estrutura prevista
 - apps/web, apps/api; packages/contracts; database/migrations e database/seeds; infra; docs; .github; compose.yaml; .env.example; pnpm-workspace.yaml; package.json. Criar diretórios quando úteis.
 - Nginx serve SPA e proxy /api na mesma origem; HTTPS em produção; PostgreSQL e object storage internos; Docker Compose local e implantação compatível com servidor Linux único.

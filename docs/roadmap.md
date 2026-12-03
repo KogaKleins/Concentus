@@ -3,7 +3,7 @@
 16 sessões de implementação (S01–S16), cinco auditorias formais (R01–R05), total de 21 marcos planejados. Cada sessão é um pacote de trabalho, não um único commit nem garantia de caber em um contexto. Auditorias e revisões independentes adicionais de mudanças críticas são proporcionais à criticidade. Nenhuma sessão iniciada. A sequência abaixo é a ordem efetiva, incluindo auditorias intercaladas.
 
 ## Como começar no VS Code
-1. Integrar a baseline após revisão humana; atualizar checkout local da main. Ler AGENTS.md e este roteiro.
+1. Integrar a baseline após revisão humana; configurar e verificar proteção básica da main antes de S01 conforme development.md (sem push direto/force push, PR obrigatório). Atualizar checkout local da main. Ler AGENTS.md e este roteiro. Em S02 adicionar checks reais obrigatórios; R01 confirma.
 2. Abrir sessão nova com o modelo indicado, branch própria e contrato específico em docs/sessions. Usar o prompt padrão abaixo. S01 inclui refinamento da direção B aprovada, claro/escuro/system e troca de paleta por tokens desde o início; aprovação humana dos valores finais e layouts antes de homologar.
 3. Agente lê contexto, planeja, prepara critérios/testes, implementa, verifica e entrega relatório. Para regras críticas, autor dos testes de aceite e revisor são sessões independentes; humano aprova critérios. Não autorizar produção.
 4. Revisar diff, resultados CI e evidências; corrigir achados na mesma sessão se localizado, em sessão diagnóstica se bloqueado. Humano integra PR e registra aceite. Não iniciar próximo contrato com bloqueante, verificação obrigatória ausente ou requisito pendente.
@@ -38,6 +38,9 @@
 ## Política de seleção
 Sol Alto padrão para módulos completos. Sol Médio para CRUD/formulários/testes simples dentro de uma tarefa delimitada; Sol Leve para ajustes mecânicos. Sol Extra para implementação e testes críticos, RLS, sessão e concorrência. Astra Médio para R02/R03 (auditorias de segurança e núcleo musical), Astra Alto para R05 (auditoria final); não usar Astra em todos os PRs. R01 e R04 usam Sol Extra, escalando Astra Médio quando necessário. Ultra somente para diagnóstico excepcional com hipótese e escopo. Se Astra indisponível, Sol Extra independente; registrar substituição. Nomes/níveis seguem o seletor do usuário; não pressupõem paridade de custos, disponibilidade ou benchmark. A recomendação é ajustável pelo humano, não pelo agente silenciosamente.
 
+## Checkpoints de decisões (sem novas sessões)
+Agrupar dúvidas estruturais no início da sessão afetada; humano decide, agente registra no contrato, testes e documento vigente. S01: paleta final, tipografia e composição; decisões técnicas rotineiras seguem autonomia delimitada. S03: cadastro público ou por convite, política de senha, sessões e preferências de conta. S04: bootstrap/admin inicial, recuperação MFA, identificação por URL e troca de contexto. S05: expiração de convite e reset. S06–S07: consistência entre instrumentos, naipes, vozes e vínculos. S08: movimentação/exclusão/recuperação, visibilidade de rascunhos e limite de biblioteca. S09: formatos/tamanhos, acesso/download e provedor. S10: fotografia, precedência, mudanças posteriores de vínculo/voz e eventos. S11: retenção de versões. S13: privacidade e visibilidade de resultados. S14: ativação de notificações. S16: provedores de produção, retenção, RPO/RTO, privacidade e validação com usuários. Não antecipar decisões desnecessárias; não inventar as que afetam negócio/segurança.
+
 ## Quando parar ou dividir
 Três tentativas consecutivas sem progresso material na mesma falha: parar, evidenciar hipóteses e propor diagnóstico. Nova decisão estrutural, ampliação relevante de domínio, contradição ou contexto insuficiente: bloquear parte afetada, solicitar decisão e criar novo pacote somente com aprovação. Não dividir CRUDs relacionados sem motivo, nem fundir etapas de segurança distintas. Uma sessão pode gerar vários commits/PRs; aceite é por critérios, não por volume. Não avançar automaticamente.
 
@@ -46,6 +49,15 @@ Três tentativas consecutivas sem progresso material na mesma falha: parar, evid
 
 ## Estado e homologação
 Estados: planejada, em execução, bloqueada, pronta para revisão, homologada. O humano aprova transições de homologação; registrar no roteiro o PR/commit e evidências, sem duplicar relatório integral. O contrato indica critérios mínimos; detalhar progressivamente, sem modificar baseline por conta própria. Marcos semver são indicativos; 1.0 somente após R05 e aprovação humana. Revisões não substituem testes da própria sessão.
+
+## Definition of Done — versão 1.0
+R05 só recomenda lançamento quando:
+- Todos os fluxos essenciais operam de ponta a ponta (identidade, organização musical, acervo, publicação/distribuição, comunicação, ciência, enquetes e notificações); sem botões essenciais fictícios, critérios atômicos ativos rastreáveis e homologados.
+- Build, lint, formatação, tipos, CI, catálogo e testes obrigatórios aprovados; testes negativos e concorrência com banco real, regressão de bugs, mutação seletiva com achados tratados, migração desde versão anterior com preservação de dados. Sem falhas/skips obrigatórios ocultos.
+- Design B aprovado, claro/escuro/system, tokens e troca de paleta, capturas e regressão visual revisadas, mobile/tablet/desktop, acessibilidade e validação humana com músicos/gestores em staging autorizado.
+- Isolamento e autorização comprovados, MFA de plataforma, uploads privados/quarentena e dependências auditadas; nenhum defeito ou vulnerabilidade bloqueante/alta conhecida em aberto; demais riscos documentados e aceitos pelo humano, sem dispensar controles críticos.
+- Perfis de carga e limites acordados atendidos com medições reproduzíveis; implantação e atualização/rollback reproduzíveis, backup e restauração de banco+objetos demonstrados, HTTPS, logs, observabilidade e runbook. Sem produção ou release automática.
+Não prometer ausência absoluta de bugs. Se algum item obrigatório não estiver comprovado, declarar bloqueio. O humano autoriza lançamento separadamente após R05.
 
 ## Referências
 [Instruções de agentes](../AGENTS.md) · [Desenvolvimento](development.md) · [Testes](testing.md) · [Design](design.md) · [Contratos](sessions/README.md).

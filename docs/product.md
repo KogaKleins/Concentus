@@ -15,5 +15,8 @@ Enquetes iniciais: resposta única, prazo opcional, possibilidade de mudar voto 
 
 Fora da primeira implementação: comercialização/assinaturas, ACL genérica, pesos administrativos, fluxo formal de pedidos de alteração, impersonação, editor de papéis, chat/blog, comentários/reação/anonimato, agendamento de comunicados, expiração automática de comunicados, templates, offline com dados privados, apps nativos, SSE e Storybook. Autosave avançado, retomada de uploads e formação reutilizável sofisticada são evoluções. Nenhuma exclusão de escopo essencial por decisão do agente.
 
+## Experiência operacional transversal
+Cada domínio entrega busca, filtros relevantes, ordenação estável e paginação server-side em listagens que podem crescer (membros, obras, materiais, comunicados e notificações), conforme aplicável; consultas respeitam tenant e permissões. Estados de carregamento/vazio/erro/sucesso, recuperação de conexão com mensagens e retry seguro, prevenção de submissões duplicadas, confirmação de ações destrutivas, formulários acessíveis, progresso de uploads. Configurações de conta (perfil, segurança e preferências) e de organização (nome/símbolo, contexto, status e gestão autorizada) integram S03–S05; troca de organização na S04. Não inventar telas sem backend; funcionalidades futuras podem aparecer apenas como protótipo explícito fora do produto real.
+
 ## Aceite de produto
 Usuário encontra apenas materiais destinados a ele; gestores administram conforme papéis sem depender da autoria anterior; obra permite preparar partes e identificar faltantes; comunicação permite confirmar ciência e votar; nenhuma organização vê dados de outra. Validar com usuários reais antes de 1.0.0, em ambiente autorizado.
