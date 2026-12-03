@@ -7,7 +7,7 @@ Pré-requisito: [S05 — Membros, convites e recuperação](S05-members.md) homo
 ## Instruções e escopo
 Leia ../../AGENTS.md, ../roadmap.md e as referências abaixo. Critérios são mínimos e vinculantes; concretize detalhes técnicos da entrega sem alterar regras aprovadas. Para ambiguidades de negócio/segurança, obtenha decisão humana antes de implementar a parte afetada. Atualize critérios específicos e IDs somente com aprovação. Não iniciar a próxima sessão sem homologação humana. Consulte docs/testing.md para critérios negativos aplicáveis, e não simule controles.
 
-Auditar S03–S05: autenticação, recuperação, MFA, sessão, CSRF, rate limit, autorização, isolamento, RLS, transações, convites, proteção do último admin, logs. Ler regras, código e testes; executar com papéis reais. Usar Stryker seletivo em regras críticas quando compatível; documentar sobreviventes.
+Auditar S03–S05, incluindo política de entrada aprovada, critérios atômicos, duas organizações sintéticas, configuração de conta, limpeza de cache/tema ao trocar tenant e evidências de UI: autenticação, recuperação, MFA, sessão, CSRF, rate limit, autorização, isolamento, RLS, transações, convites, proteção do último admin, logs. Ler regras, código e testes; executar com papéis reais. Usar Stryker seletivo em regras críticas quando compatível; documentar sobreviventes.
 
 ## Fora do escopo
 Implementar funcionalidades posteriores; acesso a produção; corrigir sem autorização.

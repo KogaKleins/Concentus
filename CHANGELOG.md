@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased] — 2026-12-02
+## [Unreleased] — 2026-12-03
+- Ajustes da simulação de execução: autonomia técnica delimitada, proteção da main antes de S01, critérios atômicos, demonstração e corpus progressivos, inspeção e regressão visual, carga e Definition of Done.
+- Dependências de públicos, versões, jobs/eventos e notificações alinhadas; experiência operacional básica e checkpoints de decisão incorporados às sessões existentes.
+
+### Baseline de 2026-12-02
 - Baseline conceitual revisada: escopo, domínio musical, RBAC, acervo, distribuição e comunicação (enquetes essenciais).
 - Monólito modular NestJS, React/Vite no lugar de Next.js, PostgreSQL/Kysely SQL-first e fundação progressiva.
 - Política de agentes, testes rastreáveis, roteiro de 16 sessões e cinco auditorias com recomendações de modelo.
