@@ -44,14 +44,13 @@ docker compose exec -T postgres psql -U concentus_local -d concentus_dev -tAc 'S
 ## Verificações de engenharia
 
 ```bash
-pnpm exec playwright install chromium --only-shell
 pnpm verify
 ```
 
 Execute com o Docker disponível para o PostgreSQL descartável e as portas
 3000, 4173 e 5173 livres. O `verify` usa instalação congelada, lint, formatação,
-tipos, build, testes, cobertura, auditorias, navegador e carga. A referência de
-execução do navegador no CI é Ubuntu 24.04. Para executar etapas específicas:
+tipos, build, testes, cobertura, auditorias, navegador e carga. Para executar
+etapas específicas:
 
 ```bash
 pnpm lint
@@ -66,7 +65,8 @@ pnpm audit:repo
 pnpm test:catalog test-results/engineering-<id-da-execução>
 ```
 
-`test`, `test:e2e` e `test:load` usam o build local. O catálogo cruza a
+`test` e `test:load` usam o build local. `test:e2e` gera o build dos servidores
+de teste no contêiner visual. O catálogo cruza a
 descoberta e os resultados dos runners com a [matriz da sessão](docs/sessions/S02-criteria.md).
 Os aceites manuais de novos critérios registram ID, commit, método e referência
 persistente em `engineering/manual-evidence.json`.
@@ -87,8 +87,14 @@ OpenAPI 3.1 do health a partir do schema Zod.
 
 ### Regressão visual
 
-Para examinar novas candidatas visuais, escolha um subdiretório ainda vazio
-sob `artifacts/s02`. Exemplo após o build:
+`pnpm test:e2e` usa a mesma imagem oficial Playwright e a mesma arquitetura
+Linux/amd64 no checkout local e no CI. As versões e os digests estão no
+[Dockerfile visual](engineering/playwright.Dockerfile). Navegador, fontes do
+sistema e bibliotecas nativas vêm dessa imagem. As fontes da aplicação vêm
+do lockfile. Durante os testes, os servidores e o navegador acessam apenas
+o loopback do contêiner.
+
+Para examinar candidatas visuais, use um novo subdiretório de `artifacts/s02`:
 
 ```bash
 CONCENTUS_VISUAL_CANDIDATES=artifacts/s02/visual-revisao pnpm test:e2e tests/e2e/visual.spec.mts

@@ -1,5 +1,5 @@
 import { readFile, readdir, realpath, writeFile } from 'node:fs/promises';
-import { join, relative, resolve } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { git } from './git.mjs';
 
@@ -128,12 +128,15 @@ export function readVitest(discovery, report, root) {
   return { definitions, results, issues };
 }
 
-function playwrightEntries(report, root, discovery) {
+function playwrightEntries(report, discovery) {
   const entries = [];
   function visit(suite, parents) {
     for (const spec of suite.specs ?? []) {
       for (const test of spec.tests) {
-        const path = relative(root, resolve(report.config.rootDir, spec.file));
+        const path = relative(
+          dirname(report.config.configFile),
+          resolve(report.config.rootDir, spec.file),
+        );
         const title = [...parents, spec.title].join(' › ');
         const layer = test.projectName ? `e2e/${test.projectName}` : 'e2e';
         if (discovery) {
@@ -275,8 +278,8 @@ export async function writeCatalog(directory, stages = {}) {
     if (report?.errors?.length)
       runnerIssues.push({ kind: 'runner-errors', runner, count: report.errors.length });
   }
-  const e2eDiscovery = playwrightEntries(playwrightDiscovery, root, true);
-  const e2eRun = playwrightEntries(playwrightRun, root, false);
+  const e2eDiscovery = playwrightEntries(playwrightDiscovery, true);
+  const e2eRun = playwrightEntries(playwrightRun, false);
   const checks = Object.entries(engineeringProof).flatMap(([stage, ids]) =>
     ids.map((id) => ({
       id,

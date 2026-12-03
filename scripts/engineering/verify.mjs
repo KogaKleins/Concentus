@@ -98,7 +98,7 @@ run('playwright-discovery', ['exec', 'playwright', 'test', '--list', '--reporter
   ...installed,
   output: playwrightDiscovery,
 });
-run('playwright', ['exec', 'playwright', 'test', '--reporter=json'], {
+run('playwright', ['--silent', 'test:e2e', '--reporter=json'], {
   requires: ['build'],
   output: playwrightRun,
 });

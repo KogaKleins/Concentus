@@ -58,7 +58,7 @@ for (const viewport of viewports) {
             const capture = await page.screenshot({ animations: 'disabled', caret: 'hide' });
             await writeFile(join(candidateDirectory, file), capture, { flag: 'wx' });
           } else {
-            await expect(page).toHaveScreenshot(file, {
+            await expect.soft(page).toHaveScreenshot(file, {
               animations: 'disabled',
               caret: 'hide',
               maxDiffPixels: 0,

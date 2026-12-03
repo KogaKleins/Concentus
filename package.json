@@ -15,7 +15,7 @@
     "format:check": "prettier --check --ignore-path .gitignore \"{apps,scripts,tests,engineering,.github}/**/*.{ts,mts,tsx,mjs,css,json,html,yaml,yml}\" \"*.{mts,mjs,json}\" README.md docs/sessions/S02-criteria.md",
     "test:coverage": "vitest run --project unit --project component --coverage",
     "test:integration": "vitest run --project integration",
-    "test:e2e": "playwright test",
+    "test:e2e": "bash scripts/engineering/playwright-docker.sh",
     "db:migrate": "node apps/api/dist/migrate.js",
     "api:openapi": "pnpm --filter @concentus/api api:openapi",
     "test:catalog": "node scripts/engineering/catalog.mjs",
