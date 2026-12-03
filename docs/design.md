@@ -24,7 +24,7 @@ As referências aprovadas estão nos [tokens semânticos](../apps/web/src/appear
 
 A referência v02 de marca e iconografia e a paleta OSSA (preto/dourado) foram aprovadas pelo responsável. A direção B, fontes Instrument Sans/Instrument Serif e paletas Concentus/Alto permanecem vigentes. OSSA é um terceiro preset, claro/escuro/system, sem editor institucional antecipado. A marca é própria, com versões vetoriais em [brand](../apps/web/src/design-system/brand); seu dourado é parte da identidade, não autorização para colorir a interface inteira. Use versão adequada à superfície; não usar AudioLines ou outro ícone stock como marca. Favicon próprio; ícones PWA completos serão integrados em S15.
 
-- Fonte canônica: [24 SVGs](../apps/web/src/design-system/icons), [catálogo](../apps/web/src/design-system/icons.json) e sprite derivado. O redesenho manual segue a prancha v02; pequenas diferenças ópticas devem ser revisadas pelo humano. Malha 48, traço 2,6, cantos arredondados, currentColor, tamanhos 16/20/24/32/48. Use MusicalIcon para domínio e Lucide para operações genéricas; sem novos símbolos improvisados. Regenerar sprite e atualizar catálogo/teste juntos.
+- Fonte canônica: [24 SVGs](../apps/web/src/design-system/icons), [catálogo](../apps/web/src/design-system/icons.json) e sprite derivado. O redesenho manual segue a prancha v02 com as diferenças ópticas aceitas na S01-CV. Malha 48, traço 2,6, cantos arredondados, currentColor, tamanhos 16/20/24/32/48. Use MusicalIcon para domínio e Lucide para operações genéricas; sem novos símbolos improvisados. Regenerar sprite e atualizar catálogo/teste juntos.
 - Entrada pública em [design-system/index.ts](../apps/web/src/design-system/index.ts). Componentes: Button, Field, TextInput, Select, TextArea, Checkbox, Status, Notice, Progress, PageHeading, Table, EmptyState, ConfirmAction e Tabs. Reutilizar antes de criar novo componente; evoluir conforme demanda, não duplicar estilos. Primitivas iniciais nativas React sem novas dependências, compatíveis com tokens existentes; não declarar biblioteca shadcn completa. Adoção de primitivas adicionais conforme necessidade e arquitetura.
 - Design Lab em /design-lab somente no servidor dev; usa componentes reais, dez capítulos (visão geral, identidade, cores, tipografia, dimensões, iconografia, componentes, padrões/layouts, responsividade e acessibilidade), permite paletas/modos, densidade, tamanho e pesquisa de ícones. Área de largura simulada não substitui teste de viewport real. Não deve entrar no build de produção. Não confundir com aplicação real; dados fictícios.
 - Verificar 3 paletas × 2 modos, teclado/foco, contraste, overflow 390/768/1440, acessibilidade, capturas e regressão visual. Referências só mudam após aceite humano. Antes de S02, comprovar build, testes, sprite, interação e fidelidade visual no checkout real conforme [S01-CV](sessions/S01-CV-design-system.md). R01 verifica complemento. Não reabrir S01 ou alterar regras de negócio.
@@ -65,6 +65,9 @@ e a [iconografia musical](design-system/referencias/iconografia_musical_concentu
   tokens, seis por modo. As cores de Concentus e Alto seguem os valores
   da S01.
 
-Os SVGs existentes e o favicon foram preservados no ajuste. As diferenças
-ópticas e a ausência das assinaturas verticais ficam para decisão humana
-no aceite de VIS-001.3.
+O responsável homologou a assinatura horizontal, as simplificações dos
+ícones e as diferenças ópticas restantes em 03/12/2026. Os SVGs das duas
+assinaturas verticais e do símbolo isolado claro bicolor ficam como
+pendência leve de completude, sem bloquear o aceite. Os ativos existentes
+e o favicon compõem a referência visual aprovada. Veja o
+[registro da homologação](sessions/S01-CV-design-system.md#homologação-humana).

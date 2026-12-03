@@ -1,6 +1,6 @@
 # S01-CV — Consolidação do Design System
 
-Complemento da S01 já homologada; não é uma nova sessão principal nem altera o escopo da S02. Status: **em implementação e validação**, sem aceite técnico. Referência da S01: commit 94b6f03. Branch feat/design-system-v1, PR #3. Responsável aprovou a direção B, marca, referência v02 dos ícones e tema OSSA. Redesenhos vetoriais e integração real ainda exigem inspeção.
+Complemento da S01 já homologada. **Homologado pelo responsável em 03/12/2026.** Referência da S01: commit `94b6f03`. Implementação revalidada até `00daed1`, na branch `feat/design-system-v1` ([PR #3](https://github.com/KogaKleins/Concentus/pull/3)). O escopo da S02 segue definido em seu próprio contrato.
 
 Modelo para implementação/validação: **GPT-6.2 Sol Alto**. Revisão independente: **GPT-6.2 Sol Extra**. Não iniciar S02 antes da homologação deste complemento. Não reabrir S01. Não criar backend, persistência institucional de temas, autenticação, feature de negócio, Storybook ou infraestrutura de CI nesta etapa.
 
@@ -53,6 +53,31 @@ foco da cor da superfície falhou em VIS-002.1 nas seis variantes. No GREEN,
 a árvore íntegra passou nos 11 testes web e nos dois smokes locais.
 O aceite visual inclui o
 [cotejo com as pranchas aprovadas](../design.md#cotejo-com-as-pranchas-v02).
+
+## Homologação humana
+
+O responsável aceitou a assinatura horizontal atual, as simplificações
+vetoriais dos ícones, incluindo Flauta, Metais e Trombone, e as demais
+diferenças ópticas do cotejo com as pranchas v02. A ausência de SVGs
+canônicos para as duas assinaturas verticais e para o símbolo isolado
+claro bicolor fica como pendência leve de completude dos ativos, sem
+bloquear o aceite de VIS-001.3 ou VIS-007.2.
+
+A revalidação independente em **GPT-6.2 Sol Extra** cobriu `6ac8f9a` e o
+diff do ajuste final registrado em `00daed1`. A validação local passou
+na instalação congelada, no typecheck, no build, nos 11 testes web e nos
+dois smokes HTTP, com zero skips. A matriz em Chrome registrou 270
+medições, 144 verificações de contraste e 69 capturas, sem ocorrências
+do axe no escopo exercitado. Os logs e as capturas foram gerados localmente
+em `artifacts/s01-cv/correcoes-revisao/`.
+
+## Transição para S02
+
+O commit `00daed1`, as pranchas v02 versionadas e os critérios VIS acima
+formam a referência para a regressão visual. As capturas locais orientam
+a seleção de cenários e a comparação inicial. A criação dos snapshots e
+da infraestrutura de testes pertence à S02. A pendência dos três SVGs
+fica registrada sem ampliar o escopo dessa sessão.
 
 ## Roteiro de encerramento
 No checkout da branch, preservar trabalho local; executar instalação congelada e pnpm typecheck, pnpm build, pnpm test. Encerrar dev antes do smoke conforme README. Iniciar pnpm dev e inspecionar /design-lab e /demo, todos os critérios acima. Testar produção com preview do build. Registrar resultados, capturas, limitações e alterações. Resolver bloqueios de implementação, solicitar revisão Sol Extra e aprovação humana; integrar sem force-push. A homologação deste complemento é distinta da S01, que permanece homologada.

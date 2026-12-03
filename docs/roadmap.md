@@ -10,7 +10,7 @@
 5. Abrir nova conversa seguindo o próximo ID e modelo indicados no relatório. Não reutilizar conversas de outras sessões como fonte de verdade.
 
 ## Checkpoint visual anterior à S02
-A S01 permanece homologada. O [complemento S01-CV](sessions/S01-CV-design-system.md), aprovado para execução, consolida a identidade, os tokens, componentes e Design Lab antes da S02. Estado inicial: em implementação e validação; não iniciar S02 até homologação humana e integração do complemento. Modelo de implementação/validação: GPT-6.2 Sol Alto; revisão independente: GPT-6.2 Sol Extra. Não conta como sessão principal adicional.
+A S01 permanece homologada. O [complemento S01-CV](sessions/S01-CV-design-system.md) consolida a identidade, os tokens, os componentes e o Design Lab. É um checkpoint da S01. A S02 segue planejada.
 
 ## Ordem e modelo exatos
 
@@ -59,6 +59,12 @@ A verificação local confirmou instalação congelada, typecheck, build, quatro
 testes aprovados e PostgreSQL saudável no Compose, com `SELECT 1` via TCP.
 O aceite da direção B consta do [registro visual](sessions/S01-design-proposal.md).
 Os critérios da entrega estão na [matriz FND-001](sessions/S01-criteria.md).
+
+**S01-CV homologada pelo responsável em 03/12/2026.** A referência técnica é
+o commit `00daed1`, com revalidação independente em GPT-6.2 Sol Extra.
+A entrega é rastreada no [PR #3](https://github.com/KogaKleins/Concentus/pull/3).
+O [registro de aceite e transição](sessions/S01-CV-design-system.md#homologação-humana)
+reúne as evidências e a pendência leve de completude dos ativos.
 
 ## Definition of Done — versão 1.0
 R05 só recomenda lançamento quando:

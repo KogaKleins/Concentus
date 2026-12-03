@@ -83,4 +83,4 @@ alterações verificadas diretamente na `main`, conforme a
 homologação humana da S01 e do complemento S01-CV.
 
 ## Design Lab
-No servidor de desenvolvimento, abra <http://127.0.0.1:5173/design-lab>. Catálogo interno de marca, 24 ícones, tokens, componentes e paletas Concentus, Alto e OSSA; não destinado à produção. Consulte [regras do Design System](docs/design.md). O catálogo possui dez capítulos e controles de densidade, tema, paleta e tamanho dos ícones. A integração visual deve ser verificada e homologada antes de S02, conforme [S01-CV](docs/sessions/S01-CV-design-system.md).
+No servidor de desenvolvimento, abra <http://127.0.0.1:5173/design-lab>. Catálogo interno de marca, 24 ícones, tokens, componentes e paletas Concentus, Alto e OSSA; não destinado à produção. Consulte [regras do Design System](docs/design.md). O catálogo possui dez capítulos e controles de densidade, tema, paleta e tamanho dos ícones. O [aceite da S01-CV](docs/sessions/S01-CV-design-system.md#homologação-humana) registra a referência para a S02.

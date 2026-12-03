@@ -29,4 +29,4 @@ Próxima sessão (somente após homologação): **R01 — Auditoria da fundaçã
 Se bloqueado, declarar bloqueio e recomendar esforço adequado para investigação, sem avançar.
 
 ## Baseline visual
-S01-CV deve estar homologado antes desta sessão. Usar seus critérios atômicos, evidências e capturas aprovadas como entrada para configurar CI, catálogo e regressão visual Playwright. Preservar marca, iconografia, tokens e componentes; não recriar a identidade. Incluir as três paletas e os dois modos, foco/teclado, dispositivos de referência, ausência do Lab na produção e testes negativos de atualização indevida de snapshots. R01 audita o conjunto.
+Usar a [referência homologada da S01-CV](S01-CV-design-system.md#transição-para-s02), seus critérios VIS e suas evidências para configurar CI, catálogo e regressão visual Playwright. Preservar marca, iconografia, tokens e componentes; não recriar a identidade. Incluir as três paletas e os dois modos, foco/teclado, dispositivos de referência, ausência do Lab na produção e testes negativos de atualização indevida de snapshots. R01 audita o conjunto.
