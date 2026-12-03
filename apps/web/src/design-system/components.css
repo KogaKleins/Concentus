@@ -2,7 +2,8 @@
 .ds-row { display:flex; align-items:center; gap:var(--space-2); flex-wrap:wrap; }
 .ds-button, .ds-tab {
   display:inline-flex; align-items:center; justify-content:center; gap:var(--space-2);
-  min-height:var(--control-height); padding:var(--space) var(--space-4);
+  min-height:var(--control-height); max-inline-size:100%; padding:var(--space) var(--space-4);
+  text-align:center; overflow-wrap:anywhere;
   font:var(--weight-semibold) var(--text-control)/1.3 var(--font-ui);
   border:var(--border-width) solid transparent; border-radius:var(--radius-sm); cursor:pointer;
   transition:background-color var(--motion-fast), color var(--motion-fast);
@@ -23,6 +24,30 @@
   width:100%; min-width:0; min-height:var(--control-height); padding:var(--space-2) var(--space-3);
   border:var(--border-width) solid var(--input); border-radius:var(--radius-sm);
   color:var(--foreground); background:var(--surface); font:var(--weight-normal) var(--text-control)/1.4 var(--font-ui);
+}
+.ds-input-group {
+  --group-input-inset:calc(var(--space-3) - 2 * var(--border-width));
+  display:inline-flex; align-items:center; min-inline-size:0; max-inline-size:100%;
+  min-block-size:var(--input-group-height, var(--control-height));
+  border:var(--border-width) solid var(--input); border-radius:var(--radius-sm);
+  color:var(--muted-foreground); background:var(--surface);
+}
+.ds-input-group > svg:first-child { margin-inline-start:calc(var(--space-3) - var(--border-width)); }
+.ds-input-group > .ds-input {
+  inline-size:var(--group-input-width, auto); max-inline-size:100%;
+  min-block-size:calc(var(--input-group-height, var(--control-height)) - 2 * var(--border-width));
+  padding-block:0;
+  padding-inline:var(--group-input-start, var(--group-input-inset)) var(--group-input-end, var(--group-input-inset));
+  border:0; border-radius:inherit; color:var(--foreground); background:transparent;
+}
+.ds-input-group > select { cursor:pointer; }
+.ds-input-group:focus-within {
+  outline:var(--focus-width) solid var(--ring);
+  outline-offset:var(--focus-offset);
+}
+.ds-input-group > .ds-input:focus-visible { outline:none; }
+@media (pointer: coarse) {
+  .ds-input-group { --input-group-height:calc(var(--control-height) + 2 * var(--border-width)); }
 }
 .ds-input::placeholder { color:var(--muted-foreground); }
 .ds-input[aria-invalid='true'] { border-color:var(--destructive); }
@@ -45,7 +70,7 @@
 .ds-table { width:100%; border-collapse:collapse; text-align:start; }
 .ds-table th,.ds-table td { padding:var(--space-3); border-bottom:var(--border-width) solid var(--border); text-align:start; }
 .ds-table thead { color:var(--muted-foreground); font-size:var(--text-caption); background:var(--subtle); }
-.ds-empty { border:var(--border-width) dashed var(--border); border-radius:var(--radius); color:var(--muted-foreground); padding:var(--space-6); text-align:center; }
+.ds-empty { border:var(--border-width) dashed var(--border); border-radius:var(--radius); color:var(--muted-foreground); padding:var(--space-6); text-align:center; overflow-wrap:anywhere; }
 .ds-progress { display:grid; gap:var(--space-2); font-size:var(--text-control); }
 .ds-progress progress {
   appearance:none; width:100%; height:var(--space-3); overflow:hidden;
@@ -58,4 +83,5 @@
 .ds-dialog::backdrop { background:color-mix(in srgb,var(--sidebar) 70%,transparent); }
 .ds-dialog h2 { font:var(--weight-normal) var(--text-title)/var(--leading-tight) var(--font-editorial); }
 .ds-dialog p { margin-block:var(--space-3) var(--space-6); }
+.ds-tab[aria-selected='true'] { text-decoration:underline; text-underline-offset:0.2em; }
 .ds-tab-panel:not([hidden]) { padding-block:var(--space-3); }

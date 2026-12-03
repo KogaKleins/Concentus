@@ -1,8 +1,10 @@
 import {
+  cloneElement,
   useId,
   useRef,
   useState,
   type ComponentProps,
+  type ReactElement,
   type ReactNode,
 } from 'react';
 import './components.css';
@@ -39,7 +41,9 @@ export function Button({
   );
 }
 
-/** Pass the supplied IDs to the control; keep help/error associated with it. */
+type FieldControlProps = Pick<ComponentProps<'input'>, 'id' | 'aria-describedby' | 'aria-invalid'>;
+
+/** A direct child must forward the provided attributes to its labelable control. */
 export function Field({
   label,
   help,
@@ -49,23 +53,22 @@ export function Field({
   label: string;
   help?: string;
   error?: string;
-  children: ReactNode | ((props: {
-    id: string;
-    'aria-describedby'?: string;
-    'aria-invalid'?: true;
-  }) => ReactNode);
+  children: ReactElement<FieldControlProps> | ((props: FieldControlProps & { id: string }) => ReactNode);
 }) {
-  const id = useId();
-  const message = [help ? `${id}-help` : '', error ? `${id}-error` : ''].filter(Boolean).join(' ');
+  const generatedId = useId();
+  const existing = typeof children === 'function' ? undefined : children.props;
+  const id = existing?.id || generatedId;
+  const description = [existing?.['aria-describedby'], help && `${id}-help`, error && `${id}-error`]
+    .filter(Boolean).join(' ');
+  const controlProps = {
+    id,
+    'aria-describedby': description || undefined,
+    'aria-invalid': error ? true : existing?.['aria-invalid'],
+  };
   return (
     <div className="ds-field">
-      {typeof children === 'function' ? (
-        <><label htmlFor={id}>{label}</label>{children({
-          id,
-          ...(message ? { 'aria-describedby': message } : {}),
-          ...(error ? { 'aria-invalid': true as const } : {}),
-        })}</>
-      ) : <label className="ds-field"><span>{label}</span>{children}</label>}
+      <label htmlFor={id}>{label}</label>
+      {typeof children === 'function' ? children(controlProps) : cloneElement(children, controlProps)}
       {help && <small id={`${id}-help`} className="ds-help">{help}</small>}
       {error && <small id={`${id}-error`} className="ds-error">{error}</small>}
     </div>
@@ -133,10 +136,10 @@ export function ConfirmAction({ trigger = 'Excluir', title, description, onConfi
       }}>
         <h2 id={id}>{title}</h2>
         <p id={`${id}-description`}>{description}</p>
-        <form method="dialog" className="ds-row">
-          <Button variant="secondary" type="submit" value="cancel" autoFocus>Cancelar</Button>
-          <Button variant="danger" type="submit" value="confirm">Confirmar</Button>
-        </form>
+        <div className="ds-row">
+          <Button variant="secondary" autoFocus onClick={() => dialog.current?.close('cancel')}>Cancelar</Button>
+          <Button variant="danger" onClick={() => dialog.current?.close('confirm')}>Confirmar</Button>
+        </div>
       </dialog>
     </>
   );
@@ -150,6 +153,7 @@ export function Tabs({ items, label = 'Seções' }: {
   const active = Math.min(selected, Math.max(0, items.length - 1));
   const id = useId();
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  if (items.length === 0) return null;
   return <>
     <div role="tablist" aria-label={label} className="ds-row ds-tabs">
       {items.map((item, i) => (

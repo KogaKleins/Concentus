@@ -14,6 +14,18 @@ function preset(selector, css) {
   return Object.fromEntries([...block[2].matchAll(/--palette-([\w-]+):\s*(#[\da-f]{6,8})\s*;/gi)]
     .map(([, key, value]) => [key, value]));
 }
+function semanticColor(css, palette, token) {
+  const aliases = Object.fromEntries([...css.matchAll(/--([\w-]+):\s*var\(--([\w-]+)\)\s*;/g)]
+    .map(([, name, source]) => [name, source]));
+  const visited = new Set();
+  while (aliases[token] && !visited.has(token)) {
+    visited.add(token);
+    token = aliases[token];
+  }
+  const value = token.startsWith('palette-') && palette[token.slice('palette-'.length)];
+  assert.ok(value, `Cannot resolve semantic color ${token}`);
+  return value;
+}
 function luminance(hex) {
   const rgb = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
   const linear = rgb.map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
@@ -26,7 +38,7 @@ function contrast(a, b) {
 const light = preset(':root', base);
 const dark = {...light, ...preset(":root[data-mode='dark']", base)};
 const altoLight = {...light, ...preset(":root[data-palette='alto']", base)};
-const altoDark = {...dark, ...altoLight, ...preset(":root[data-palette='alto'][data-mode='dark']", base)};
+const altoDark = {...dark, ...preset(":root[data-palette='alto']", base), ...preset(":root[data-palette='alto'][data-mode='dark']", base)};
 const ossaLight = preset(":root[data-palette='ossa']", ossa);
 const ossaDark = {...ossaLight, ...preset(":root[data-palette='ossa'][data-mode='dark']", ossa)};
 const pairs = [
@@ -41,6 +53,10 @@ const pairs = [
 for (const [name, palette] of Object.entries({light,dark,altoLight,altoDark,ossaLight,ossaDark})) {
   test('VIS-002.1 — '+name+' — resolved semantic contrast pairs', () => {
     for (const key of Object.keys(light)) assert.ok(palette[key], 'missing '+key);
+    for (const background of ['surface', 'background']) {
+      const ratio = contrast(semanticColor(base, palette, 'ring'), semanticColor(base, palette, background));
+      assert.ok(ratio >= 3, `${name} ring/${background}: ${ratio.toFixed(2)} < 3`);
+    }
     for (const [fg,bg,min] of pairs) {
       const ratio = contrast(palette[fg], palette[bg]);
       assert.ok(ratio >= min, name+' '+fg+'/'+bg+': '+ratio.toFixed(2)+' < '+min);
@@ -57,9 +73,9 @@ test('VIS-003.1 — shared dimension tokens and reduced motion', () => {
 test('VIS-001.2 — runtime icon IDs match canonical catalogue', () => {
   const catalog = JSON.parse(read('./icons.json'));
   const runtime = read('./MusicalIcon.tsx');
-  for (const {id,label,group} of catalog) {
-    assert.ok(runtime.includes(JSON.stringify(id)+': {'), id);
-    assert.ok(runtime.includes(JSON.stringify(label)), label);
-    assert.ok(runtime.includes(JSON.stringify(group)), group);
-  }
+  const metadata = runtime.match(/export const musicalIcons = (\{[\s\S]*?\}) as const;/);
+  assert.ok(metadata, 'Missing runtime icon map');
+  assert.deepEqual(JSON.parse(metadata[1]), Object.fromEntries(
+    catalog.map(({ id, label, group }) => [id, { label, group }]),
+  ));
 });

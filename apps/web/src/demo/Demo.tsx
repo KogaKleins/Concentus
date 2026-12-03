@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { useLayoutEffect, useState } from 'react';
 import { AppearanceControl, type AppearanceSettings } from '../appearance/AppearanceControl';
-import { resolvePalette } from '../appearance/theme';
+import { palettes, resolvePalette } from '../appearance/theme';
 import { Brand, RouteLink } from '../ui';
 import { navigate } from '../routes';
 import {
@@ -123,25 +123,25 @@ function Catalog({
           </span>
         </div>
         <div className="toolbar">
-          <label className="field field-search">
+          <label className="ds-input-group field-search">
             <Search size={18} aria-hidden="true" />
             <span className="sr-only">Buscar por obra ou compositor</span>
-            <input
+            <TextInput
               type="search"
               placeholder="Buscar por obra ou compositor"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
             />
           </label>
-          <label className="field field-filter">
+          <label className="ds-input-group field-filter">
             <SlidersHorizontal size={16} aria-hidden="true" />
             <span className="sr-only">Status da obra</span>
-            <select value={status} onChange={(event) => setStatus(event.target.value)}>
+            <Select value={status} onChange={(event) => setStatus(event.target.value)}>
               <option value="todos">Todos os status</option>
               <option>Disponível</option>
               <option>Em preparação</option>
               <option>Rascunho</option>
-            </select>
+            </Select>
           </label>
         </div>
         {works.length ? (
@@ -200,7 +200,7 @@ function Work({ work, suffix }: { work: DemoWork; suffix: string }) {
           <span>
             <MusicalIcon name="parts" size={17} /> {work.instrument} · 1 página
           </span>
-          <label className="field">
+          <label className="ds-input-group">
             <span className="sr-only">Zoom da partitura</span>
             <Select value={zoom} onChange={(event) => setZoom(event.target.value)}>
               <option value="normal">Ajustar</option>
@@ -333,12 +333,12 @@ export function Demo({
     <div className="demo-shell">
       <aside className="sidebar" aria-label="Menu do protótipo">
         <Brand darkSurface />
-        <label className="organization-control">
+        <label className="ds-input-group organization-control">
           <span className="organization-icon" aria-hidden="true">
             {organization.initials}
           </span>
           <span className="sr-only">Orquestra fictícia</span>
-          <select
+          <Select
             value={organizationKey}
             onChange={(event) => switchOrganization(event.target.value)}
           >
@@ -347,7 +347,7 @@ export function Demo({
                 {item.name}
               </option>
             ))}
-          </select>
+          </Select>
           <ChevronsUpDown className="organization-chevron" size={14} aria-hidden="true" />
         </label>
         <nav className="side-nav" aria-label="Seções do protótipo">
@@ -372,17 +372,15 @@ export function Demo({
             <span className="demo-indicator" /> Protótipo · Dados fictícios
           </p>
           <div className="topbar-controls">
-            <label className="palette-control field">
+            <label className="ds-input-group palette-control">
               <span className="sr-only">Paleta de demonstração</span>
-              <select
+              <Select
                 value={previewPalette}
                 onChange={(event) => setPreviewPalette(event.target.value)}
               >
                 <option value="">Paleta da orquestra</option>
-                <option value="concentus">Concentus</option>
-                <option value="alto">Alto</option>
-                <option value="ossa">OSSA</option>
-              </select>
+                {Object.entries(palettes).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+              </Select>
               <ChevronDown size={13} aria-hidden="true" />
             </label>
             <AppearanceControl {...appearance} />
@@ -404,7 +402,7 @@ export function Demo({
                 title="Prévia indisponível"
                 subtitle="Escolha uma seção para continuar."
               />
-              <RouteLink className="button" href={`/demo/repertorio${suffix}`}>
+              <RouteLink className="ds-button ds-button--primary" href={`/demo/repertorio${suffix}`}>
                 Voltar ao repertório
               </RouteLink>
             </>

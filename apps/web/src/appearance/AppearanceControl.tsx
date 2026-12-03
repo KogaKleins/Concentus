@@ -1,3 +1,4 @@
+import { Select } from '../design-system';
 import { Monitor, Moon, Sun } from 'lucide-react';
 import { useLayoutEffect, useState } from 'react';
 import {
@@ -39,14 +40,14 @@ export function AppearanceControl({ preference, selectAppearance }: AppearanceSe
   const Icon = preference === 'light' ? Sun : preference === 'dark' ? Moon : Monitor;
 
   return (
-    <label className="appearance-control">
+    <label className="ds-input-group appearance-control">
       <Icon aria-hidden="true" size={16} />
       <span className="sr-only">Aparência</span>
-      <select value={preference} onChange={(event) => selectAppearance(event.target.value)}>
+      <Select value={preference} onChange={(event) => selectAppearance(event.target.value)}>
         <option value="light">Claro</option>
         <option value="dark">Escuro</option>
         <option value="system">Sistema</option>
-      </select>
+      </Select>
     </label>
   );
 }

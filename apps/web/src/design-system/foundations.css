@@ -15,6 +15,7 @@
   --control-height-sm: 2.25rem;
   --control-height: 2.75rem;
   --control-height-lg: 3.25rem;
+  --control-height-prominent: calc(var(--control-height) + 0.4375rem);
   --text-control: var(--text-sm);
   --text-caption: var(--text-xs);
   --icon-sm: 16px;

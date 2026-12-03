@@ -30,4 +30,38 @@ A referência v02 de marca e iconografia e a paleta OSSA (preto/dourado) foram a
 - Verificar 3 paletas × 2 modos, teclado/foco, contraste, overflow 390/768/1440, acessibilidade, capturas e regressão visual. Referências só mudam após aceite humano. Antes de S02, comprovar build, testes, sprite, interação e fidelidade visual no checkout real conforme [S01-CV](sessions/S01-CV-design-system.md). R01 verifica complemento. Não reabrir S01 ou alterar regras de negócio.
 
 ### Fundamentos e evolução
-Os valores de cor permanecem em tokens.css e ossa.tokens.css. [foundations.css](../apps/web/src/design-system/foundations.css) concentra escalas de texto, pesos, dimensões de controles, foco, densidade, raios adicionais e movimento; tokens estruturais de espaçamento e família tipográfica permanecem em tokens.css. Componentes consomem esses valores; não duplicar tokens. Dimensões específicas de uma composição podem ser locais com justificativa, não copiar estilos de controle. A espessura dos SVGs musicais é parte da geometria homologada, não uma preferência de usuário. A densidade compacta é demonstração local; controles de toque mantêm tamanho confortável. Novos componentes entram pela API pública, com exemplo no Lab, critérios de interação e testes. Campos com mensagens usam a função de renderização de Field para associar id, aria-describedby e aria-invalid. Não declarar cobertura de acessibilidade por inspeção de código ou contraste isolado.
+Os valores de cor permanecem em tokens.css e ossa.tokens.css. [foundations.css](../apps/web/src/design-system/foundations.css) concentra escalas de texto, pesos, dimensões de controles, foco, densidade, raios adicionais e movimento; tokens estruturais de espaçamento e família tipográfica permanecem em tokens.css. Componentes consomem esses valores; não duplicar tokens. Dimensões específicas de uma composição podem ser locais com justificativa, não copiar estilos de controle. A espessura dos SVGs musicais é parte da geometria homologada, não uma preferência de usuário. A densidade compacta é demonstração local; controles de toque mantêm tamanho confortável. Novos componentes entram pela API pública, com exemplo no Lab, critérios de interação e testes. Field associa o rótulo, a ajuda e o erro ao controle. O filho direto deve encaminhar os atributos ao controle rotulável. A função de renderização também pode encaminhar esses atributos. Não declarar cobertura de acessibilidade por inspeção de código ou contraste isolado.
+
+O [registro de paletas](../apps/web/src/appearance/theme.ts) é a fonte dos
+identificadores e rótulos dos dois seletores e da validação de presets. As
+variantes cromáticas continuam em CSS. As áreas de rolagem intencional
+preservam o acesso por teclado e a ação focada visível.
+
+### Cotejo com as pranchas v02
+
+As pranchas originais aprovadas ficam na documentação, fora da aplicação.
+Consulte a [identidade e OSSA](design-system/referencias/concentus-identidade-v02.png)
+e a [iconografia musical](design-system/referencias/iconografia_musical_concentus_v02.png).
+
+- Marca. As duas assinaturas horizontais e os símbolos isolados conservam
+  a clave, os arcos, os pontos e o livro aberto. Os SVGs têm diferenças
+  ópticas de contorno, abertura dos arcos e espaçamento do lettering em
+  relação à prancha raster. O acervo atual tem assinaturas horizontais e
+  símbolos isolados. As assinaturas verticais da prancha ainda carecem de
+  arquivos canônicos exportados.
+- Ícone compacto. O favicon usa a clave e o livro em dourado sobre fundo
+  escuro, como as versões reduzidas da prancha. A versão grande com o
+  símbolo completo corresponde à referência para a futura PWA em S15.
+- Iconografia. O catálogo contém as mesmas 24 categorias e rótulos, na
+  mesma ordem. O vetor normaliza o traço e simplifica detalhes internos.
+  A Flauta tem chaves alinhadas, Metais simplifica as voltas internas e
+  Trombone tem diagonal e vara com proporções distintas da prancha.
+  Madeiras e Clarinete continuam próximos a 16 px. Usos informativos
+  devem levar rótulo ou nome acessível.
+- Paleta. Os 12 valores de OSSA explicitados na prancha coincidem com os
+  tokens, seis por modo. As cores de Concentus e Alto seguem os valores
+  da S01.
+
+Os SVGs existentes e o favicon foram preservados no ajuste. As diferenças
+ópticas e a ausência das assinaturas verticais ficam para decisão humana
+no aceite de VIS-001.3.

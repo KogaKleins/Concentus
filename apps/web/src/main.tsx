@@ -61,7 +61,7 @@ function Foundation({
               ? 'Escolha uma seção para continuar.'
               : 'Plataforma de gestão orquestral.'}
           </p>
-          <RouteLink className="button" href={missing ? '/' : '/demo'}>
+          <RouteLink className="ds-button ds-button--primary" href={missing ? '/' : '/demo'}>
             {missing ? 'Voltar ao início' : 'Explorar protótipos'}
             <ArrowRight size={17} aria-hidden="true" />
           </RouteLink>

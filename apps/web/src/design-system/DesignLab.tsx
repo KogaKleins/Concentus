@@ -1,6 +1,6 @@
 import { useLayoutEffect, useState } from 'react';
 import { AppearanceControl, type AppearanceSettings } from '../appearance/AppearanceControl';
-import { resolvePalette, type PaletteId } from '../appearance/theme';
+import { palettes, resolvePalette, type PaletteId } from '../appearance/theme';
 import { Brand, RouteLink } from '../ui';
 import { MusicalIcon, musicalIcons, type MusicalIconName } from './index';
 import lightLogo from './brand/concentus-claro.svg?url';
@@ -46,7 +46,8 @@ export default function DesignLab({
   const [density, setDensity] = useState('comfortable');
   const [chapter, setChapter] = useState<Chapter>('overview');
   const [size, setSize] = useState(32);
-  const [query, setQuery] = useState('');
+  const [iconQuery, setIconQuery] = useState('');
+  const [workQuery, setWorkQuery] = useState('');
   const [feedback, setFeedback] = useState('Escolha uma ação ilustrativa.');
   const [progress, setProgress] = useState(45);
   const [width, setWidth] = useState(390);
@@ -55,11 +56,18 @@ export default function DesignLab({
     return () => { delete document.documentElement.dataset.palette; };
   }, [palette]);
   const matching = (Object.keys(musicalIcons) as MusicalIconName[]).filter(name =>
-    normalized(`${name} ${musicalIcons[name].label}`).includes(normalized(query)),
+    normalized(`${name} ${musicalIcons[name].label}`).includes(normalized(iconQuery)),
   );
 
-  function sampleTable(term = '') {
-    const rows = [{code:'055',title:'Adeste Fideles',state:'Publicado',tone:'success' as const},{code:'056',title:'Gloria',state:'Em preparação',tone:'warning' as const}].filter(row => normalized(row.code+' '+row.title).includes(normalized(term)));
+  const works = [
+    { code: '055', title: 'Adeste Fideles', state: 'Publicado', tone: 'success' },
+    { code: '056', title: 'Gloria', state: 'Em preparação', tone: 'warning' },
+  ] as const;
+  const matchingWorks = works.filter(row =>
+    normalized(`${row.code} ${row.title}`).includes(normalized(workQuery)),
+  );
+
+  function sampleTable(rows: readonly (typeof works)[number][] = works) {
     if (!rows.length) return <EmptyState>Nenhuma obra encontrada.</EmptyState>;
     return <Table><caption className="sr-only">Obras de exemplo</caption>
       <thead><tr><th scope="col">Catálogo</th><th scope="col">Obra</th><th scope="col">Estado</th></tr></thead>
@@ -70,12 +78,12 @@ export default function DesignLab({
   function sampleForm() {
     return <form className="ds-lab-form" onSubmit={event => { event.preventDefault(); setFeedback('Formulário validado. Nenhum dado salvo.'); }}>
       <Field label="Título da obra" help="Use o nome pelo qual a obra será encontrada.">
-        {props => <TextInput {...props} required placeholder="Ex.: Adeste Fideles" />}
+        <TextInput required placeholder="Ex.: Adeste Fideles" />
       </Field>
       <Field label="Naipe"><Select><option>Trompetes</option><option>Violinos</option></Select></Field>
       <Field label="Observações"><TextArea placeholder="Informações para preparação musical" /></Field>
       <Field label="Número de catálogo" error="Exemplo de erro: número já utilizado.">
-        {props => <TextInput {...props} defaultValue="055" />}
+        <TextInput defaultValue="055" />
       </Field>
       <Checkbox defaultChecked>Exibir na lista de preparação (exemplo)</Checkbox>
       <div className="ds-row"><Button type="submit">Salvar exemplo</Button><Button variant="secondary" type="reset">Limpar</Button></div>
@@ -89,7 +97,7 @@ export default function DesignLab({
         <span>Design Lab · 1.0</span>
         <div className="ds-row">
           <Field label="Paleta"><Select value={palette} onChange={e => setPalette(resolvePalette(e.target.value))}>
-            <option value="concentus">Concentus</option><option value="alto">Alto</option><option value="ossa">OSSA</option>
+            {Object.entries(palettes).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
           </Select></Field>
           <Field label="Densidade"><Select value={density} onChange={e => setDensity(e.target.value)}>
             <option value="comfortable">Confortável</option><option value="compact">Compacta</option>
@@ -147,11 +155,14 @@ export default function DesignLab({
           </section>}
           {chapter === 'icons' && <>
             <div className="ds-row ds-lab-controls">
-              <Field label="Pesquisar ícone"><TextInput value={query} onChange={e => setQuery(e.target.value)} placeholder="Ex.: trompete" type="search" /></Field>
+              <Field label="Pesquisar ícone"><TextInput value={iconQuery} onChange={e => setIconQuery(e.target.value)} placeholder="Ex.: trompete" type="search" /></Field>
               <Field label="Tamanho"><Select value={size} onChange={e => setSize(Number(e.target.value))}>
                 {[16,20,24,32,48].map(n => <option key={n} value={n}>{n} px</option>)}
               </Select></Field>
             </div>
+            <p className="sr-only" role="status">
+              {matching.length === 1 ? '1 ícone encontrado.' : `${matching.length} ícones encontrados.`}
+            </p>
             {groups.map(([group,title]) => {
               const names = matching.filter(n => musicalIcons[n].group === group);
               return names.length ? <section className="ds-lab-panel" key={group}><h2>{title}</h2>
@@ -187,9 +198,12 @@ export default function DesignLab({
           </section>}
           {chapter === 'patterns' && <>
             <section className="ds-lab-panel"><h2>Listagem administrativa</h2>
-              <div className="ds-lab-toolbar"><Field label="Pesquisa"><TextInput placeholder="Buscar obra..." type="search" value={query} onChange={e => setQuery(e.target.value)} /></Field>
+              <div className="ds-lab-toolbar"><Field label="Pesquisa"><TextInput placeholder="Buscar obra..." type="search" value={workQuery} onChange={e => setWorkQuery(e.target.value)} /></Field>
                 <Button onClick={() => setFeedback('Nova obra — exemplo.')}>Nova obra</Button></div>
-              {sampleTable(query)}
+              <p className="sr-only" role="status">
+                {matchingWorks.length === 1 ? '1 obra encontrada.' : `${matchingWorks.length} obras encontradas.`}
+              </p>
+              {sampleTable(matchingWorks)}
               <p>Exemplo de composição. Paginação e consultas reais são implementadas nos respectivos domínios.</p>
             </section>
             <section className="ds-lab-panel"><h2>Formulário e navegação</h2>{sampleForm()}
@@ -200,7 +214,7 @@ export default function DesignLab({
             <Field label="Largura da área de exemplo"><Select value={width} onChange={e => setWidth(Number(e.target.value))}>
               <option value={390}>390 px — mobile</option><option value={768}>768 px — tablet</option><option value={1440}>1440 px — desktop</option>
             </Select></Field>
-            <div className="ds-preview-scroll"><div className="ds-preview-frame" style={{width}}>
+            <div className="ds-preview-scroll" role="region" aria-label="Prévia com rolagem horizontal" tabIndex={0}><div className="ds-preview-frame" style={{width}}>
               <h3>Meu repertório</h3><Notice title="Próximo ensaio">Concerto de Inverno · Dados fictícios</Notice>{sampleTable()}
               <Button onClick={() => setFeedback('Partitura — exemplo.')}>Abrir partitura</Button>
             </div></div>
@@ -214,7 +228,7 @@ export default function DesignLab({
               {label:'Segunda',content:<ConfirmAction title="Confirmação de teste" description="Experimente Escape e o retorno do foco." onConfirm={() => setFeedback('Confirmação de exemplo.')} />},
             ]} />
             <Field label="E-mail" help="Campo com erro vinculado pelo aria-describedby." error="Formato inválido.">
-              {props => <TextInput {...props} type="email" defaultValue="exemplo" />}
+              <TextInput type="email" defaultValue="exemplo" />
             </Field>
             <p>Contraste, árvore de acessibilidade, zoom, toque e movimento reduzido exigem verificação real; este catálogo não é certificação.</p>
           </section>}

@@ -1,5 +1,10 @@
 export type Appearance = 'light' | 'dark' | 'system';
-export type PaletteId = 'concentus' | 'alto' | 'ossa';
+export const palettes = {
+  concentus: 'Concentus',
+  alto: 'Alto',
+  ossa: 'OSSA',
+} as const;
+export type PaletteId = keyof typeof palettes;
 
 export const appearanceKey = 'concentus.appearance';
 export const defaultPalette: PaletteId = 'concentus';
@@ -10,11 +15,15 @@ export function parseAppearance(value: unknown): Appearance {
 
 /**
  * Future organization settings may nominate a registered preset for the active context.
- * CSS and custom color payloads are outside this contract. The three registered presets
- * ship complete, contrast-checked light and dark variants in tokens.css.
+ * CSS and custom color payloads are outside this contract. Each registered preset has
+ * contrast-checked light and dark variants in the palette CSS.
  */
+function isPaletteId(preset: unknown): preset is PaletteId {
+  return typeof preset === 'string' && Object.hasOwn(palettes, preset);
+}
+
 export function resolvePalette(preset: unknown): PaletteId {
-  return preset === 'alto' || preset === 'ossa' ? preset : defaultPalette;
+  return isPaletteId(preset) ? preset : defaultPalette;
 }
 
 export function readAppearance(): Appearance {

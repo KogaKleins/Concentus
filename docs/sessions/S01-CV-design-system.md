@@ -33,6 +33,27 @@ Modelo para implementação/validação: **GPT-6.2 Sol Alto**. Revisão independ
 
 Critérios ativos não se tornam aprovados somente pela presença do código. S02 implementará CI, Playwright, catálogo de testes e snapshots permanentes. Nesta etapa, capturas e testes no ambiente real são obrigatórios, sem exigir ferramentas de S02 antecipadamente. Usar navegador disponível ou inspeção humana documentada; não fabricar resultados. As capturas homologadas servem de entrada para S02. Não atualizar referências visuais sem autorização.
 
+## Registro da correção após revisão independente
+
+Em 03/12/2026, o responsável autorizou as correções da revisão de
+`f5e4e00`, o fortalecimento dos testes, o versionamento das duas pranchas
+v02 e as alterações documentais sensíveis necessárias para registrar essas
+decisões. A autorização preserva os critérios e a homologação da S01.
+Ela mantém a geometria da identidade sujeita a decisão humana e encaminha
+a correção para uma nova revisão independente em GPT-6.2 Sol Extra.
+
+Os commits de implementação e os primeiros testes antecedem o registro
+dos critérios atômicos em `293abc0`. A revisão independente local analisou
+esse histórico e o ajuste `f5e4e00`. Os testes acrescentados na correção
+reproduzem as contraprovas daquela revisão e registram RED/GREEN para elas.
+Esse registro é posterior à implementação inicial. No RED, cada
+contraprova foi aplicada separadamente a uma cópia descartável. A troca de
+rótulos falhou em VIS-001.2, o traço divergente falhou em VIS-001.1 e o
+foco da cor da superfície falhou em VIS-002.1 nas seis variantes. No GREEN,
+a árvore íntegra passou nos 11 testes web e nos dois smokes locais.
+O aceite visual inclui o
+[cotejo com as pranchas aprovadas](../design.md#cotejo-com-as-pranchas-v02).
+
 ## Roteiro de encerramento
 No checkout da branch, preservar trabalho local; executar instalação congelada e pnpm typecheck, pnpm build, pnpm test. Encerrar dev antes do smoke conforme README. Iniciar pnpm dev e inspecionar /design-lab e /demo, todos os critérios acima. Testar produção com preview do build. Registrar resultados, capturas, limitações e alterações. Resolver bloqueios de implementação, solicitar revisão Sol Extra e aprovação humana; integrar sem force-push. A homologação deste complemento é distinta da S01, que permanece homologada.
 
