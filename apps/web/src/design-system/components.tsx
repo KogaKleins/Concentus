@@ -14,7 +14,7 @@ export function Table({className='',...props}:ComponentProps<'table'>){return <d
 export function EmptyState({children}:{children:ReactNode}){return <div className="ds-empty">{children}</div>;}
 export function ConfirmAction({trigger='Excluir',title,description,onConfirm}:{trigger?:string;title:string;description:string;onConfirm:()=>void}){
  const dialog=useRef<HTMLDialogElement>(null); const id=useId();
- return <><Button variant="danger" onClick={()=>dialog.current?.showModal()}>{trigger}</Button><dialog className="ds-dialog" ref={dialog} aria-labelledby={id} onClose={()=>{if(dialog.current?.returnValue==='confirm')onConfirm();}}><h2 id={id}>{title}</h2><p>{description}</p><form method="dialog" className="ds-row"><Button variant="secondary" type="submit" value="cancel" autoFocus>Cancelar</Button><Button variant="danger" type="submit" value="confirm">Confirmar</Button></form></dialog></>;
+ return <><Button variant="danger" onClick={()=>{if(dialog.current){dialog.current.returnValue='';dialog.current.showModal();}}}>{trigger}</Button><dialog className="ds-dialog" ref={dialog} aria-labelledby={id} onClose={()=>{if(dialog.current?.returnValue==='confirm')onConfirm();}}><h2 id={id}>{title}</h2><p>{description}</p><form method="dialog" className="ds-row"><Button variant="secondary" type="submit" value="cancel" autoFocus>Cancelar</Button><Button variant="danger" type="submit" value="confirm">Confirmar</Button></form></dialog></>;
 }
 export function Tabs({items}:{items:readonly {label:string;content:ReactNode}[]}){
  const [active,setActive]=useState(0);const id=useId();const refs=useRef<(HTMLButtonElement|null)[]>([]);
