@@ -1,0 +1,51 @@
+# Roteiro oficial de execução — Concentus
+
+16 sessões de implementação (S01–S16), cinco auditorias formais (R01–R05), total de 21 marcos planejados. Cada sessão é um pacote de trabalho, não um único commit nem garantia de caber em um contexto. Auditorias e revisões independentes adicionais de mudanças críticas são proporcionais à criticidade. Nenhuma sessão iniciada. A sequência abaixo é a ordem efetiva, incluindo auditorias intercaladas.
+
+## Como começar no VS Code
+1. Integrar a baseline após revisão humana; atualizar checkout local da main. Ler AGENTS.md e este roteiro.
+2. Abrir sessão nova com o modelo indicado, branch própria e contrato específico em docs/sessions. Usar o prompt padrão abaixo. S01 inclui refinamento da direção B aprovada, claro/escuro/system e troca de paleta por tokens desde o início; aprovação humana dos valores finais e layouts antes de homologar.
+3. Agente lê contexto, planeja, prepara critérios/testes, implementa, verifica e entrega relatório. Para regras críticas, autor dos testes de aceite e revisor são sessões independentes; humano aprova critérios. Não autorizar produção.
+4. Revisar diff, resultados CI e evidências; corrigir achados na mesma sessão se localizado, em sessão diagnóstica se bloqueado. Humano integra PR e registra aceite. Não iniciar próximo contrato com bloqueante, verificação obrigatória ausente ou requisito pendente.
+5. Abrir nova conversa seguindo o próximo ID e modelo indicados no relatório. Não reutilizar conversas de outras sessões como fonte de verdade.
+
+## Ordem e modelo exatos
+
+| ID | Marco | Objetivo | Modelo recomendado | Estado |
+|---|---|---|---|---|
+| [S01](sessions/S01-foundation.md) | 0.1.0 | Fundação técnica e direção visual | GPT-6.2 Sol Alto | Planejada |
+| [S02](sessions/S02-engineering.md) | 0.1.0 | Engenharia, testes e qualidade | GPT-6.2 Sol Alto | Planejada |
+| [R01](sessions/R01-foundation-review.md) | 0.1.0 | Auditoria da fundação | GPT-6.2 Sol Extra | Planejada |
+| [S03](sessions/S03-identity.md) | 0.2.0 | Identidade e autenticação | GPT-6.2 Sol Extra | Planejada |
+| [S04](sessions/S04-tenancy-authorization.md) | 0.3.0 | Multi-tenancy, RBAC e administração | GPT-6.2 Sol Extra | Planejada |
+| [S05](sessions/S05-members.md) | 0.3.0 | Membros, convites e recuperação | GPT-6.2 Sol Alto | Planejada |
+| [R02](sessions/R02-identity-security-review.md) | 0.3.0 | Auditoria de identidade e isolamento | GPT-6.2 Astra Médio | Planejada |
+| [S06](sessions/S06-musical-structure.md) | 0.4.0 | Estrutura musical | GPT-6.2 Sol Alto | Planejada |
+| [S07](sessions/S07-musical-memberships.md) | 0.4.0 | Grupos, vínculos e atribuições padrão | GPT-6.2 Sol Alto | Planejada |
+| [S08](sessions/S08-catalog.md) | 0.5.0 | Estrutura do acervo | GPT-6.2 Sol Alto | Planejada |
+| [S09](sessions/S09-private-files.md) | 0.5.0 | Infraestrutura de arquivos privados | GPT-6.2 Sol Extra | Planejada |
+| [S10](sessions/S10-distribution.md) | 0.6.0 | Distribuição e publicação musical | GPT-6.2 Sol Extra | Planejada |
+| [S11](sessions/S11-bulk-versioning.md) | 0.6.0 | Gestão avançada do acervo | GPT-6.2 Sol Alto | Planejada |
+| [R03](sessions/R03-musical-core-review.md) | 0.6.0 | Auditoria do núcleo musical | GPT-6.2 Astra Médio | Planejada |
+| [S12](sessions/S12-announcements.md) | 0.7.0 | Comunicados e ciência | GPT-6.2 Sol Alto | Planejada |
+| [S13](sessions/S13-polls.md) | 0.7.0 | Enquetes essenciais | GPT-6.2 Sol Alto | Planejada |
+| [S14](sessions/S14-notifications.md) | 0.7.0 | Notificações e processamento assíncrono | GPT-6.2 Sol Alto | Planejada |
+| [R04](sessions/R04-integrated-review.md) | 0.7.0 | Auditoria funcional integrada | GPT-6.2 Sol Extra | Planejada |
+| [S15](sessions/S15-experience.md) | 1.0.0 | Experiência integrada e refinamento | GPT-6.2 Sol Alto | Planejada |
+| [S16](sessions/S16-operations-release.md) | 1.0.0 | Fundação operacional e preparação de release | GPT-6.2 Sol Extra | Planejada |
+| [R05](sessions/R05-release-review.md) | 1.0.0 | Auditoria final de release | GPT-6.2 Astra Alto | Planejada |
+
+## Política de seleção
+Sol Alto padrão para módulos completos. Sol Médio para CRUD/formulários/testes simples dentro de uma tarefa delimitada; Sol Leve para ajustes mecânicos. Sol Extra para implementação e testes críticos, RLS, sessão e concorrência. Astra Médio para R02/R03 (auditorias de segurança e núcleo musical), Astra Alto para R05 (auditoria final); não usar Astra em todos os PRs. R01 e R04 usam Sol Extra, escalando Astra Médio quando necessário. Ultra somente para diagnóstico excepcional com hipótese e escopo. Se Astra indisponível, Sol Extra independente; registrar substituição. Nomes/níveis seguem o seletor do usuário; não pressupõem paridade de custos, disponibilidade ou benchmark. A recomendação é ajustável pelo humano, não pelo agente silenciosamente.
+
+## Quando parar ou dividir
+Três tentativas consecutivas sem progresso material na mesma falha: parar, evidenciar hipóteses e propor diagnóstico. Nova decisão estrutural, ampliação relevante de domínio, contradição ou contexto insuficiente: bloquear parte afetada, solicitar decisão e criar novo pacote somente com aprovação. Não dividir CRUDs relacionados sem motivo, nem fundir etapas de segurança distintas. Uma sessão pode gerar vários commits/PRs; aceite é por critérios, não por volume. Não avançar automaticamente.
+
+## Prompt padrão (copiar no VS Code)
+> Execute a sessão [ID] do Concentus conforme docs/roadmap.md. Leia AGENTS.md, o contrato da sessão e referências. Verifique pré-requisitos, branch e estado do código. Defina critérios e testes antes de implementar; siga a separação de funções para tarefas críticas. Execute somente o escopo autorizado. Não altere requisitos, testes de aceite ou gates para ocultar falhas. Não faça merge nem deploy. Encerre com relatório verificável ou bloqueio. Informe expressamente o próximo ID, caminho e modelo recomendado; aguarde aprovação humana.
+
+## Estado e homologação
+Estados: planejada, em execução, bloqueada, pronta para revisão, homologada. O humano aprova transições de homologação; registrar no roteiro o PR/commit e evidências, sem duplicar relatório integral. O contrato indica critérios mínimos; detalhar progressivamente, sem modificar baseline por conta própria. Marcos semver são indicativos; 1.0 somente após R05 e aprovação humana. Revisões não substituem testes da própria sessão.
+
+## Referências
+[Instruções de agentes](../AGENTS.md) · [Desenvolvimento](development.md) · [Testes](testing.md) · [Design](design.md) · [Contratos](sessions/README.md).

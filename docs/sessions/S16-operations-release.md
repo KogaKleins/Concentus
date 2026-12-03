@@ -1,0 +1,29 @@
+# S16 — Fundação operacional e preparação de release
+
+Status inicial: planejada. Marco: 1.0.0.
+Modelo recomendado: **GPT-6.2 Sol Extra**.
+Pré-requisito: [S15 — Experiência integrada e refinamento](S15-experience.md) homologada.
+
+## Instruções e escopo
+Leia ../../AGENTS.md, ../roadmap.md e as referências abaixo. Critérios são mínimos e vinculantes; concretize detalhes técnicos da entrega sem alterar regras aprovadas. Para ambiguidades de negócio/segurança, obtenha decisão humana antes de implementar a parte afetada. Atualize critérios específicos e IDs somente com aprovação. Não iniciar a próxima sessão sem homologação humana. Consulte docs/testing.md para critérios negativos aplicáveis, e não simule controles.
+
+Compose de implantação, Nginx HTTPS, configuração de provedores aprovada, segredo e privilégios, backup criptografado e restauração de banco+objetos, logs/observabilidade, rate limits, runbook de incidentes e atualização/rollback; validar RPO/RTO, retenção e privacidade com humano. Preparar candidata à release sem deploy.
+
+## Fora do escopo
+Deploy ou release automática, dados reais, mudanças de infraestrutura não autorizadas.
+
+## Requisitos e referências
+IDs: OPS-001, SEC-006, SEC-007. [architecture](../architecture.md) · [security](../security.md) · [development](../development.md) · [testing](../testing.md) · [product](../product.md).
+Registrar critérios específicos e casos antes do código, incluindo negações e efeitos de concorrência quando aplicáveis.
+
+## Critérios de aceite
+Ambiente de staging isolado reproduzível; restauração demonstrada e reconciliada, nenhuma porta sensível pública, TLS e headers, health, rollback e segredos; requisitos e testes ativos com evidência; validação com usuários autorizados antes de 1.0.
+
+## Verificações e evidências
+Smoke de implantação, backup/restore, rollback, segurança integrada, E2E, catálogo, cobertura, dependências e migração; não declarar produção pronta sem evidências. Verificar lint, formatação, typecheck, build, testes e catálogo aplicáveis conforme scripts existentes; executar pnpm verify quando disponível. Indicar explicitamente qualquer verificação inexistente, falha ou não executada, sem tratar como sucesso.
+Revisão: R05 obrigatório; revisão operacional independente.
+
+## Encerramento e transição
+Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Humano revisa diff, testes e autoriza integração; não faça merge.
+Próxima sessão (somente após homologação): **R05 — Auditoria final de release**; modelo **GPT-6.2 Astra Alto**; [contrato](R05-release-review.md).
+Se bloqueado, declarar bloqueio e recomendar esforço adequado para investigação, sem avançar.
