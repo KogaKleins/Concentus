@@ -24,6 +24,6 @@ TDD independente Sol Extra: voto concorrente, alteração, encerramento simultâ
 Revisão: Revisão independente Sol Extra.
 
 ## Encerramento e transição
-Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Humano revisa diff, testes e autoriza integração; não faça merge.
+Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Integre diretamente na main ou por branch/PR conforme development.md, após verificações e revisões exigidas; humano homologa a sessão.
 Próxima sessão (somente após homologação): **S14 — Notificações e processamento assíncrono**; modelo **GPT-6.2 Sol Alto**; [contrato](S14-notifications.md).
 Se bloqueado, declarar bloqueio e recomendar esforço adequado para investigação, sem avançar.

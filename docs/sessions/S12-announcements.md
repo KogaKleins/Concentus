@@ -24,6 +24,6 @@ TDD: público sobreposto, vínculo inativo, acesso direto, anexo privado, confir
 Revisão: Sol Extra para testes de autorização/concorrência.
 
 ## Encerramento e transição
-Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Humano revisa diff, testes e autoriza integração; não faça merge.
+Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Integre diretamente na main ou por branch/PR conforme development.md, após verificações e revisões exigidas; humano homologa a sessão.
 Próxima sessão (somente após homologação): **S13 — Enquetes essenciais**; modelo **GPT-6.2 Sol Alto**; [contrato](S13-polls.md).
 Se bloqueado, declarar bloqueio e recomendar esforço adequado para investigação, sem avançar.

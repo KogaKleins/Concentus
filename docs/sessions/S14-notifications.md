@@ -24,6 +24,6 @@ Integração com PostgreSQL/worker real, falha e retry, marco de ativação e re
 Revisão: Sol Extra para testes transacionais; R04 obrigatório.
 
 ## Encerramento e transição
-Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Humano revisa diff, testes e autoriza integração; não faça merge.
+Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Integre diretamente na main ou por branch/PR conforme development.md, após verificações e revisões exigidas; humano homologa a sessão.
 Próxima sessão (somente após homologação): **R04 — Auditoria funcional integrada**; modelo **GPT-6.2 Sol Extra**; [contrato](R04-integrated-review.md).
 Se bloqueado, declarar bloqueio e recomendar esforço adequado para investigação, sem avançar.

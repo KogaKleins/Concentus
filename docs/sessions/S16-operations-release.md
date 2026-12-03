@@ -24,6 +24,6 @@ Smoke de implantação, backup/restore, migração com dados anteriores, rollbac
 Revisão: R05 obrigatório; revisão operacional independente.
 
 ## Encerramento e transição
-Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Humano revisa diff, testes e autoriza integração; não faça merge.
+Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Integre diretamente na main ou por branch/PR conforme development.md, após verificações e revisões exigidas; humano homologa a sessão.
 Próxima sessão (somente após homologação): **R05 — Auditoria final de release**; modelo **GPT-6.2 Astra Alto**; [contrato](R05-release-review.md).
 Se bloqueado, declarar bloqueio e recomendar esforço adequado para investigação, sem avançar.

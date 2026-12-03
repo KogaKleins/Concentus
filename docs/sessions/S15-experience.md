@@ -24,6 +24,6 @@ Playwright em viewport mobile/desktop, testes de componentes e acessibilidade au
 Revisão: Sol Médio para ajustes mecânicos; Sol Alto para revisão UX.
 
 ## Encerramento e transição
-Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Humano revisa diff, testes e autoriza integração; não faça merge.
+Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Integre diretamente na main ou por branch/PR conforme development.md, após verificações e revisões exigidas; humano homologa a sessão.
 Próxima sessão (somente após homologação): **S16 — Fundação operacional e preparação de release**; modelo **GPT-6.2 Sol Extra**; [contrato](S16-operations-release.md).
 Se bloqueado, declarar bloqueio e recomendar esforço adequado para investigação, sem avançar.
