@@ -1,6 +1,6 @@
 # Roteiro oficial de execução — Concentus
 
-16 sessões de implementação (S01–S16), cinco auditorias formais (R01–R05), total de 21 marcos planejados. Cada sessão é um pacote de trabalho, não um único commit nem garantia de caber em um contexto. Auditorias e revisões independentes adicionais de mudanças críticas são proporcionais à criticidade. Nenhuma sessão iniciada. A sequência abaixo é a ordem efetiva, incluindo auditorias intercaladas.
+16 sessões de implementação (S01–S16), cinco auditorias formais (R01–R05), total de 21 marcos planejados. Cada sessão é um pacote de trabalho, não um único commit nem garantia de caber em um contexto. Auditorias e revisões independentes adicionais de mudanças críticas são proporcionais à criticidade. A sequência abaixo é a ordem efetiva, incluindo auditorias intercaladas.
 
 ## Como começar no VS Code
 1. Atualizar checkout local da main. Ler AGENTS.md e este roteiro. Proteção da main e PR são opcionais; S02 configura CI para push e PR e R01 verifica as evidências.
@@ -13,7 +13,7 @@
 
 | ID | Marco | Objetivo | Modelo recomendado | Estado |
 |---|---|---|---|---|
-| [S01](sessions/S01-foundation.md) | 0.1.0 | Fundação técnica e direção visual | GPT-6.2 Sol Alto | Planejada |
+| [S01](sessions/S01-foundation.md) | 0.1.0 | Fundação técnica e direção visual | GPT-6.2 Sol Alto | Homologada |
 | [S02](sessions/S02-engineering.md) | 0.1.0 | Engenharia, testes e qualidade | GPT-6.2 Sol Alto | Planejada |
 | [R01](sessions/R01-foundation-review.md) | 0.1.0 | Auditoria da fundação | GPT-6.2 Sol Extra | Planejada |
 | [S03](sessions/S03-identity.md) | 0.2.0 | Identidade e autenticação | GPT-6.2 Sol Extra | Planejada |
@@ -49,6 +49,13 @@ Três tentativas consecutivas sem progresso material na mesma falha: parar, evid
 
 ## Estado e homologação
 Estados: planejada, em execução, bloqueada, pronta para revisão, homologada. O humano aprova transições de homologação; registrar no roteiro o commit/PR e evidências, sem duplicar relatório integral. O contrato indica critérios mínimos; detalhar progressivamente, sem modificar baseline por conta própria. Marcos semver são indicativos; 1.0 somente após R05 e aprovação humana. Revisões não substituem testes da própria sessão.
+
+**S01 homologada pelo responsável em 03/12/2026.** A entrega foi integrada no
+commit [`ef14fac`](https://github.com/KogaKleins/Concentus/commit/ef14facb37638f15471009662859c0cc9ab3b0fe).
+A verificação local confirmou instalação congelada, typecheck, build, quatro
+testes aprovados e PostgreSQL saudável no Compose, com `SELECT 1` via TCP.
+O aceite da direção B consta do [registro visual](sessions/S01-design-proposal.md).
+Os critérios da entrega estão na [matriz FND-001](sessions/S01-criteria.md).
 
 ## Definition of Done — versão 1.0
 R05 só recomenda lançamento quando:
