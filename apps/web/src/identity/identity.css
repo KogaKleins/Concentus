@@ -1,0 +1,110 @@
+.identity-main {
+  width: min(100%, 62rem);
+  margin-inline: auto;
+  padding: clamp(var(--space-8), 7vw, calc(2 * var(--space-12))) var(--space-5);
+}
+
+.identity-main--credentials {
+  width: min(100%, 32rem);
+}
+
+.identity-form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.identity-form .ds-input {
+  width: 100%;
+}
+
+.identity-form .ds-button,
+.identity-form .ds-choice {
+  justify-self: start;
+}
+
+.identity-main--credentials > .identity-form,
+.account-section {
+  padding: clamp(var(--space-4), 4vw, var(--space-6));
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.identity-main .ds-notice {
+  margin-block-end: var(--space-4);
+}
+
+.identity-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+  margin-block-start: var(--space-2);
+  color: var(--accent-foreground);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.account-sections {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.account-section {
+  min-inline-size: 0;
+}
+
+.account-section h2 {
+  margin-block-end: var(--space-3);
+  font: var(--weight-normal) var(--text-title) / var(--leading-tight) var(--font-editorial);
+}
+
+.account-sections .account-sessions {
+  grid-column: 1 / -1;
+}
+
+.account-session-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.account-session-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-4);
+  border-block-end: var(--border-width) solid var(--border);
+}
+
+.account-session-list li:last-child {
+  border-block-end: 0;
+  padding-block-end: 0;
+}
+
+.account-session-list p {
+  margin-block-start: var(--space);
+  color: var(--muted-foreground);
+  font-size: var(--text-sm);
+}
+
+.account-revoke {
+  flex-basis: 100%;
+  padding: var(--space-4);
+  background: var(--subtle);
+  border-radius: var(--radius-sm);
+}
+
+.identity-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+@media (min-width: 48rem) {
+  .account-sections {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

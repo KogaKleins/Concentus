@@ -1,6 +1,8 @@
 @import 'tailwindcss';
+@import './appearance/palettes/concentus.css';
+@import './appearance/palettes/alto.css';
 @import './appearance/tokens.css';
-@import './design-system/ossa.tokens.css';
+@import './appearance/palettes/ossa.css';
 @import './design-system/foundations.css';
 
 @custom-variant dark (&:where([data-mode='dark'], [data-mode='dark'] *));

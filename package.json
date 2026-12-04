@@ -17,6 +17,8 @@
     "test:integration": "vitest run --project integration",
     "test:e2e": "bash scripts/engineering/playwright-docker.sh",
     "db:migrate": "node apps/api/dist/migrate.js",
+    "db:seed:demo": "node apps/api/dist/identity-local.js seed-demo",
+    "identity:provision": "node apps/api/dist/identity-local.js provision",
     "api:openapi": "pnpm --filter @concentus/api api:openapi",
     "test:catalog": "node scripts/engineering/catalog.mjs",
     "test:load": "node scripts/engineering/load.mjs",

@@ -7,7 +7,9 @@ const foundationTitles = acceptance.foundations.titles;
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const base = read('../appearance/tokens.css');
-const ossa = read('./ossa.tokens.css');
+const concentus = read('../appearance/palettes/concentus.css');
+const alto = read('../appearance/palettes/alto.css');
+const ossa = read('../appearance/palettes/ossa.css');
 const foundations = read('./foundations.css');
 
 function preset(selector, css) {
@@ -46,13 +48,13 @@ function contrast(a, b) {
   const [low, high] = [luminance(a), luminance(b)].sort((x, y) => x - y);
   return (high + 0.05) / (low + 0.05);
 }
-const light = preset(':root', base);
-const dark = { ...light, ...preset(":root[data-mode='dark']", base) };
-const altoLight = { ...light, ...preset(":root[data-palette='alto']", base) };
+const light = preset(':root', concentus);
+const dark = { ...light, ...preset(":root[data-mode='dark']", concentus) };
+const altoLight = { ...light, ...preset(":root[data-palette='alto']", alto) };
 const altoDark = {
   ...dark,
-  ...preset(":root[data-palette='alto']", base),
-  ...preset(":root[data-palette='alto'][data-mode='dark']", base),
+  ...preset(":root[data-palette='alto']", alto),
+  ...preset(":root[data-palette='alto'][data-mode='dark']", alto),
 };
 const ossaLight = preset(":root[data-palette='ossa']", ossa);
 const ossaDark = { ...ossaLight, ...preset(":root[data-palette='ossa'][data-mode='dark']", ossa) };

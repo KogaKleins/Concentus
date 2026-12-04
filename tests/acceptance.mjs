@@ -13,7 +13,7 @@ export const visualScenarios = viewports.flatMap((viewport) =>
       viewport,
       mode,
       palette,
-      title: `ENG-001.8 — Lab e acervo: ${viewport.width}, ${mode}, ${palette}`,
+      title: `ENG-001.8 ID-001.5 — Lab e acervo: ${viewport.width}, ${mode}, ${palette}`,
     })),
   ),
 );
@@ -28,6 +28,50 @@ export const contrastTitles = Object.fromEntries(
 );
 
 export const acceptance = {
+  identity: {
+    layer: 'integration',
+    path: 'apps/api/test/identity.integration.ts',
+    titles: {
+      provision:
+        'ID-001.1 ID-001.2 — reserva um único e-mail global em provisionamentos concorrentes e recusa cadastro público',
+      provisionGuards: 'ID-001.2 — recusa provisionamento em produção e em bancos remotos',
+      seed: 'ID-001.6 — recria a demonstração sem duplicar contas nem mensagens de verificação',
+      profile: 'ID-001.3 — consulta e atualiza apenas o perfil do titular',
+      appearance: 'ID-001.4 — persiste aparência entre sessões e recusa entradas fora do contrato',
+      passwordPolicy:
+        'SEC-001.1 SEC-001.2 — respeita limites e armazena credenciais Argon2id com sais distintos',
+      login:
+        'SEC-001.3 — concede sessão apenas à conta verificada e mantém erro público equivalente',
+      verification: 'SEC-001.4 — consome código válido uma única vez mesmo sob concorrência',
+      rotation: 'SEC-001.5 — ignora identificador prévio e gira a sessão na reautenticação',
+      commonExpiry: 'SEC-001.6 — expira a sessão comum na inatividade e no prazo absoluto',
+      persistentExpiry:
+        'SEC-001.7 — expira a sessão persistente na inatividade e no prazo absoluto',
+      sessions: 'SEC-001.8 SEC-001.9 — lista sessões próprias e exige senha para revogar as demais',
+      cookies: 'SEC-001.10 — emite cookies restritos e exige HTTPS fora do loopback local',
+      csrf: 'SEC-002.1 — recusa mutações sem mesma origem ou com token CSRF impróprio',
+      httpContract: 'SEC-002.2 — rejeita dados fora do contrato e protege respostas privadas',
+      rateLimit: 'SEC-005.1 — limita tentativas concorrentes por identificador e origem em janelas',
+      audit: 'SEC-005.2 — registra eventos sem segredos e impede a edição pelo papel da API',
+    },
+  },
+  identityBrowser: {
+    layer: 'e2e',
+    path: 'tests/e2e/identity.spec.mts',
+    titles: {
+      flow: 'ID-001.4 ID-001.7 SEC-001.1 SEC-001.8 — entra, sincroniza aparência, gerencia a conta e encerra sessões',
+      verify: 'ID-001.7 SEC-001.4 — verifica o e-mail local e entra com a conta confirmada',
+      visual: 'ID-001.7 — inspeciona as três telas nos tamanhos de referência em claro e escuro',
+    },
+  },
+  identityPolicy: {
+    layer: 'unit',
+    path: 'apps/api/test/identity-policy.test.ts',
+    titles: {
+      password: 'SEC-001.1 — aplica política local e preserva espaços na verificação da senha',
+      contract: 'SEC-002.2 — publica as restrições de e-mail e nome validadas pelo contrato',
+    },
+  },
   smoke: {
     layer: 'smoke',
     path: 'scripts/smoke.mjs',
@@ -127,6 +171,8 @@ export const acceptance = {
     titles: {
       preferencias: 'FND-001.8 — preferências explícitas e fallback para sistema',
       paleta: 'FND-001.11 — preset válido e fallback sem carregar estilos de outro contexto',
+      compatibility:
+        'ID-001.5 — preserva as declarações de paleta e a cascata da referência visual',
     },
   },
   foundations: {

@@ -1,0 +1,53 @@
+:root {
+  --palette-background: #f4f5f7;
+  --palette-surface: #ffffff;
+  --palette-foreground: #182531;
+  --palette-muted: #4c5d6e;
+  --palette-subtle: #edf0f3;
+  --palette-border: #d4dce3;
+  --palette-control: #758494;
+  --palette-primary: #243b53;
+  --palette-on-primary: #ffffff;
+  --palette-accent: #225b60;
+  --palette-accent-wash: #e2eeeb;
+  --palette-focus: #166475;
+  --palette-success: #275a45;
+  --palette-warning: #79501a;
+  --palette-warning-wash: #f7ebd7;
+  --palette-danger: #983747;
+  --palette-paper: #fffdf6;
+  --palette-ink: #20272a;
+  --palette-inverse: #16283a;
+  --palette-on-inverse: #f2f5fa;
+  --palette-inverse-muted: #b9c8d8;
+  --palette-inverse-line: #63798e;
+  --palette-inverse-accent: #c6e4de;
+  --palette-motif: #d8e8ed;
+  --palette-shadow: #18253119;
+}
+
+:root[data-mode='dark'] {
+  --palette-background: #121920;
+  --palette-surface: #1a242e;
+  --palette-foreground: #edf2f7;
+  --palette-muted: #afbfcc;
+  --palette-subtle: #222f3b;
+  --palette-border: #364654;
+  --palette-control: #8599ab;
+  --palette-primary: #bdd2e8;
+  --palette-on-primary: #142536;
+  --palette-accent: #9fd8cd;
+  --palette-accent-wash: #254541;
+  --palette-focus: #9ddbe3;
+  --palette-success: #a5d9bd;
+  --palette-warning: #f1cc94;
+  --palette-warning-wash: #4a3927;
+  --palette-danger: #ffb4bd;
+  --palette-inverse: #0e1b27;
+  --palette-on-inverse: #f2f5fa;
+  --palette-inverse-muted: #b9c8d8;
+  --palette-inverse-line: #63798e;
+  --palette-inverse-accent: #c6e4de;
+  --palette-motif: #314b5c;
+  --palette-shadow: #00000049;
+}
