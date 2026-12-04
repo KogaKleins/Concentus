@@ -5,6 +5,7 @@
     "module": "NodeNext",
     "lib": ["ES2023", "DOM"],
     "types": ["node"],
+    "allowJs": true,
     "noEmit": true
   },
   "include": ["*.config.mts", "apps/api/test/**/*.ts", "tests/e2e/**/*.mts"]

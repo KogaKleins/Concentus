@@ -2,6 +2,7 @@ import { readFile, readdir, realpath, writeFile } from 'node:fs/promises';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { git } from './git.mjs';
+import { expectedScenarios } from '../../tests/acceptance.mjs';
 
 const idPattern = /\b[A-Z][A-Z-]*-\d{3}(?:\.\d+)?\b/g;
 const key = ({ layer, path, title }) => JSON.stringify([layer, path, title]);
@@ -19,12 +20,14 @@ export function buildCatalog({
   criteria,
   discovered,
   results,
+  expected,
   evidence = [],
   planned = [],
   runnerIssues = [],
 }) {
   const issues = [...runnerIssues];
   const known = new Set(criteria.map(({ id }) => id));
+  const required = index(expected ?? [], 'duplicate-expected', issues);
   const definitions = index(discovered, 'duplicate-discovery', issues);
   const executions = index(results, 'duplicate-result', issues);
   for (const [identity, entries] of executions) {
@@ -38,7 +41,7 @@ export function buildCatalog({
   }
 
   const tests = [];
-  for (const [identity, [definition]] of definitions) {
+  for (const [identity, [definition]] of new Map([...required, ...definitions])) {
     const ids = [...new Set(definition.title.match(idPattern) ?? [])];
     if (!ids.length && definition.acceptance !== false) {
       issues.push({ kind: 'acceptance-without-id', identity });
@@ -46,24 +49,45 @@ export function buildCatalog({
     for (const id of ids) {
       if (!known.has(id)) issues.push({ kind: 'unknown-id', id, identity });
     }
+    if (expected && !required.has(identity) && definition.acceptance !== false) {
+      issues.push({ kind: 'unexpected-discovery', identity });
+    }
     const leaves = executions.get(identity);
-    const status =
-      leaves?.length === 1 && definitions.get(identity).length === 1 ? leaves[0].status : 'not-run';
+    const discovery = definitions.get(identity);
+    let status = 'not-discovered';
+    if (discovery) {
+      status = leaves?.length === 1 && discovery.length === 1 ? leaves[0].status : 'not-run';
+    }
     tests.push({ ...definition, ids, status });
   }
 
   const checks = criteria.map((criterion) => {
     const linked = tests.filter(({ ids }) => ids.includes(criterion.id));
     const observations = evidence.filter(({ id }) => id === criterion.id);
-    const states = [...linked, ...observations].map(({ status }) => status);
-    let status = 'missing';
-    if (states.includes('failed')) status = 'failed';
-    else if (states.includes('skipped')) status = 'skipped';
-    else if (states.includes('not-run')) status = 'not-run';
-    else if (observations.some((entry) => entry.status === 'homologated')) status = 'homologated';
-    else if (criterion.manual) status = 'pending-review';
-    else if (states.includes('passed')) status = 'tested';
-    return { ...criterion, status, tests: linked, evidence: observations };
+    const homologation = observations.find(({ status }) => status === 'homologated') ?? null;
+    const states = [...linked, ...observations]
+      .map(({ status }) => status)
+      .filter((status) => status !== 'homologated');
+    let automation = null;
+    if (states.includes('failed')) automation = 'failed';
+    else if (states.includes('skipped')) automation = 'skipped';
+    else if (states.includes('not-discovered')) automation = 'missing';
+    else if (states.includes('not-run')) automation = 'not-run';
+    else if (states.includes('passed')) automation = 'tested';
+
+    let status = automation ?? 'missing';
+    if (!automation || automation === 'tested') {
+      if (homologation && (criterion.manual || !automation)) status = 'homologated';
+      else if (criterion.manual) status = 'pending-review';
+    }
+    return {
+      ...criterion,
+      status,
+      automation,
+      homologation,
+      tests: linked,
+      evidence: observations,
+    };
   });
 
   const groups = Map.groupBy(checks, ({ id }) => id.split('.')[0]);
@@ -294,6 +318,7 @@ export async function writeCatalog(directory, stages = {}) {
     planned,
     discovered: [...local.definitions, ...e2eDiscovery],
     results: [...local.results, ...e2eRun],
+    expected: expectedScenarios,
     runnerIssues,
   });
   await writeFile(join(directory, 'catalog.json'), JSON.stringify(report, null, 2) + '\n');

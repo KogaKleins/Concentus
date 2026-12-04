@@ -1,3 +1,4 @@
+import { acceptance } from '../acceptance.mjs';
 import { execFileSync } from 'node:child_process';
 import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -5,6 +6,8 @@ import { join } from 'node:path';
 import { afterEach, beforeEach, expect, test } from 'vitest';
 import { inspectTree, classifyAudit } from '../../scripts/engineering/audit-repo.mjs';
 import { cleanGenerated } from '../../scripts/engineering/clean-generated.mjs';
+
+const repository = acceptance.repository.titles;
 
 let root;
 let external;
@@ -26,7 +29,7 @@ afterEach(async () => {
   await Promise.all([root, external].map((folder) => rm(folder, { recursive: true, force: true })));
 });
 
-test('ENG-002.1 ENG-002.3 — análise não destrutiva separa falha, candidatos e exceções exatas', async () => {
+test(repository.analise, async () => {
   await writeFile(
     path('README.md'),
     '# Hello\n[valid](#hello)\n[query](./README.md?plain=1#hello)\n[invalid](./inexistente.md)\n',
@@ -60,7 +63,7 @@ test('ENG-002.1 ENG-002.3 — análise não destrutiva separa falha, candidatos 
   expect(await readFile(path(output), 'utf8')).toBe(generated);
 });
 
-test('ENG-002.2 — simula e remove apenas arquivo regenerável conhecido', async () => {
+test(repository.simulacao, async () => {
   await writeFile(path(output), generated);
   await writeFile(path('test-results/desconhecido.json'), 'preservar');
   await writeFile(path('artifacts/trace.zip'), 'preservar evidência');
@@ -72,7 +75,7 @@ test('ENG-002.2 — simula e remove apenas arquivo regenerável conhecido', asyn
   expect(await readFile(path('artifacts/trace.zip'), 'utf8')).toBe('preservar evidência');
 });
 
-test('ENG-002.2 — recusa fora da raiz, rastreados, evidências, identidade desconhecida e symlinks', async () => {
+test(repository.recusas, async () => {
   await writeFile(path(output), generated);
   await writeFile(join(external, 'coverage-summary.json'), '{}');
   await symlink(external, path('coverage'));

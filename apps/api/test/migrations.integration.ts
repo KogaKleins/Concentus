@@ -1,3 +1,4 @@
+import { acceptance } from '../../../tests/acceptance.mjs';
 import { execFileSync } from 'node:child_process';
 import { copyFile, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -6,6 +7,8 @@ import { PostgreSqlContainer, type StartedPostgreSqlContainer } from '@testconta
 import { sql } from 'kysely';
 import { afterAll, beforeAll, expect, test } from 'vitest';
 import { makeDatabase, migrate, migrationsDirectory } from '../src/migrations.js';
+
+const migrations = acceptance.migrations.titles;
 
 let postgres: StartedPostgreSqlContainer;
 let database: ReturnType<typeof makeDatabase>;
@@ -25,7 +28,7 @@ afterAll(async () => {
   }
 });
 
-test('ENG-001.4 — migração inicial concorre com reaplicação e registra uma versão', async () => {
+test(migrations.concorrencia, async () => {
   const attempts = await Promise.all([migrate(database), migrate(database)]);
   expect(attempts.flat()).toEqual(['001_foundation']);
   expect(await migrate(database)).toEqual([]);
@@ -34,7 +37,7 @@ test('ENG-001.4 — migração inicial concorre com reaplicação e registra uma
   ]);
 });
 
-test('ENG-001.4 — erro de SQL reverte DDL e histórico da transação', async () => {
+test(migrations.rollback, async () => {
   const folder = await mkdtemp(join(tmpdir(), 'concentus-migrations-'));
   try {
     await copyFile(
@@ -59,7 +62,7 @@ test('ENG-001.4 — erro de SQL reverte DDL e histórico da transação', async 
   }
 });
 
-test('ENG-001.5 — restauração da baseline em banco isolado preserva dado e aceita atualização', async () => {
+test(migrations.restauracao, async () => {
   output('createdb -U "$POSTGRES_USER" baseline; createdb -U "$POSTGRES_USER" restored');
   output(
     `psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d baseline -c "create table synthetic_probe (id integer primary key); insert into synthetic_probe values (42)"`,

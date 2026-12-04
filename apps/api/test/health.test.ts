@@ -1,7 +1,10 @@
+import { acceptance } from '../../../tests/acceptance.mjs';
 import { expect, test } from 'vitest';
 import { healthResponse, openApi } from '../src/health-contract.js';
 
-test('ENG-001.6 — especificação e schema descrevem a resposta mínima do health', () => {
+const health = acceptance.health.titles;
+
+test(health.contrato, () => {
   expect(healthResponse.parse({ status: 'ok' })).toEqual({ status: 'ok' });
   for (const value of [{}, { status: 'down' }, { status: 'ok', details: 'extra' }]) {
     expect(healthResponse.safeParse(value).success).toBe(false);

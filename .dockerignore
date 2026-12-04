@@ -13,5 +13,6 @@
 !apps/web/index.html
 !apps/web/public/**
 !apps/web/src/**
+!tests/acceptance.mjs
 !tests/e2e/**
 **/.env*

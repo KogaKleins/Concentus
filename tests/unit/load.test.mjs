@@ -1,8 +1,11 @@
+import { acceptance } from '../acceptance.mjs';
 import { expect, test } from 'vitest';
 import { setTimeout as delay } from 'node:timers/promises';
 import { measureSummary, runLoad } from '../../scripts/engineering/load.mjs';
 
-test('ENG-001.11 — quantis ordenados e falhas do alvo são registrados', async () => {
+const load = acceptance.load.titles;
+
+test(load.quantis, async () => {
   expect(measureSummary([4, 1, 2, 3])).toEqual({ min: 1, p50: 2, p95: 4, p99: 4, max: 4 });
   expect(() => measureSummary([])).toThrow();
   const options = { durationMs: 20, concurrency: 2 };

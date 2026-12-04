@@ -1,3 +1,4 @@
+import { acceptance } from '../acceptance.mjs';
 import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -5,12 +6,14 @@ import { expect, test, vi } from 'vitest';
 import { cleanGenerated } from '../../scripts/engineering/clean-generated.mjs';
 import { git } from '../../scripts/engineering/git.mjs';
 
+const cleanup = acceptance.cleanup.titles;
+
 vi.mock('node:fs/promises', async (load) => {
   const actual = await load();
   return { ...actual, rename: vi.fn(actual.rename) };
 });
 
-test('ENG-002.2 — preserva entrada desconhecida trocada durante a aplicação', async () => {
+test(cleanup.trocaConcorrente, async () => {
   const root = await mkdtemp(join(tmpdir(), 'concentus-clean-race-'));
   const target = 'test-results/repo-audit.json';
   const original = join(root, target);

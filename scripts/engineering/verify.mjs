@@ -1,6 +1,6 @@
 import { openSync, closeSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { copyFile, mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { catalogGate, writeCatalog } from './catalog.mjs';
 import { verifyVisualApproval } from './verify-visual-approval.mjs';
@@ -102,9 +102,7 @@ run('playwright', ['--silent', 'test:e2e', '--reporter=json'], {
   requires: ['build'],
   output: playwrightRun,
 });
-run('load', ['test:load'], { requires: ['build'] });
-if (stages.load === 'passed')
-  await copyFile('artifacts/s02/load.json', join(directory, 'load.json'));
+run('load', ['test:load', directory], { requires: ['build'] });
 await writeFile(join(directory, 'stages.json'), JSON.stringify(stages, null, 2) + '\n');
 const outcome = catalogGate(await writeCatalog(directory, stages));
 console.log(JSON.stringify({ directory: resolve(directory), stages, catalog: outcome }, null, 2));

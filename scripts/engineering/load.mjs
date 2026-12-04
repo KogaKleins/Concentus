@@ -1,11 +1,11 @@
 import { createServer } from 'node:net';
 import { cpus, arch, platform, release } from 'node:os';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, realpath, writeFile } from 'node:fs/promises';
 import { performance } from 'node:perf_hooks';
 import { spawn } from 'node:child_process';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { once } from 'node:events';
-import { resolve } from 'node:path';
+import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadProfiles } from '../../engineering/load-profiles.mjs';
 
@@ -62,7 +62,22 @@ async function requireFreePort() {
   await new Promise((finish) => server.close(finish));
 }
 
-async function main() {
+async function loadDirectory(directory) {
+  if (!directory) {
+    await mkdir('test-results', { recursive: true });
+    directory = await mkdtemp('test-results/engineering-');
+  }
+  if (!/^test-results\/engineering-[A-Za-z0-9]{6}$/.test(directory)) {
+    throw new Error('Diretório de execução de carga inválido.');
+  }
+  if ((await realpath(directory)) !== resolve(directory)) {
+    throw new Error('O diretório de execução de carga precisa ser físico.');
+  }
+  return directory;
+}
+
+async function main(directory) {
+  const output = join(await loadDirectory(directory), 'load.json');
   const options = { concurrency: 4, durationMs: 2500 };
   const warmupMs = 500;
   const url = 'http://127.0.0.1:3000/api/health';
@@ -97,8 +112,8 @@ async function main() {
       warmup,
       measured,
     };
-    await mkdir('artifacts/s02', { recursive: true });
-    await writeFile('artifacts/s02/load.json', JSON.stringify(report, null, 2) + '\n');
+    await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
+    console.log(`Relatório de carga: ${output}`);
     console.log(JSON.stringify(measured));
     if (warmup.errors || measured.errors || !measured.requests) process.exitCode = 1;
   } finally {
@@ -111,7 +126,7 @@ async function main() {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  main().catch((error) => {
+  main(process.argv[2]).catch((error) => {
     console.error(error.message);
     process.exitCode = 1;
   });

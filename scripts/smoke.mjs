@@ -1,8 +1,11 @@
+import { acceptance } from '../tests/acceptance.mjs';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
 import { afterAll, beforeAll, test } from 'vitest';
 import { fileURLToPath } from 'node:url';
+
+const smoke = acceptance.smoke.titles;
 
 const api = new URL('http://127.0.0.1:3000');
 const web = new URL('http://127.0.0.1:4173');
@@ -54,7 +57,7 @@ afterAll(() => {
   for (const child of processes) child.kill('SIGTERM');
 });
 
-test('FND-001.4 — health da API e da mesma origem, rota desconhecida retorna 404', async () => {
+test(smoke.health, async () => {
   for (const origin of [api, web]) {
     const response = await get(new URL('/api/health', origin));
     assert.equal(response.status, 200);
@@ -65,7 +68,7 @@ test('FND-001.4 — health da API e da mesma origem, rota desconhecida retorna 4
   assert.equal(missing.status, 404);
 });
 
-test('FND-001.5 — preview serve o documento SPA nas rotas diretas', async () => {
+test(smoke.rotasDiretas, async () => {
   for (const path of ['/', '/demo', '/demo/acervo', '/demo/obra/AU-001', '/indisponivel']) {
     const response = await get(new URL(path, web));
     assert.equal(response.status, 200, path);

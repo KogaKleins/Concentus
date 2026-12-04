@@ -1,8 +1,11 @@
+import { acceptance } from '../../../../tests/acceptance.mjs';
 import assert from 'node:assert/strict';
 import { test } from 'vitest';
 import { palettes, parseAppearance, resolvePalette } from './theme.ts';
 
-test('FND-001.8 — preferências explícitas e fallback para sistema', () => {
+const appearance = acceptance.appearance.titles;
+
+test(appearance.preferencias, () => {
   for (const mode of ['light', 'dark', 'system']) {
     assert.equal(parseAppearance(mode), mode);
   }
@@ -11,7 +14,7 @@ test('FND-001.8 — preferências explícitas e fallback para sistema', () => {
   }
 });
 
-test('FND-001.11 — preset válido e fallback sem carregar estilos de outro contexto', () => {
+test(appearance.paleta, () => {
   assert.equal(resolvePalette('concentus'), 'concentus');
   assert.equal(resolvePalette('alto'), 'alto');
   assert.equal(resolvePalette('ossa'), 'ossa');
