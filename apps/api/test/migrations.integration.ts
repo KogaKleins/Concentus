@@ -3,12 +3,14 @@ import { execFileSync } from 'node:child_process';
 import { copyFile, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { PostgreSqlContainer, type StartedPostgreSqlContainer } from '@testcontainers/postgresql';
+import type { StartedPostgreSqlContainer } from '@testcontainers/postgresql';
 import { sql } from 'kysely';
 import { afterAll, beforeAll, expect, test } from 'vitest';
 import { makeDatabase, migrate, migrationsDirectory } from '../src/migrations.js';
+import { postgresFixture } from './postgres-fixture.js';
 
 const migrations = acceptance.migrations.titles;
+const versions = ['001_foundation', '002_identity'];
 
 let postgres: StartedPostgreSqlContainer;
 let database: ReturnType<typeof makeDatabase>;
@@ -16,7 +18,7 @@ const output = (command: string) =>
   execFileSync('docker', ['exec', postgres.getId(), 'sh', '-ec', command], { encoding: 'utf8' });
 
 beforeAll(async () => {
-  postgres = await new PostgreSqlContainer('postgres:17.12-bookworm').start();
+  postgres = await postgresFixture('migrations').start();
   database = makeDatabase(postgres.getConnectionUri());
 });
 
@@ -30,19 +32,20 @@ afterAll(async () => {
 
 test(migrations.concorrencia, async () => {
   const attempts = await Promise.all([migrate(database), migrate(database)]);
-  expect(attempts.flat()).toEqual(['001_foundation']);
+  expect(attempts.flat()).toEqual(versions);
   expect(await migrate(database)).toEqual([]);
-  expect((await sql`select name from kysely_migration`.execute(database)).rows).toEqual([
-    { name: '001_foundation' },
-  ]);
+  expect(
+    (await sql`select name from kysely_migration order by name`.execute(database)).rows,
+  ).toEqual(versions.map((name) => ({ name })));
 });
 
 test(migrations.rollback, async () => {
   const folder = await mkdtemp(join(tmpdir(), 'concentus-migrations-'));
   try {
-    await copyFile(
-      join(migrationsDirectory, '001_foundation.sql'),
-      join(folder, '001_foundation.sql'),
+    await Promise.all(
+      versions.map((name) =>
+        copyFile(join(migrationsDirectory, `${name}.sql`), join(folder, `${name}.sql`)),
+      ),
     );
     await writeFile(join(folder, '900_probe.sql'), 'create table transient_probe (id integer);');
     await writeFile(join(folder, '901_fail.sql'), 'select nonexistent_function();');
@@ -72,7 +75,7 @@ test(migrations.restauracao, async () => {
   baselineUrl.pathname = '/baseline';
   const upgraded = makeDatabase(baselineUrl.toString());
   try {
-    expect(await migrate(upgraded)).toEqual(['001_foundation']);
+    expect(await migrate(upgraded)).toEqual(versions);
     expect(
       (await sql`select to_regnamespace('concentus')::text as name`.execute(upgraded)).rows,
     ).toEqual([{ name: 'concentus' }]);
@@ -90,7 +93,25 @@ test(migrations.restauracao, async () => {
     expect((await sql`select id from synthetic_probe`.execute(restored)).rows).toEqual([
       { id: 42 },
     ]);
-    expect(await migrate(restored)).toEqual(['001_foundation']);
+    const initialVersion = await mkdtemp(join(tmpdir(), 'concentus-s03-upgrade-'));
+    try {
+      await copyFile(
+        join(migrationsDirectory, '001_foundation.sql'),
+        join(initialVersion, '001_foundation.sql'),
+      );
+      expect(await migrate(restored, initialVersion)).toEqual(['001_foundation']);
+      await sql`create table concentus.upgrade_probe (id integer primary key);
+        insert into concentus.upgrade_probe values (43)`.execute(restored);
+      expect(await migrate(restored)).toEqual(['002_identity']);
+      expect((await sql`select id from concentus.upgrade_probe`.execute(restored)).rows).toEqual([
+        { id: 43 },
+      ]);
+      expect(
+        (await sql`select count(*)::int as count from concentus.accounts`.execute(restored)).rows,
+      ).toEqual([{ count: 0 }]);
+    } finally {
+      await rm(initialVersion, { recursive: true });
+    }
     expect((await sql`select id from synthetic_probe`.execute(restored)).rows).toEqual([
       { id: 42 },
     ]);

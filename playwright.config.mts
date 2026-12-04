@@ -1,5 +1,15 @@
 import { defineConfig } from '@playwright/test';
 
+const browserDatabase = process.env.CONCENTUS_E2E_DATABASE_URL;
+const identityEnvironment = browserDatabase
+  ? {
+      DATABASE_URL: browserDatabase,
+      CONCENTUS_LOCAL_IDENTITY: '1',
+      CONCENTUS_ORIGIN: 'http://127.0.0.1:5173',
+      CONCENTUS_IDENTITY_SECRET: '2'.repeat(64),
+    }
+  : {};
+
 export default defineConfig({
   testDir: './tests/e2e',
   outputDir: 'test-results/playwright',
@@ -31,6 +41,7 @@ export default defineConfig({
       command: 'pnpm --filter @concentus/api start',
       url: 'http://127.0.0.1:3000/api/health',
       reuseExistingServer: false,
+      env: identityEnvironment,
     },
   ],
 });

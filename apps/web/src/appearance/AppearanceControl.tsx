@@ -11,8 +11,9 @@ import {
 
 const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
 
-export function useAppearance(): AppearanceSettings {
-  const [preference, setPreference] = useState(readAppearance);
+export function useAppearance(accountPreference?: Appearance): AppearanceSettings {
+  const [localPreference, setPreference] = useState(readAppearance);
+  const preference = accountPreference ?? localPreference;
 
   useLayoutEffect(() => {
     const sync = () => applyAppearance(preference, systemTheme.matches);

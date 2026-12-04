@@ -37,6 +37,44 @@ Retenção inicial: referências aprovadas, regressões vigentes, critérios e r
 
 S02 implementa pnpm audit:repo (relatório não destrutivo) e pnpm clean:generated (simulação por padrão, aplicação explícita e limitada a caminhos regeneráveis permitidos). Limpeza deve verificar raiz do checkout, recusar caminhos externos/symlinks perigosos, não seguir links, não apagar rastreados ou desconhecidos, nem tocar artifacts/ por padrão. Testar em fixture temporária descartável; registrar o que seria removido e o que foi removido. Sem limpeza automática de evidências no CI ou no encerramento. O agente pode remover seus experimentos próprios comprovadamente descartáveis; outras ações de limpeza dependem do escopo/autorizações.
 
+## Recursos Docker
+
+Use identificadores próprios em minúsculas e hífens, com projeto, ambiente e
+componente. Os ambientes são `dev`, `demo`, `test`, `staging` e `prod`.
+O Compose gera os nomes de serviço, container, rede e volume. Por exemplo,
+`concentus-dev-postgres-1` e `concentus-prod_postgres-data`. Preserve
+`concentus-local`, o nome legado do Compose de desenvolvimento, para manter
+seus vínculos com os dados existentes. Imagens oficiais conservam seu nome
+original. Imagens futuras de release usam `concentus/<componente>:<tag>` com
+tag explícita rastreável à versão e ao código fonte.
+
+Use as labels `io.github.kogakleins.concentus.environment`, `component`,
+`lifecycle` e, para recursos de execução, `run-id` com o mesmo namespace.
+O ciclo de vida é `temporary`, `persistent` ou `reusable`. Cada Playwright
+usa um UUID, containers `concentus-test-<id>-<componente>`, imagem
+`concentus/playwright:test-<id>` e volume `concentus-test-<id>-pg-socket`.
+O identificador é aplicado à imagem final, depois das etapas de build.
+Fixtures de integração usam os labels e deixam o encerramento com
+Testcontainers. Nomes sozinhos não autorizam remoção.
+
+`pnpm docker:audit` inventaria recursos e espaço. Em Linux, os comandos de
+auditoria, limpeza e o runner usam `flock` do util-linux. `pnpm docker:clean`
+simula. `pnpm docker:clean --apply` limpa recursos do Playwright
+identificados no daemon local e no checkout físico. O lock e o ID do daemon
+ficam em `.tmp/docker-runs/<id>/`. Um lock ocupado protege a execução. A
+aplicação toma o lock e revalida a identificação e os vínculos antes de
+remover. Containers em uso, volumes montados e imagens referenciadas ficam
+preservados. Recursos persistentes, sem identificação ou com propriedade
+incerta aparecem no relatório. O runner limpa seus recursos ao encerrar
+normalmente ou por sinal controlado e conserva o código de saída original.
+Falhas de limpeza deixam o ID no log. Após interrupção abrupta, o
+inventário indica os resíduos localmente identificáveis.
+
+O Playwright mantém `linux/amd64` para regressão visual e usa
+`test-results/playwright/<id>/` por execução. Preserve os relatórios,
+capturas, volumes persistentes e camadas compartilhadas. Limpeza Docker e
+`clean:generated` tratam escopos distintos.
+
 ## Delegação de subagentes e consumo
 Uma conversa principal por contrato continua sendo o padrão. Subagentes podem ser usados dentro do contrato para investigações delimitadas, testes críticos independentes ou revisão de diff, quando houver capacidade real da ferramenta e benefício objetivo. Não é obrigatório delegar tarefas rotineiras, nem delegar só para produzir um segundo parecer. O agente principal mantém responsabilidade pelo resultado, limites e integração.
 - Especificar objetivo, arquivos/commit/diff, critérios, papel (leitura/revisão ou implementação delimitada), modelo e esforço conforme roadmap. Preferir Sol Médio/Alto para tarefas rotineiras delimitadas e Sol Extra para revisão crítica quando indicado; Astra e Ultra somente quando já autorizados ou expressamente previstos no contrato. Nunca presumir que um modelo foi utilizado por causa do texto do relatório.

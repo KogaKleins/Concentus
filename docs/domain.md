@@ -4,6 +4,7 @@ Os IDs abaixo são requisitos estáveis de baseline, não IDs de tabelas. Cada s
 
 ## Identidade e organização
 - ID-001: conta global com e-mail normalizado único; vínculo independente por organização; conta autenticada não implica acesso institucional.
+- Cadastro exclusivamente por convite. Na S03, o provisionamento autorizado é local, com verificação de e-mail por provedor de teste. A S05 integra o convite à organização.
 - ID-002: convites de uso único vinculados a organização e destinatário, revogáveis; consumo atômico inclusive concorrente. Validade e política de expiração serão decididas em S05 (não herdar silenciosamente a regra de julho).
 - ORG-001: todo recurso institucional pertence a exatamente uma organização; vínculos ativos e autorização são obrigatórios. Desativação revoga acesso sem apagar acervo; reativação controlada.
 - ORG-002: múltiplos administradores da plataforma e organização; proteger último ativo contra desligamento/rebaixamento inclusive concorrente. Administração da plataforma não concede acesso rotineiro ao conteúdo privado.

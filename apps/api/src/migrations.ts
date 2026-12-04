@@ -6,8 +6,8 @@ import { Pool } from 'pg';
 
 export const migrationsDirectory = resolve(__dirname, '../../../database/migrations');
 
-export function makeDatabase(connectionString: string) {
-  return new Kysely<Record<never, never>>({
+export function makeDatabase<Schema = Record<never, never>>(connectionString: string) {
+  return new Kysely<Schema>({
     dialect: new PostgresDialect({ pool: new Pool({ connectionString }) }),
   });
 }
@@ -34,10 +34,7 @@ function sqlMigrations(directory: string): MigrationProvider {
   };
 }
 
-export async function migrate(
-  database: ReturnType<typeof makeDatabase>,
-  directory = migrationsDirectory,
-) {
+export async function migrate<Schema>(database: Kysely<Schema>, directory = migrationsDirectory) {
   const runner = new Migrator({ db: database, provider: sqlMigrations(directory) });
   const { error, results } = await runner.migrateToLatest();
   if (error) throw error;

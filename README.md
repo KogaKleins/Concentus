@@ -30,7 +30,8 @@ pnpm dev
 
 - Web em <http://127.0.0.1:5173>.
 - API em <http://127.0.0.1:3000/api/health>. A mesma rota está disponível pela origem do Vite.
-- Galeria em <http://127.0.0.1:5173/demo>. A API e a galeria são executáveis sem o banco nesta sessão.
+- Galeria em <http://127.0.0.1:5173/demo>. O health e a galeria funcionam sem banco.
+- Identidade em <http://127.0.0.1:5173/entrar>, com banco e configuração abaixo.
 - Para recarregar uma alteração no backend, reinicie `pnpm dev`.
 - `docker compose stop` interrompe o PostgreSQL e preserva o volume local.
 
@@ -67,8 +68,9 @@ pnpm test:catalog test-results/engineering-<id-da-execução>
 
 `test` e `test:load` usam o build local. `test:e2e` gera o build dos servidores
 de teste no contêiner visual. O catálogo cruza a
-descoberta e os resultados dos runners com a [matriz da sessão](docs/sessions/S02-criteria.md)
-e os cenários obrigatórios de `tests/acceptance.mjs`, usados também pelos testes.
+descoberta e os resultados dos runners com as matrizes vigentes
+([S02](docs/sessions/S02-criteria.md) e [S03](docs/sessions/S03-criteria.md)) e os
+cenários obrigatórios de `tests/acceptance.mjs`, usados também pelos testes.
 O catálogo registra o aceite histórico e a validação automatizada atual em campos próprios.
 Os aceites manuais de novos critérios registram ID, commit, método e referência
 persistente em `engineering/manual-evidence.json`.
@@ -87,7 +89,60 @@ PostgreSQL local de desenvolvimento. SQL em `database/migrations/` é aplicado
 explicitamente pelo Kysely, com histórico e transação no PostgreSQL. Os testes
 de integração iniciam e descartam seu próprio banco. A recuperação exercitada
 usa backup e restauração em banco separado. `pnpm openapi` imprime o contrato
-OpenAPI 3.1 do health a partir do schema Zod.
+OpenAPI 3.1 do health e da identidade a partir dos schemas Zod.
+
+### Identidade de demonstração
+
+Em um PostgreSQL local descartável, crie o banco `concentus_demo`. No Compose
+local, execute `docker compose exec -T postgres createdb -U concentus_local concentus_demo`
+na primeira preparação. No shell de desenvolvimento, informe a URL do banco
+com a senha descartável local codificada como componente de URL.
+
+```bash
+export DATABASE_URL='postgresql://concentus_local:SENHA_LOCAL@127.0.0.1:5432/concentus_demo'
+export CONCENTUS_LOCAL_IDENTITY=1
+export CONCENTUS_ORIGIN='http://127.0.0.1:5173'
+export CONCENTUS_IDENTITY_SECRET="$(node -p "require('node:crypto').randomBytes(32).toString('hex')")"
+export CONCENTUS_MAIL_OUTBOX="$PWD/.tmp/s03/mail"
+pnpm build
+pnpm db:migrate
+pnpm db:seed:demo
+```
+
+Crie no PostgreSQL um papel com login separado, como `concentus_identity_demo`,
+e defina uma senha local descartável para ele com `\password` no `psql`.
+
+```bash
+docker compose exec -T postgres psql -U concentus_local -d concentus_demo \
+  -v runtime_role=concentus_identity_demo < database/roles/identity-runtime.sql
+export DATABASE_URL='postgresql://concentus_identity_demo:SENHA_DO_PAPEL@127.0.0.1:5432/concentus_demo'
+pnpm dev
+```
+
+O seed cria duas contas sintéticas. `musica@concentus.test` já está
+verificada. Para `ensaio@concentus.test`, copie o código da mensagem JSON na
+caixa privada e cole em **Verificar e-mail**. As duas contas de demonstração
+usam a senha `Demonstração local de pauta e estante`. O seed pode ser
+reaplicado sem recriar contas ou mensagens.
+
+Com a conexão do operador no shell, o comando `pnpm identity:provision` recebe pela entrada padrão um objeto JSON
+com `email`, `name` e `password`. Ele exige modo local e PostgreSQL local,
+grava a mensagem de verificação em arquivo privado e retorna apenas o
+resultado da operação. Os códigos expiram em 24 horas e têm uso único.
+
+O papel usado pela API deve ser separado do proprietário da migração e do
+operador que provisiona contas. Um operador do banco aplica
+`database/roles/identity-runtime.sql` com `psql -v runtime_role=nome_do_papel`
+para conceder acesso ao papel já criado. A API verifica essa separação ao
+iniciar. O papel pode inserir eventos de auditoria. A leitura e a
+gestão desses eventos são do operador autorizado.
+
+Quando configurada para HTTPS, a API exige a origem pública exata e emite
+cookies seguros. O proxy que termina HTTPS deve sobrescrever
+`X-Real-IP` com o endereço do cliente se a API estiver configurada com
+`CONCENTUS_TRUST_LOCAL_PROXY=1`. Sem essa opção, o limite por origem usa o
+endereço da conexão. O provisionamento local fica indisponível com
+`NODE_ENV=production`.
 
 ### Regressão visual
 
@@ -96,7 +151,8 @@ Linux/amd64 no checkout local e no CI. As versões e os digests estão no
 [Dockerfile visual](engineering/playwright.Dockerfile). Navegador, fontes do
 sistema e bibliotecas nativas vêm dessa imagem. As fontes da aplicação vêm
 do lockfile. Durante os testes, os servidores e o navegador acessam apenas
-o loopback do contêiner.
+o loopback do contêiner. A identidade usa PostgreSQL descartável via socket
+local em um segundo contêiner sem rede.
 
 Para examinar candidatas visuais, use um novo subdiretório de `artifacts/s02`:
 
@@ -108,6 +164,11 @@ A comparação comum usa os PNGs aprovados em `tests/e2e/__snapshots__/`.
 Guarde o diff e a aprovação explícita antes de promover qualquer candidata.
 
 ### Auditoria e limpeza
+
+Para inspecionar o Docker local, execute `pnpm docker:audit`. Execute
+`pnpm docker:clean` para simular e `pnpm docker:clean --apply` para aplicar
+a limpeza seletiva do Playwright. Consulte as regras de propriedade,
+isolamento e retenção de resultados. [Recursos Docker](docs/development.md#recursos-docker)
 
 `pnpm audit:repo` escreve `test-results/repo-audit.json`. O comando sinaliza
 violações verificáveis, candidatos a revisão e erros de ferramenta.
@@ -131,12 +192,14 @@ As fixtures versionadas da S01 ficam em
 [`apps/web/src/demo/fixtures.ts`](apps/web/src/demo/fixtures.ts).
 Aurora e Horizonte têm perfis fictícios ativos e inativos e catálogos distintos.
 A galeria usa essas fixtures diretamente. A notação da partitura é sintética,
-gerada em código. Os campos de entrada ilustram o login em estado desabilitado.
+gerada em código. A tela de entrada da galeria é um protótipo da S01. O fluxo
+funcional está em `/entrar`.
 
 Em qualquer tela, use **Aparência** para escolher Claro, Escuro ou Sistema.
 Na galeria, o seletor **Paleta de demonstração** permite aplicar Concentus, Alto ou OSSA ao mesmo layout. **Paleta da orquestra** segue o exemplo do contexto ativo
-(Concentus para Aurora e Alto para Horizonte). A escolha de aparência fica neste
-navegador. A prévia de paleta reinicia ao trocar de orquestra.
+(Concentus para Aurora e Alto para Horizonte). A galeria usa a preferência local.
+Na conta, a preferência é sincronizada e o modo Sistema segue cada dispositivo.
+A prévia de paleta reinicia ao trocar de orquestra.
 
 ## Documentação
 

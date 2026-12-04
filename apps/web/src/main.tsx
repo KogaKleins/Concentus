@@ -13,6 +13,8 @@ import {
 } from './appearance/AppearanceControl';
 import { Demo } from './demo/Demo';
 import { organizationId } from './demo/fixtures';
+import { Notice } from './design-system';
+import { IdentityRoute, useAccountAppearance, useIdentity } from './identity/IdentityRoute';
 import { useLocation, usePageFocus } from './routes';
 import { Brand, RouteLink } from './ui';
 
@@ -48,7 +50,15 @@ function DesignLabRoute({ appearance }: { appearance: AppearanceSettings }) {
   );
 }
 
-function Foundation({ missing, appearance }: { missing: boolean; appearance: AppearanceSettings }) {
+function Foundation({
+  missing,
+  appearance,
+  signedIn,
+}: {
+  missing: boolean;
+  appearance: AppearanceSettings;
+  signedIn: boolean;
+}) {
   return (
     <div className="foundation">
       <header className="foundation-header">
@@ -61,10 +71,20 @@ function Foundation({ missing, appearance }: { missing: boolean; appearance: App
           <p>
             {missing ? 'Escolha uma seção para continuar.' : 'Plataforma de gestão orquestral.'}
           </p>
-          <RouteLink className="ds-button ds-button--primary" href={missing ? '/' : '/demo'}>
-            {missing ? 'Voltar ao início' : 'Explorar protótipos'}
-            <ArrowRight size={17} aria-hidden="true" />
-          </RouteLink>
+          <div className="identity-actions">
+            <RouteLink className="ds-button ds-button--primary" href={missing ? '/' : '/demo'}>
+              {missing ? 'Voltar ao início' : 'Explorar protótipos'}
+              <ArrowRight size={17} aria-hidden="true" />
+            </RouteLink>
+            {!missing && (
+              <RouteLink
+                className="ds-button ds-button--secondary"
+                href={signedIn ? '/conta' : '/entrar'}
+              >
+                {signedIn ? 'Minha conta' : 'Entrar'}
+              </RouteLink>
+            )}
+          </div>
           {import.meta.env.DEV && !missing && (
             <p>
               <RouteLink href="/design-lab">Abrir Design Lab</RouteLink>
@@ -81,15 +101,35 @@ function Foundation({ missing, appearance }: { missing: boolean; appearance: App
 
 function App() {
   const location = useLocation();
-  const appearance = useAppearance();
   const url = new URL(location, window.location.origin);
   const path = url.pathname.replace(/\/+$/, '') || '/';
   const lab = import.meta.env.DEV && path === '/design-lab';
   const demo = path === '/demo' || path.startsWith('/demo/');
+  const identityEnabled = !lab && !demo;
+  const identity = useIdentity(identityEnabled);
+  const deviceAppearance = useAppearance(
+    identityEnabled ? identity.account?.appearance : undefined,
+  );
+  const { appearance, error: appearanceError } = useAccountAppearance(
+    identity,
+    deviceAppearance,
+    identityEnabled,
+  );
+  const identityPath = path === '/entrar' || path === '/verificar-email' || path === '/conta';
   const organizationKey = organizationId(url.searchParams.get('orquestra') ?? '');
   usePageFocus(
     location,
-    lab ? 'Design Lab · Concentus' : demo ? 'Protótipos S01 · Concentus' : 'Concentus',
+    lab
+      ? 'Design Lab · Concentus'
+      : demo
+        ? 'Protótipos S01 · Concentus'
+        : path === '/conta'
+          ? 'Minha conta · Concentus'
+          : path === '/entrar'
+            ? 'Entrar · Concentus'
+            : path === '/verificar-email'
+              ? 'Verificar e-mail · Concentus'
+              : 'Concentus',
   );
 
   return (
@@ -97,6 +137,13 @@ function App() {
       <a href="#conteudo" className="skip-link">
         Ir ao conteúdo
       </a>
+      {appearanceError && (
+        <div role="alert">
+          <Notice tone="danger" title="Falha ao salvar aparência">
+            {appearanceError}
+          </Notice>
+        </div>
+      )}
       {lab ? (
         <DesignLabRoute appearance={appearance} />
       ) : demo ? (
@@ -106,8 +153,14 @@ function App() {
           organizationKey={organizationKey}
           appearance={appearance}
         />
+      ) : identityPath ? (
+        <IdentityRoute path={path} appearance={appearance} identity={identity} />
       ) : (
-        <Foundation missing={path !== '/'} appearance={appearance} />
+        <Foundation
+          missing={path !== '/'}
+          appearance={appearance}
+          signedIn={Boolean(identity.account)}
+        />
       )}
     </>
   );

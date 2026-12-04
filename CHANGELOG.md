@@ -1,6 +1,8 @@
 # Changelog
 
-## [Unreleased] — 2026-12-03
+## [Unreleased] — 2026-12-04
+- S03 acrescenta identidade global, provisionamento local, verificação de e-mail, login, sessões revogáveis e configurações de conta com aparência sincronizada.
+- Presets Concentus, Alto e OSSA passam a compartilhar a estrutura de arquivos de paletas e o Playwright ganha uma base descartável para autenticação real.
 - Fundação S01 com workspace pnpm, SPA React/Vite, health HTTP em NestJS e Compose local de PostgreSQL.
 - Galeria sintética da direção B com temas Claro, Escuro e Sistema e dois presets de cor e aprovação visual registrada.
 - Governança simplificada por decisão do responsável: PR e proteção da main opcionais; integração direta pelos agentes permitida após verificações e revisões aplicáveis. Mantidos homologação humana, testes, segurança e auditorias. Ausência de ruleset não bloqueia S01.

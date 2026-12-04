@@ -10,4 +10,9 @@ Referência: OWASP ASVS 5.0.0 e STRIDE do projeto anterior, proporcionais aos ri
 - SEC-006: segredos fora do Git, ambientes segregados, dados sintéticos para agentes; privilégios mínimos e dependências verificadas. Backup criptografado/automatizado e teste de restauração de banco e objetos, retenção e RPO/RTO aprovados antes da produção. Rotação e resposta a incidentes documentadas em S16.
 - SEC-007: nunca expor banco ou storage diretamente na Internet; operação segura, logs mínimos, políticas de exclusão/retencão e privacidade proporcionais aos dados pessoais e direitos sobre partituras. Revisar obrigações aplicáveis antes de produção.
 
+## Política de credenciais e sessões aprovada na S03
+
+- Senhas de 15 a 128 caracteres com espaços, colagem, preenchimento automático e gerenciadores. Sem composição obrigatória ou expiração periódica. Aplicar bloqueio proporcional a senhas comuns ou comprometidas preservando a privacidade. Armazenar credenciais em Argon2id.
+- A sessão comum expira após 2 horas de inatividade ou 12 horas de duração absoluta. Com Manter conectado, os limites são de 7 dias de inatividade e 30 dias de duração absoluta. O titular consulta e revoga sessões ativas e confirma a senha nas operações sensíveis aplicáveis.
+
 Testes negativos obrigatórios em cada domínio: não autenticado, papel insuficiente, escopo errado, tenant alheio, membro inativo e acesso direto por ID; quando relevante concorrência, rollback, repetição e falha de dependências. Controles planejados não são evidência de implementação. Nenhuma produção antes de R05 e autorização humana.
