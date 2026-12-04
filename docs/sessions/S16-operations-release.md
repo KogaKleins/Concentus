@@ -9,6 +9,13 @@ Leia ../../AGENTS.md, ../roadmap.md e as referências abaixo. Critérios são m�
 
 Compose de implantação, Caddy como servidor estático e proxy reverso HTTPS conforme [decisão de implantação](../decisions/0001-caddy.md), configuração de provedores aprovada, segredo e privilégios, backup criptografado e restauração de banco+objetos, logs/observabilidade, rate limits, runbook de incidentes e atualização/rollback; validar RPO/RTO, retenção e privacidade com humano. Executar perfis de referência e estresse seletivo com limites acordados, ambiente e métricas registrados; testar migração da versão anterior com dados e objetos preservados, rollback operacional/restore, observabilidade e falha de conexão. Preparar candidata à release sem deploy, conforme Definition of Done do roadmap.
 
+Validar a [referência de hospedagem e plataformas](../decisions/0002-production-platform.md).
+Construir e testar os artefatos de produção nativamente em Linux AMD64 e
+ARM64, confirmar disponibilidade e condições da oferta e comprovar a
+restauração a partir de backup externo criptografado em ambiente
+autorizado. Medir o dimensionamento preferencial antes de atribuir
+capacidade operacional.
+
 ## Fora do escopo
 Deploy ou release automática, dados reais, mudanças de infraestrutura não autorizadas.
 
