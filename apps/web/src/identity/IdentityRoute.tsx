@@ -71,11 +71,15 @@ export function IdentityRoute({
   const { account } = identity;
   const main = useRef<HTMLElement>(null);
   const view = account ? 'active' : account === null ? 'anonymous' : 'loading';
+  const previousView = useRef(view);
   const focusAfterAction = useRef(false);
   useLayoutEffect(() => {
-    if (path !== '/conta' || view === 'loading' || !focusAfterAction.current) return;
+    const sessionEnded = previousView.current === 'active' && view === 'anonymous';
+    previousView.current = view;
+    if (path === '/conta' && view === 'loading') return;
+    const focusAccount = path === '/conta' && (focusAfterAction.current || sessionEnded);
     focusAfterAction.current = false;
-    if (document.activeElement === document.body) {
+    if (focusAccount && document.activeElement === document.body) {
       main.current?.focus({ preventScroll: true });
     }
   }, [path, view]);

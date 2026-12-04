@@ -155,7 +155,20 @@ test(titles.reloadFocus, async ({ page }) => {
     await expect(main).not.toBeFocused();
   }
   await page.goto('/conta');
-  await page.getByRole('button', { name: 'Sair', exact: true }).click();
+  const name = page.getByRole('textbox', { name: 'Nome' });
+  await name.focus();
+  const csrf = await page.request.get('/api/identity/csrf');
+  expect(csrf.status()).toBe(200);
+  const { csrfToken } = (await csrf.json()) as { csrfToken: string };
+  const logout = await page.request.post('/api/identity/logout', {
+    headers: { Origin: new URL(page.url()).origin, 'X-CSRF-Token': csrfToken },
+    data: {},
+  });
+  expect(logout.status()).toBe(200);
+  await expect(name).toBeFocused();
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await expect(page.getByRole('heading', { name: 'Entrar' })).toBeVisible();
+  await expect(main).toBeFocused();
 });
 
 test(titles.visual, async ({ page }, testInfo) => {
