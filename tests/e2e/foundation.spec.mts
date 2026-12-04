@@ -1,10 +1,10 @@
+import { acceptance } from '../acceptance.mjs';
 import { readdir, readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 
-test('ENG-001.7 — navegação, histórico e health pelo proxy do preview', async ({
-  page,
-  request,
-}) => {
+const browser = acceptance.browser.titles;
+
+test(browser.navegacao, async ({ page, request }) => {
   const preview = 'http://127.0.0.1:4173';
   const health = await request.get(`${preview}/api/health`);
   expect(health.status()).toBe(200);
@@ -19,9 +19,7 @@ test('ENG-001.7 — navegação, histórico e health pelo proxy do preview', asy
   await expect(page.getByRole('heading', { name: 'Meu repertório' })).toBeVisible();
 });
 
-test('ENG-001.7 VIS-005.2 — Lab funciona em desenvolvimento e fica fora do build', async ({
-  page,
-}) => {
+test(browser.lab, async ({ page }) => {
   await page.goto('/design-lab');
   const chapters = page.getByRole('navigation', { name: 'Capítulos do Design System' });
   await expect(chapters.getByRole('button')).toHaveCount(10);

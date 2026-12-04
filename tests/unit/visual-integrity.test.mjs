@@ -1,17 +1,20 @@
+import { acceptance } from '../acceptance.mjs';
 import { expect, test } from 'vitest';
 import { verifyVisualApproval } from '../../scripts/engineering/verify-visual-approval.mjs';
 
-test('ENG-001.9 — verify aceita os bytes das 36 referências homologadas', async () => {
+const integrity = acceptance.integrity.titles;
+
+test(integrity.manifesto, async () => {
   await expect(verifyVisualApproval(process.cwd())).resolves.toBe(36);
 });
 
-test('ENG-001.9 — catálogo bloqueia falta de aceite visual', async () => {
+test(integrity.aceite, async () => {
   const { catalogGate } = await import('../../scripts/engineering/catalog.mjs');
   const report = { criteria: [{ id: 'ENG-001.9', status: 'pending-review' }], issues: [] };
   expect(catalogGate(report).invalid).toEqual(report.criteria);
 });
 
-test('ENG-001.9 — recusa trocar uma imagem e seu hash sem novo aceite', async () => {
+test(integrity.hashAlterado, async () => {
   const { createHash } = await import('node:crypto');
   const { mkdir, mkdtemp, rm, writeFile } = await import('node:fs/promises');
   const { tmpdir } = await import('node:os');

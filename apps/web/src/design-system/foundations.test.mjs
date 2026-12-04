@@ -1,6 +1,9 @@
+import { acceptance, contrastTitles } from '../../../../tests/acceptance.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'vitest';
+
+const foundationTitles = acceptance.foundations.titles;
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const base = read('../appearance/tokens.css');
@@ -69,15 +72,17 @@ const pairs = [
   ['control', 'surface', 3],
   ['focus', 'surface', 3],
 ];
-for (const [name, palette] of Object.entries({
+const contrastPalettes = {
   light,
   dark,
   altoLight,
   altoDark,
   ossaLight,
   ossaDark,
-})) {
-  test('VIS-002.1 — ' + name + ' — resolved semantic contrast pairs', () => {
+};
+for (const [name, title] of Object.entries(contrastTitles)) {
+  const palette = contrastPalettes[name];
+  test(title, () => {
     for (const key of Object.keys(light)) assert.ok(palette[key], 'missing ' + key);
     for (const background of ['surface', 'background']) {
       const ratio = contrast(
@@ -92,7 +97,7 @@ for (const [name, palette] of Object.entries({
     }
   });
 }
-test('VIS-003.1 — shared dimension tokens and reduced motion', () => {
+test(foundationTitles.dimensoes, () => {
   for (const key of [
     'text-xs',
     'text-sm',
@@ -114,7 +119,7 @@ test('VIS-003.1 — shared dimension tokens and reduced motion', () => {
   assert.match(foundations, /prefers-reduced-motion:\s*reduce/);
   assert.match(foundations, /pointer:\s*coarse/);
 });
-test('VIS-001.2 — runtime icon IDs match canonical catalogue', () => {
+test(foundationTitles.icones, () => {
   const catalog = JSON.parse(read('./icons.json'));
   const runtime = read('./MusicalIcon.tsx');
   const metadata = runtime.match(/export const musicalIcons = (\{[\s\S]*?\}) as const;/);

@@ -67,12 +67,16 @@ pnpm test:catalog test-results/engineering-<id-da-execução>
 
 `test` e `test:load` usam o build local. `test:e2e` gera o build dos servidores
 de teste no contêiner visual. O catálogo cruza a
-descoberta e os resultados dos runners com a [matriz da sessão](docs/sessions/S02-criteria.md).
+descoberta e os resultados dos runners com a [matriz da sessão](docs/sessions/S02-criteria.md)
+e os cenários obrigatórios de `tests/acceptance.mjs`, usados também pelos testes.
+O catálogo registra o aceite histórico e a validação automatizada atual em campos próprios.
 Os aceites manuais de novos critérios registram ID, commit, método e referência
 persistente em `engineering/manual-evidence.json`.
 `test-results/engineering-*` recebe o catálogo, os relatórios de execução e a
-triagem. A cobertura HTML e JSON fica em `coverage/`, os traces e diffs em
-`test-results/playwright/`, e a medição inicial de `GET /api/health` em
+triagem. Cada execução de `verify` ou `test:load` grava a medição de carga
+no `load.json` do seu diretório exclusivo. A cobertura HTML e JSON fica em
+`coverage/`, e os traces e diffs em `test-results/playwright/`.
+A medição histórica de `GET /api/health` permanece em
 `artifacts/s02/load.json`. Os perfis de carga versionados descrevem volumes
 para sessões de domínio. A medição inicial usa apenas a resposta fixa do health.
 

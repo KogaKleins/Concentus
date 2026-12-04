@@ -1,7 +1,10 @@
+import { acceptance } from '../../../../tests/acceptance.mjs';
 import { expect, test } from 'vitest';
 import { organizationId, organizations } from './fixtures.ts';
 
-test('ENG-001.13 — a demonstração tem duas orquestras sintéticas com acervos distintos e perfil inativo', () => {
+const fixtures = acceptance.fixtures.titles;
+
+test(fixtures.orquestras, () => {
   expect(Object.keys(organizations)).toEqual(['aurora', 'horizonte']);
   expect(organizationId('inexistente')).toBe('aurora');
   const ids = new Set();

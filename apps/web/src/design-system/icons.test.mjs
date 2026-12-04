@@ -1,6 +1,9 @@
+import { acceptance } from '../../../../tests/acceptance.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'vitest';
+
+const icons = acceptance.icons.titles;
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const catalog = JSON.parse(read('icons.json'));
@@ -20,7 +23,7 @@ function attributes(source) {
   );
 }
 
-test('VIS-001.1 — 24 canonical SVGs and sprite match geometry and drawing attributes', () => {
+test(icons.geometria, () => {
   assert.equal(catalog.length, 24);
   assert.equal(new Set(catalog.map((icon) => icon.id)).size, 24);
   assert.deepEqual(

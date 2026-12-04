@@ -1,3 +1,4 @@
+import { acceptance } from '../acceptance.mjs';
 import { expect, test } from 'vitest';
 import {
   buildCatalog,
@@ -5,6 +6,8 @@ import {
   criteriaFromContracts,
   readVitest,
 } from '../../scripts/engineering/catalog.mjs';
+
+const catalog = acceptance.catalog.titles;
 
 const criteria = ['ENG-001.1', 'ENG-001.2', 'ENG-001.3', 'ENG-002.1', 'ENG-002.2', 'ENG-002.3'].map(
   (id) => ({ id, session: 'S02' }),
@@ -22,7 +25,7 @@ const results = cases
   .slice(0, 3)
   .map((item, index) => ({ ...item, status: ['passed', 'failed', 'skipped'][index] }));
 
-test('ENG-001.10 — distingue execução, cobertura ausente, duplicidade e evidência manual', () => {
+test(catalog.estados, () => {
   const report = buildCatalog({
     criteria,
     discovered: [...cases, cases[4]],
@@ -60,7 +63,7 @@ test('ENG-001.10 — distingue execução, cobertura ausente, duplicidade e evid
   expect(catalogGate(passing)).toEqual({ invalid: [], issues: [] });
 });
 
-test('ENG-001.10 — lê matrizes formatadas e reconhece requisitos de sessões futuras', async () => {
+test(catalog.criterios, async () => {
   const { criteria, planned } = await criteriaFromContracts();
   const ids = criteria.map(({ id }) => id);
   expect(ids).toEqual(
@@ -69,7 +72,7 @@ test('ENG-001.10 — lê matrizes formatadas e reconhece requisitos de sessões 
   expect(planned).toContain('ID-001');
 });
 
-test('ENG-001.10 — resultado verde não substitui aceite manual', () => {
+test(catalog.aceite, () => {
   const criterion = { id: 'ENG-001.12', session: 'S02', manual: true };
   const item = { path: 'tests/evidence.mjs', title: 'ENG-001.12 execução local', layer: 'unit' };
   const report = buildCatalog({
@@ -80,7 +83,7 @@ test('ENG-001.10 — resultado verde não substitui aceite manual', () => {
   expect(report.criteria[0].status).toBe('pending-review');
 });
 
-test('ENG-001.10 — reconcilia os títulos aninhados do Vitest com o caminho e a camada', () => {
+test(catalog.titulo, () => {
   const root = '/fixture';
   const file = root + '/layer.test.ts';
   const name = 'suíte > ENG-001.10 caso';
@@ -105,7 +108,7 @@ test('ENG-001.10 — reconcilia os títulos aninhados do Vitest com o caminho e 
   expect(normalized.results).toEqual([{ ...normalized.definitions[0], status: 'skipped' }]);
 });
 
-test('ENG-001.10 — critério ausente e resultado sem descoberta não contam como evidência', () => {
+test(catalog.ausencia, () => {
   const report = buildCatalog({
     criteria,
     discovered: [],
@@ -113,4 +116,48 @@ test('ENG-001.10 — critério ausente e resultado sem descoberta não contam co
   });
   expect(report.criteria.every(({ status }) => status === 'missing')).toBe(true);
   expect(report.issues.map(({ kind }) => kind)).toEqual(['result-without-discovery']);
+});
+
+test(catalog.historico, () => {
+  const historical = { id: 'FND-001.8', status: 'homologated', commit: '94b6f03' };
+  const scenario = { path: 'theme.test.mjs', title: 'FND-001.8 fallback', layer: 'unit' };
+  const verify = (discovered, results) => {
+    const report = buildCatalog({
+      criteria: [{ id: historical.id }],
+      evidence: [historical],
+      expected: [scenario],
+      discovered,
+      results,
+    });
+    return { criterion: report.criteria[0], gate: catalogGate(report) };
+  };
+  const passing = verify([scenario], [{ ...scenario, status: 'passed' }]);
+  expect(passing.criterion).toMatchObject({ status: 'tested', homologation: historical });
+  expect(passing.gate).toEqual({ invalid: [], issues: [] });
+  expect(verify([scenario], [{ ...scenario, status: 'skipped' }]).gate.invalid).toEqual([
+    { id: historical.id, status: 'skipped' },
+  ]);
+  expect(verify([scenario], []).gate.invalid).toEqual([{ id: historical.id, status: 'not-run' }]);
+  const absent = verify([], []);
+  expect(absent.criterion.homologation).toEqual(historical);
+  expect(absent.gate.invalid).toEqual([{ id: historical.id, status: 'missing' }]);
+});
+
+test(catalog.matrizParcial, () => {
+  const expected = ['light', 'dark'].map((mode) => ({
+    path: 'visual.spec.mts',
+    title: `ENG-001.8 viewport em ${mode}`,
+    layer: 'e2e',
+  }));
+  const report = buildCatalog({
+    criteria: [{ id: 'ENG-001.8' }],
+    expected,
+    discovered: expected.slice(0, 1),
+    results: [{ ...expected[0], status: 'passed' }],
+  });
+  expect(catalogGate(report).invalid).toEqual([{ id: 'ENG-001.8', status: 'missing' }]);
+  expect(report.criteria[0].tests).toEqual([
+    expect.objectContaining({ ...expected[0], status: 'passed' }),
+    expect.objectContaining({ ...expected[1], status: 'not-discovered' }),
+  ]);
 });

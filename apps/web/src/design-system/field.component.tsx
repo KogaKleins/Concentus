@@ -1,10 +1,13 @@
+import { acceptance } from '../../../../tests/acceptance.mjs';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import { Field, TextInput } from './index';
 
+const field = acceptance.field.titles;
+
 afterEach(cleanup);
 
-test('ENG-001.2 — Field nomeia o controle e comunica o erro sem interferir na edição', () => {
+test(field.edicao, () => {
   const { rerender } = render(
     <Field label="E-mail" help="Endereço do responsável" error="Formato inválido">
       <TextInput name="email" />
