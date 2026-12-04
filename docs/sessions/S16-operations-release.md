@@ -7,7 +7,7 @@ Pré-requisito: [S15 — Experiência integrada e refinamento](S15-experience.md
 ## Instruções e escopo
 Leia ../../AGENTS.md, ../roadmap.md e as referências abaixo. Critérios são mínimos e vinculantes; concretize detalhes técnicos da entrega sem alterar regras aprovadas. Para ambiguidades de negócio/segurança, obtenha decisão humana antes de implementar a parte afetada. Atualize critérios específicos e IDs somente com aprovação. Não iniciar a próxima sessão sem homologação humana. Consulte docs/testing.md para critérios negativos aplicáveis, e não simule controles.
 
-Compose de implantação, Nginx HTTPS, configuração de provedores aprovada, segredo e privilégios, backup criptografado e restauração de banco+objetos, logs/observabilidade, rate limits, runbook de incidentes e atualização/rollback; validar RPO/RTO, retenção e privacidade com humano. Executar perfis de referência e estresse seletivo com limites acordados, ambiente e métricas registrados; testar migração da versão anterior com dados e objetos preservados, rollback operacional/restore, observabilidade e falha de conexão. Preparar candidata à release sem deploy, conforme Definition of Done do roadmap.
+Compose de implantação, Caddy como servidor estático e proxy reverso HTTPS conforme [decisão de implantação](../decisions/0001-caddy.md), configuração de provedores aprovada, segredo e privilégios, backup criptografado e restauração de banco+objetos, logs/observabilidade, rate limits, runbook de incidentes e atualização/rollback; validar RPO/RTO, retenção e privacidade com humano. Executar perfis de referência e estresse seletivo com limites acordados, ambiente e métricas registrados; testar migração da versão anterior com dados e objetos preservados, rollback operacional/restore, observabilidade e falha de conexão. Preparar candidata à release sem deploy, conforme Definition of Done do roadmap.
 
 ## Fora do escopo
 Deploy ou release automática, dados reais, mudanças de infraestrutura não autorizadas.
@@ -17,7 +17,7 @@ IDs: OPS-001, SEC-006, SEC-007. [architecture](../architecture.md) · [security]
 Registrar critérios específicos e casos antes do código, incluindo negações e efeitos de concorrência quando aplicáveis.
 
 ## Critérios de aceite
-Ambiente de staging isolado reproduzível; restauração demonstrada e reconciliada, nenhuma porta sensível pública, TLS e headers, health, rollback e segredos; critérios atômicos ativos com evidência e estados de maturidade; carga e atualização/rollback comprovados; validação com usuários autorizados antes de 1.0.
+Ambiente de staging isolado reproduzível; restauração demonstrada e reconciliada, nenhuma porta sensível pública, TLS, renovação de certificados, headers, roteamento SPA/API na mesma origem, confiança restrita nos cabeçalhos encaminhados pelo proxy, ausência de cache público de respostas privadas, health, rollback e segredos; critérios atômicos ativos com evidência e estados de maturidade; carga e atualização/rollback comprovados; validação com usuários autorizados antes de 1.0.
 
 ## Verificações e evidências
 Smoke de implantação, backup/restore, migração com dados anteriores, rollback, carga de referência e estresse seletivo, segurança integrada, E2E, catálogo, cobertura, dependências e migração; não declarar produção pronta sem evidências. Verificar lint, formatação, typecheck, build, testes e catálogo aplicáveis conforme scripts existentes; executar pnpm verify quando disponível. Indicar explicitamente qualquer verificação inexistente, falha ou não executada, sem tratar como sucesso.
