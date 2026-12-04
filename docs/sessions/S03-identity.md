@@ -49,6 +49,14 @@ as limitações documentadas. Autorizou uma rodada focal de testes para
 falha da caixa local, limite HTTP 413, recuperação da listagem de sessões
 e falhas de credenciais. A homologação final da S03 permanece pendente.
 
+No uso real, o responsável confirmou o funcionamento do modo Sistema em
+dispositivo móvel. A preferência do navegador explicava a divergência
+observada. No desktop, a resolução assíncrona da conta após recarregar
+aplicava o foco ao conteúdo principal e disparava a indicação de foco.
+O foco desse elemento passa a seguir a navegação e as ações explícitas
+da pessoa, incluindo o link de salto. O aceite das capturas permanece
+com a ressalva dessa correção pontual.
+
 Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Integre diretamente na main ou por branch/PR conforme development.md, após verificações e revisões exigidas; humano homologa a sessão.
 Próxima sessão (somente após homologação): **S04 — Multi-tenancy, RBAC e administração**; modelo **GPT-6.2 Sol Extra**; [contrato](S04-tenancy-authorization.md).
 Se bloqueado, declarar bloqueio e recomendar esforço adequado para investigação, sem avançar.

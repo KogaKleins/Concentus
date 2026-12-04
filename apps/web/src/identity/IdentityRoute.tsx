@@ -71,16 +71,13 @@ export function IdentityRoute({
   const { account } = identity;
   const main = useRef<HTMLElement>(null);
   const view = account ? 'active' : account === null ? 'anonymous' : 'loading';
-  const previousView = useRef(view);
+  const focusAfterAction = useRef(false);
   useLayoutEffect(() => {
-    if (
-      previousView.current !== view &&
-      path === '/conta' &&
-      document.activeElement === document.body
-    ) {
+    if (path !== '/conta' || view === 'loading' || !focusAfterAction.current) return;
+    focusAfterAction.current = false;
+    if (document.activeElement === document.body) {
       main.current?.focus({ preventScroll: true });
     }
-    previousView.current = view;
   }, [path, view]);
 
   return (
@@ -128,7 +125,13 @@ export function IdentityRoute({
         ) : path === '/conta' && identity.loadError ? (
           <div role="alert">
             <Notice title="Falha ao acessar sua conta" tone="danger">
-              <Button variant="quiet" onClick={identity.retry}>
+              <Button
+                variant="quiet"
+                onClick={() => {
+                  focusAfterAction.current = true;
+                  identity.retry();
+                }}
+              >
                 Tentar de novo
               </Button>
             </Notice>
@@ -139,6 +142,7 @@ export function IdentityRoute({
           <SignIn
             verified={verified}
             onSignIn={(value) => {
+              focusAfterAction.current = path === '/conta';
               identity.setAccount(value);
               setVerified(false);
               navigate('/conta');

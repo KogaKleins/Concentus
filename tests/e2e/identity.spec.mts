@@ -127,6 +127,37 @@ test(titles.sessionsRetry, async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Entrar' })).toBeVisible();
 });
 
+test(titles.reloadFocus, async ({ page }) => {
+  await signIn(page);
+  await page.reload();
+  const main = page.locator('main');
+  await expect(page.getByRole('heading', { name: 'Minha conta' })).toBeVisible();
+  await expect(main).toHaveCSS('outline-style', 'none');
+  await expect(main).not.toBeFocused();
+
+  await page.keyboard.press('Tab');
+  const skipLink = page.getByRole('link', { name: 'Ir ao conteúdo' });
+  await expect(skipLink).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(main).toBeFocused();
+  await page.keyboard.press('Tab');
+  const signOut = page.getByRole('button', { name: 'Sair', exact: true });
+  await expect(signOut).toBeFocused();
+  await expect(signOut).toHaveCSS('outline-style', 'solid');
+
+  for (const [path, title] of [
+    ['/entrar', 'Sessão ativa'],
+    ['/verificar-email', 'Verificar e-mail'],
+  ] as const) {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { name: title })).toBeVisible();
+    await expect(main).toHaveCSS('outline-style', 'none');
+    await expect(main).not.toBeFocused();
+  }
+  await page.goto('/conta');
+  await page.getByRole('button', { name: 'Sair', exact: true }).click();
+});
+
 test(titles.visual, async ({ page }, testInfo) => {
   const viewports = [
     { width: 390, height: 844 },

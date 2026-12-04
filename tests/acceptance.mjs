@@ -65,6 +65,7 @@ export const acceptance = {
       flow: 'ID-001.4 ID-001.7 SEC-001.1 SEC-001.8 — entra, sincroniza aparência, gerencia a conta e encerra sessões',
       verify: 'ID-001.7 SEC-001.4 — verifica o e-mail local e entra com a conta confirmada',
       sessionsRetry: 'ID-001.7 SEC-001.8 — recupera a listagem real de sessões após falha de rede',
+      reloadFocus: 'ID-001.7 — recarrega a conta sem moldura e mantém o foco por teclado',
       visual: 'ID-001.7 — inspeciona as três telas nos tamanhos de referência em claro e escuro',
     },
   },
