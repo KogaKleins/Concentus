@@ -47,7 +47,7 @@ cobre o início, a entrada, a verificação de e-mail e a conta, em 390×844,
 O responsável aceitou os parâmetros atuais do Argon2id e a lista local com
 as limitações documentadas. Autorizou uma rodada focal de testes para
 falha da caixa local, limite HTTP 413, recuperação da listagem de sessões
-e falhas de credenciais. A homologação final da S03 permanece pendente.
+e falhas de credenciais.
 
 No uso real, o responsável confirmou o funcionamento do modo Sistema em
 dispositivo móvel. A preferência do navegador explicava a divergência
@@ -60,3 +60,42 @@ com a ressalva dessa correção pontual.
 Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Integre diretamente na main ou por branch/PR conforme development.md, após verificações e revisões exigidas; humano homologa a sessão.
 Próxima sessão (somente após homologação): **S04 — Multi-tenancy, RBAC e administração**; modelo **GPT-6.2 Sol Extra**; [contrato](S04-tenancy-authorization.md).
 Se bloqueado, declarar bloqueio e recomendar esforço adequado para investigação, sem avançar.
+
+## Homologação humana
+
+Em 04/12/2026, o responsável homologou integralmente a S03 no commit
+[`c27f368`](https://github.com/KogaKleins/Concentus/commit/c27f3688c521c40381bf29c3250407ef6b6476dc)
+e autorizou a integração do [PR #6](https://github.com/KogaKleins/Concentus/pull/6).
+O [merge `cbb1118`](https://github.com/KogaKleins/Concentus/commit/cbb11186a73f29573bc8da62c7b9013d068b8f1a)
+preserva o commit homologado e seu histórico na `main`.
+
+O aceite inclui a [matriz de critérios](S03-criteria.md) e os quatro blocos
+de encerramento aprovados pelo responsável.
+
+- **Interface e acessibilidade.** Aceite das 24 capturas e da correção pontual
+  de foco, com regressões de navegação e preservação dos 36 snapshots.
+- **Testes de identidade.** Caixa local e integridade do provisionamento,
+  resposta HTTP 413, recuperação da listagem de sessões e falhas de Argon2id
+  e de hash malformado. A ampliação da lista local de senhas e a instrumentação
+  dos subprocessos permanecem registradas para avaliação na [R02](R02-identity-security-review.md).
+- **Recursos Docker.** Identificação por execução, isolamento, limpeza
+  seletiva e evidências de sucesso, falha, interrupção e concorrência.
+- **Decisões arquiteturais.** O [PR #7](https://github.com/KogaKleins/Concentus/pull/7)
+  foi encerrado após a inclusão da decisão sobre Caddy no PR #6. O commit
+  original `ac86c30` foi incorporado como `72c71d4`, com registro na
+  [ADR 0001](../decisions/0001-caddy.md) e no
+  [comentário de encerramento](https://github.com/KogaKleins/Concentus/pull/7#issuecomment-7422205654).
+  A preferência de hospedagem e a
+  compatibilidade Linux amd64 e arm64 constam da [ADR 0002](../decisions/0002-production-platform.md).
+  A implantação permanece reservada à S16.
+
+O `pnpm verify` local do commit homologado aprovou as 14 etapas, com 58 testes
+Vitest e 25 Playwright, sem skips. A revalidação focal independente em
+GPT-6.2 Sol Extra aprovou o delta consolidado. O
+[CI do PR](https://github.com/KogaKleins/Concentus/actions/runs/47392830851)
+e o [CI de integração na main](https://github.com/KogaKleins/Concentus/actions/runs/47410555113)
+registram as verificações no GitHub.
+
+Os relatórios, as capturas e os manifestos permanecem em `artifacts/s03/`,
+conforme a [política de retenção](../development.md#higiene-e-ciclo-de-vida-do-repositório).
+A S04 aguarda nova autorização do responsável.

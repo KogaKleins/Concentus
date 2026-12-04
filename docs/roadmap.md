@@ -19,7 +19,7 @@ A S01 permanece homologada. O [complemento S01-CV](sessions/S01-CV-design-system
 | [S01](sessions/S01-foundation.md) | 0.1.0 | Fundação técnica e direção visual | GPT-6.2 Sol Alto | Homologada |
 | [S02](sessions/S02-engineering.md) | 0.1.0 | Engenharia, testes e qualidade | GPT-6.2 Sol Alto | Homologada |
 | [R01](sessions/R01-foundation-review.md) | 0.1.0 | Auditoria da fundação | GPT-6.2 Sol Extra | Homologada |
-| [S03](sessions/S03-identity.md) | 0.2.0 | Identidade e autenticação | GPT-6.2 Sol Extra | Planejada |
+| [S03](sessions/S03-identity.md) | 0.2.0 | Identidade e autenticação | GPT-6.2 Sol Extra | Homologada |
 | [S04](sessions/S04-tenancy-authorization.md) | 0.3.0 | Multi-tenancy, RBAC e administração | GPT-6.2 Sol Extra | Planejada |
 | [S05](sessions/S05-members.md) | 0.3.0 | Membros, convites e recuperação | GPT-6.2 Sol Alto | Planejada |
 | [R02](sessions/R02-identity-security-review.md) | 0.3.0 | Auditoria de identidade e isolamento | GPT-6.2 Astra Médio | Planejada |
@@ -94,7 +94,16 @@ foi integrado na `main` pelo
 [commit de merge `2d77d14`](https://github.com/KogaKleins/Concentus/commit/2d77d14880c7a61ba8d9cdd63bc72173eff24d7d).
 O [registro da R01](sessions/R01-foundation-review.md#homologação-humana) reúne
 os critérios aceitos, a verificação e as referências das evidências.
-A S03 permanece planejada e depende de início explícito pelo responsável.
+
+### Homologação da S03
+
+**S03 homologada integralmente pelo responsável em 04/12/2026.** O aceite
+abrange o commit `c27f368` e os quatro blocos de encerramento. O
+[PR #6](https://github.com/KogaKleins/Concentus/pull/6) foi integrado à
+`main` pelo [merge `cbb1118`](https://github.com/KogaKleins/Concentus/commit/cbb11186a73f29573bc8da62c7b9013d068b8f1a).
+O [registro da S03](sessions/S03-identity.md#homologação-humana) reúne os
+critérios, as evidências de CI e a referência histórica à decisão sobre Caddy.
+A S04 aguarda autorização explícita do responsável.
 
 ## Definition of Done — versão 1.0
 R05 só recomenda lançamento quando:
