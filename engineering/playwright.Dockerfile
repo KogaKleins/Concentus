@@ -22,4 +22,8 @@ COPY --chown=${TEST_UID}:${TEST_GID} tests/acceptance.mjs tests/acceptance.mjs
 COPY --chown=${TEST_UID}:${TEST_GID} tests/e2e/ tests/e2e/
 RUN pnpm build
 
+LABEL io.github.kogakleins.concentus.environment="test" \
+      io.github.kogakleins.concentus.component="playwright" \
+      io.github.kogakleins.concentus.lifecycle="temporary"
+
 ENTRYPOINT ["pnpm", "exec", "playwright", "test"]

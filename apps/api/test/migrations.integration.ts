@@ -3,10 +3,11 @@ import { execFileSync } from 'node:child_process';
 import { copyFile, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { PostgreSqlContainer, type StartedPostgreSqlContainer } from '@testcontainers/postgresql';
+import type { StartedPostgreSqlContainer } from '@testcontainers/postgresql';
 import { sql } from 'kysely';
 import { afterAll, beforeAll, expect, test } from 'vitest';
 import { makeDatabase, migrate, migrationsDirectory } from '../src/migrations.js';
+import { postgresFixture } from './postgres-fixture.js';
 
 const migrations = acceptance.migrations.titles;
 const versions = ['001_foundation', '002_identity'];
@@ -17,7 +18,7 @@ const output = (command: string) =>
   execFileSync('docker', ['exec', postgres.getId(), 'sh', '-ec', command], { encoding: 'utf8' });
 
 beforeAll(async () => {
-  postgres = await new PostgreSqlContainer('postgres:17.12-bookworm').start();
+  postgres = await postgresFixture('migrations').start();
   database = makeDatabase(postgres.getConnectionUri());
 });
 

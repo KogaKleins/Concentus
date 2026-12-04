@@ -28,6 +28,14 @@ export const contrastTitles = Object.fromEntries(
 );
 
 export const acceptance = {
+  dockerResources: {
+    layer: 'integration',
+    path: 'apps/api/test/docker-resources.integration.ts',
+    titles: {
+      lifecycle:
+        'ENG-002.1 ENG-002.2 — audita e limpa só recursos Docker abandonados e comprovados',
+    },
+  },
   identity: {
     layer: 'integration',
     path: 'apps/api/test/identity.integration.ts',

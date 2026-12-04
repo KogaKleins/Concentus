@@ -6,10 +6,11 @@ import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout } from 'node:timers/promises';
-import { PostgreSqlContainer, type StartedPostgreSqlContainer } from '@testcontainers/postgresql';
+import type { StartedPostgreSqlContainer } from '@testcontainers/postgresql';
 import { sql } from 'kysely';
 import { afterAll, afterEach, beforeAll, beforeEach, expect, test } from 'vitest';
 import { makeDatabase, migrate } from '../src/migrations.js';
+import { postgresFixture } from './postgres-fixture.js';
 
 const titles = acceptance.identity.titles;
 const password = 'Uma frase longa para a orquestra fictícia 🎻';
@@ -109,7 +110,7 @@ async function startApi(
 }
 
 beforeAll(async () => {
-  postgres = await new PostgreSqlContainer('postgres:17.12-bookworm').start();
+  postgres = await postgresFixture('identity').start();
   admin = makeDatabase(postgres.getConnectionUri());
   await sql`create role ${sql.id(runtimeRole)} login password ${sql.lit(runtimePassword)}`.execute(
     admin,

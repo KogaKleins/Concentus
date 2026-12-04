@@ -165,6 +165,11 @@ Guarde o diff e a aprovação explícita antes de promover qualquer candidata.
 
 ### Auditoria e limpeza
 
+Para inspecionar o Docker local, execute `pnpm docker:audit`. Execute
+`pnpm docker:clean` para simular e `pnpm docker:clean --apply` para aplicar
+a limpeza seletiva do Playwright. Consulte as regras de propriedade,
+isolamento e retenção de resultados. [Recursos Docker](docs/development.md#recursos-docker)
+
 `pnpm audit:repo` escreve `test-results/repo-audit.json`. O comando sinaliza
 violações verificáveis, candidatos a revisão e erros de ferramenta.
 `engineering/audit-exceptions.json` registra exceções pontuais.
