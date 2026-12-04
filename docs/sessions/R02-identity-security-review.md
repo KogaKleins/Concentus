@@ -23,6 +23,11 @@ Relatório por requisito e evidência reproduzível; nenhum bloqueante/alto aber
 Testes de segurança, integração, E2E e mutação seletiva; tentar cross-tenant, ausência de contexto, sessão revogada, autoelevação e corrida de convites. Verificar lint, formatação, typecheck, build, testes e catálogo aplicáveis conforme scripts existentes; executar pnpm verify quando disponível. Indicar explicitamente qualquer verificação inexistente, falha ou não executada, sem tratar como sucesso.
 Revisão: Fallback Sol Extra; Astra Alto apenas se investigação justificar.
 
+Na auditoria, avaliar se a ampliação da lista local de senhas bloqueadas
+justifica o custo de manutenção e como instrumentar a cobertura dos
+subprocessos da API e do CLI. Registrar o ganho de evidência, o impacto de
+privacidade e o custo para o CI antes de propor mudanças.
+
 ## Encerramento e transição
 Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Humano decide correções e reauditoria; não avançar com achados bloqueantes/altos.
 Próxima sessão (somente após homologação): **S06 — Estrutura musical**; modelo **GPT-6.2 Sol Alto**; [contrato](S06-musical-structure.md).

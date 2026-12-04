@@ -35,6 +35,8 @@ export const acceptance = {
       provision:
         'ID-001.1 ID-001.2 — reserva um único e-mail global em provisionamentos concorrentes e recusa cadastro público',
       provisionGuards: 'ID-001.2 — recusa provisionamento em produção e em bancos remotos',
+      provisionDelivery:
+        'ID-001.2 SEC-001.4 SEC-005.2 — falha de gravação da caixa reverte o provisionamento e permite nova tentativa',
       seed: 'ID-001.6 — recria a demonstração sem duplicar contas nem mensagens de verificação',
       profile: 'ID-001.3 — consulta e atualiza apenas o perfil do titular',
       appearance: 'ID-001.4 — persiste aparência entre sessões e recusa entradas fora do contrato',
@@ -51,6 +53,7 @@ export const acceptance = {
       cookies: 'SEC-001.10 — emite cookies restritos e exige HTTPS fora do loopback local',
       csrf: 'SEC-002.1 — recusa mutações sem mesma origem ou com token CSRF impróprio',
       httpContract: 'SEC-002.2 — rejeita dados fora do contrato e protege respostas privadas',
+      payloadLimit: 'SEC-002.2 — devolve HTTP 413 acima do limite e aceita o limite exato',
       rateLimit: 'SEC-005.1 — limita tentativas concorrentes por identificador e origem em janelas',
       audit: 'SEC-005.2 — registra eventos sem segredos e impede a edição pelo papel da API',
     },
@@ -61,6 +64,7 @@ export const acceptance = {
     titles: {
       flow: 'ID-001.4 ID-001.7 SEC-001.1 SEC-001.8 — entra, sincroniza aparência, gerencia a conta e encerra sessões',
       verify: 'ID-001.7 SEC-001.4 — verifica o e-mail local e entra com a conta confirmada',
+      sessionsRetry: 'ID-001.7 SEC-001.8 — recupera a listagem real de sessões após falha de rede',
       visual: 'ID-001.7 — inspeciona as três telas nos tamanhos de referência em claro e escuro',
     },
   },
@@ -69,6 +73,8 @@ export const acceptance = {
     path: 'apps/api/test/identity-policy.test.ts',
     titles: {
       password: 'SEC-001.1 — aplica política local e preserva espaços na verificação da senha',
+      passwordFault:
+        'SEC-001.2 — rejeita credencial malformada e propaga falha da derivação Argon2id',
       contract: 'SEC-002.2 — publica as restrições de e-mail e nome validadas pelo contrato',
     },
   },

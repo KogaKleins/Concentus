@@ -109,6 +109,24 @@ test(titles.verify, async ({ page }) => {
   await signIn(page, to);
 });
 
+test(titles.sessionsRetry, async ({ page }) => {
+  const sessionsPath = '**/api/identity/sessions';
+  await page.route(sessionsPath, (route) => route.abort('internetdisconnected'));
+  await signIn(page);
+  const sessions = page.getByRole('region', { name: 'Sessões ativas' });
+  await expect(sessions.getByRole('alert')).toContainText('Falha ao carregar sessões');
+  await page.unroute(sessionsPath);
+  const recovered = page.waitForResponse((response) =>
+    response.url().endsWith('/api/identity/sessions'),
+  );
+  await sessions.getByRole('button', { name: 'Tentar de novo' }).click();
+  expect((await recovered).status()).toBe(200);
+  await expect(sessions.getByText('Esta sessão')).toBeVisible();
+  await expect(sessions.getByRole('alert')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Sair', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Entrar' })).toBeVisible();
+});
+
 test(titles.visual, async ({ page }, testInfo) => {
   const viewports = [
     { width: 390, height: 844 },

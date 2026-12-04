@@ -16,5 +16,11 @@
     "commit": "76bf3f9ea9be1ee19911d19c91794d22f5fe1913",
     "reference": "docs/roadmap.md#homologação-da-s02",
     "method": "Homologação humana integral com aceite da triagem documentada e preservação das evidências de encerramento para R01."
+  },
+  {
+    "id": "ID-001.7",
+    "commit": "85994bd0e699dc60e5f8e62d0f90a26266047222",
+    "reference": "docs/sessions/S03-identity.md#aceite-visual",
+    "method": "Aceite humano expresso das 24 capturas finais, com quatro interfaces, três resoluções e dois modos."
   }
 ]

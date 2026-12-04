@@ -174,7 +174,7 @@ afterAll(async () => {
 type RequestOptions = {
   origin?: string | null;
   csrf?: string | null;
-  rawBody?: string;
+  rawBody?: string | ReadableStream;
   contentType?: string;
 };
 
@@ -202,6 +202,7 @@ class Browser {
       method,
       headers,
       body: options.rawBody ?? (body === undefined ? null : JSON.stringify(body)),
+      ...(options.rawBody instanceof ReadableStream ? { duplex: 'half' as const } : {}),
       signal: AbortSignal.timeout(30_000),
     });
     for (const entry of response.headers.getSetCookie()) {
@@ -251,8 +252,14 @@ async function operator(
   input: { email: string; name: string; password: string } | null,
   overrides: NodeJS.ProcessEnv = {},
   command: 'provision' | 'seed-demo' = 'provision',
+  zeroFileLimit = false,
 ) {
-  const cli = spawn(process.execPath, ['apps/api/dist/identity-local.js', command], {
+  const args = ['apps/api/dist/identity-local.js', command];
+  const executable = zeroFileLimit ? 'bash' : process.execPath;
+  const executionArgs = zeroFileLimit
+    ? ['-c', 'ulimit -f 0 && exec "$@"', 'bash', process.execPath, ...args]
+    : args;
+  const cli = spawn(executable, executionArgs, {
     env: { ...operatorConfig, ...overrides },
     timeout: 10_000,
   });
@@ -334,6 +341,37 @@ test(titles.provisionGuards, async () => {
   expect(await operator(input, { DATABASE_URL: nonLocal.toString() })).not.toBe(0);
   expect((await sql`select email from concentus.accounts`.execute(database)).rows).toEqual([]);
   expect(await messages()).toEqual([]);
+});
+
+test(titles.provisionDelivery, async () => {
+  const input = { email: 'caixa-indisponivel@example.test', name: 'Caixa sintética', password };
+  const fault = join(outbox, 'file-size-limit.cjs');
+  // O limite do sistema provoca EFBIG após abrir o arquivo, com o PostgreSQL real.
+  await writeFile(fault, "process.on('SIGXFSZ', () => {});\n");
+  expect(
+    await operator(
+      input,
+      { NODE_OPTIONS: `--require=${JSON.stringify(fault)}` },
+      'provision',
+      true,
+    ),
+  ).toBe(1);
+  expect(operatorOutput.join('')).toContain('Operação local recusada.');
+  for (const table of ['accounts', 'email_verifications', 'identity_events']) {
+    const { rows } =
+      await sql`select count(*)::int as total from concentus.${sql.id(table)}`.execute(database);
+    expect(rows).toEqual([{ total: 0 }]);
+  }
+  expect((await readdir(outbox)).filter((file) => file.endsWith('.json'))).toEqual([]);
+  await provision(input.email);
+  const { rows } = await sql`
+    select account.email, count(verification.token_hash)::int as codes
+    from concentus.accounts account
+    join concentus.email_verifications verification on verification.account_id = account.id
+    group by account.email
+  `.execute(database);
+  expect(rows).toEqual([{ email: input.email, codes: 1 }]);
+  expect(await messages()).toEqual([{ to: input.email, code: expect.any(String) }]);
 });
 
 test(titles.profile, async () => {
@@ -944,6 +982,37 @@ test(titles.httpContract, async () => {
       get: { responses: { 200: expect.any(Object), 401: documentedError } },
     },
   });
+});
+
+test(titles.payloadLimit, async () => {
+  const email = 'payload@example.test';
+  await verify(email);
+  const browser = new Browser();
+  await browser.bootstrap();
+  const credentials = JSON.stringify({ email, password, remember: false });
+  const atLimit = credentials + ' '.repeat(8192 - Buffer.byteLength(credentials));
+  const aboveLimit = atLimit + ' ';
+  const streamed = new ReadableStream({
+    start(controller) {
+      controller.enqueue(Buffer.from(atLimit));
+      controller.enqueue(Buffer.from(' '));
+      controller.close();
+    },
+  });
+  for (const rawBody of [aboveLimit, streamed]) {
+    const response = await browser.request('/login', 'POST', undefined, { rawBody });
+    expect(response.status).toBe(413);
+    expect(await response.json()).toEqual({
+      code: 'payload_too_large',
+      message: expect.stringMatching(/\S/),
+    });
+  }
+  expect((await sql`select id from concentus.identity_sessions`.execute(database)).rows).toEqual(
+    [],
+  );
+  const accepted = await browser.request('/login', 'POST', undefined, { rawBody: atLimit });
+  expect(accepted.status).toBe(200);
+  expect(await accepted.json()).toMatchObject({ account: { email } });
 });
 
 async function ageRateWindows(minutes: number) {

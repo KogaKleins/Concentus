@@ -1,9 +1,15 @@
-import { expect, test } from 'vitest';
+import { argon2 } from 'node:crypto';
+import { expect, test, vi } from 'vitest';
 import { acceptance } from '../../../tests/acceptance.mjs';
 import { identityPaths, name } from '../src/identity/contracts.js';
 import { checkPassword, hashPassword, validNewPassword } from '../src/identity/passwords.js';
 
 const titles = acceptance.identityPolicy.titles;
+
+vi.mock('node:crypto', async (load) => {
+  const native = await load<typeof import('node:crypto')>();
+  return { ...native, argon2: vi.fn(native.argon2) };
+});
 
 test(titles.password, async () => {
   const email = 'teste@concentus.test';
@@ -20,6 +26,23 @@ test(titles.password, async () => {
   expect(await checkPassword(passphrase.normalize('NFD'), stored)).toBe(true);
   expect(await checkPassword(passphrase.trim(), stored)).toBe(false);
   expect(await checkPassword(passphrase, undefined)).toBe(false);
+});
+
+test(titles.passwordFault, async () => {
+  const passphrase = 'Uma frase sintética para testar a derivação';
+  const stored = await hashPassword(passphrase);
+  await expect(checkPassword(passphrase, stored.slice(0, -1))).resolves.toBe(false);
+  await expect(checkPassword(passphrase, stored.replace('$v=19$', '$v=18$'))).resolves.toBe(false);
+
+  const unavailable = new Error('Derivação indisponível na fronteira nativa.');
+  const rejectDerivation: typeof argon2 = (_algorithm, _parameters, callback) => {
+    callback(unavailable, Buffer.alloc(0));
+  };
+  vi.mocked(argon2).mockImplementationOnce(rejectDerivation);
+  await expect(hashPassword(passphrase)).rejects.toBe(unavailable);
+  vi.mocked(argon2).mockImplementationOnce(rejectDerivation);
+  await expect(checkPassword(passphrase, stored)).rejects.toBe(unavailable);
+  await expect(checkPassword(passphrase, stored)).resolves.toBe(true);
 });
 
 test(titles.contract, () => {

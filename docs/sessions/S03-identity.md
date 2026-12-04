@@ -34,6 +34,21 @@ Revisão: Agente de testes Sol Extra e revisão independente Sol Extra antes da 
 Em 04/12/2026 o responsável aprovou estender o ambiente descartável do Playwright com PostgreSQL real para integrar o fluxo de autenticação ao gate da S02. A regressão visual e o processo de aprovação de snapshots continuam vigentes.
 
 ## Encerramento e transição
+
+### Aceite visual
+
+Em 04/12/2026, o responsável aprovou as 24 capturas do commit
+`85994bd0e699dc60e5f8e62d0f90a26266047222`, sem ajustes estéticos. A evidência
+cobre o início, a entrada, a verificação de e-mail e a conta, em 390×844,
+768×1024 e 1440×900, nos modos claro e escuro. O arquivo
+`artifacts/s03/fechamento/s03-24-capturas.zip` tem SHA-256
+`42f2b0892f956bd0fa5ae35aa9a3a8f38dabe92532b9fe16d97a72571b53d26d`.
+
+O responsável aceitou os parâmetros atuais do Argon2id e a lista local com
+as limitações documentadas. Autorizou uma rodada focal de testes para
+falha da caixa local, limite HTTP 413, recuperação da listagem de sessões
+e falhas de credenciais. A homologação final da S03 permanece pendente.
+
 Entregar relatório conforme AGENTS.md, com resultados reais e limitações. Integre diretamente na main ou por branch/PR conforme development.md, após verificações e revisões exigidas; humano homologa a sessão.
 Próxima sessão (somente após homologação): **S04 — Multi-tenancy, RBAC e administração**; modelo **GPT-6.2 Sol Extra**; [contrato](S04-tenancy-authorization.md).
 Se bloqueado, declarar bloqueio e recomendar esforço adequado para investigação, sem avançar.

@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { lstat, mkdir, realpath, unlink, writeFile } from 'node:fs/promises';
+import { lstat, mkdir, open, realpath, unlink } from 'node:fs/promises';
 import { isAbsolute, join, resolve } from 'node:path';
 import { z } from 'zod';
 import { localDatabaseUrl } from './identity/config.js';
@@ -18,7 +18,17 @@ class LocalOutbox implements VerificationMailer {
 
   async deliver(message: VerificationMail) {
     const file = join(this.directory, randomUUID() + '.json');
-    await writeFile(file, JSON.stringify(message) + '\n', { mode: 0o600, flag: 'wx' });
+    const handle = await open(file, 'wx', 0o600);
+    try {
+      try {
+        await handle.writeFile(JSON.stringify(message) + '\n');
+      } finally {
+        await handle.close();
+      }
+    } catch (error) {
+      await unlink(file);
+      throw error;
+    }
     return () => unlink(file);
   }
 }
