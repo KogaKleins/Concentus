@@ -1,40 +1,23 @@
 # CV02 — Identidade visual Concentus 2.0
 
-**Estado: candidata, revisão 01. Não homologada. Não integrar enquanto a S04 estiver em execução.**
+**Estado: revisão 02, direção artística e símbolo de referência aprovados. Ativos vetoriais em revisão; não integrar durante a S04.**
 
-A direção artística foi escolhida pelo responsável em conversa: trompete, movimento ascendente, louvor, ágape e conjunto, com C envolvente e J integrado. A geometria e a paleta abaixo são propostas, não substituem os ativos vigentes.
+Fonte artística: prancha fornecida pelo responsável na conversa, intitulada “Painel de Identidade Visual Concentus 2.0”. O vetor anterior foi rejeitado por perda de delicadeza e fidelidade. A reconstrução utiliza coordenadas medidas visualmente no recorte de 790 × 660, curvas Bézier e cores sólidas; sem imagens incorporadas. Não é uma nova direção artística.
 
-## Candidatos
+## Ativos
 
-- [Símbolo vetorial](simbolo-candidato.svg): curvas preenchidas, monocromático adaptável por currentColor quando incorporado ao SVG.
-- [Ícone compacto](icone-compacto-candidato.svg): versão óptica, sem os detalhes das válvulas.
-- [Paleta candidata](paleta-concentus-candidata.css): valores dos mesmos tokens de paleta existentes, com variantes claro e escuro.
+- [Símbolo para fundo escuro](simbolo-escuro.svg), [fundo claro](simbolo-claro.svg) e [monocromático](simbolo-monocromatico.svg).
+- [Assinatura horizontal escura](concentus-horizontal-escuro.svg) e [clara](concentus-horizontal-claro.svg).
+- [Assinatura vertical escura](concentus-vertical-escuro.svg) e [clara](concentus-vertical-claro.svg).
+- [Favicon](favicon.svg): redução óptica que omite as válvulas.
+- [Paleta candidata](paleta-concentus-candidata.css) e [triagem de contraste](contraste.md).
 
-A escolha preliminar é manter Instrument Serif e Instrument Sans na interface. Lettering definitivo, assinaturas horizontal e vertical, versões de exportação e PWA ainda não foram homologados. Não adotar fontes sugeridas por pranchas exploratórias sem decisão humana.
+O lettering em estudo utiliza contornos de EB Garamond 12 Bold, Copyright 2010–2012 Georg A. Duffner, SIL Open Font License 1.1. Não incorpora arquivos de fonte nem requer dependência em produção. Não altera Instrument Serif e Instrument Sans na interface. As assinaturas ainda precisam de aceite; a versão com o lema permanece pendente. Ícones PNG de 192/512 px foram exportados localmente, mas a integração da PWA permanece posterior.
 
-## Verificação preliminar
+## Verificação e integração
 
-Os SVGs foram renderizados fora da aplicação com CairoSVG. O ícone compacto foi inspecionado em 128, 64, 32, 24 e 16 px. A legibilidade do J na redução não é garantida.
+Os oito SVGs foram analisados como XML e renderizados fora da aplicação com CairoSVG. O favicon foi inspecionado a 128, 64, 32, 24 e 16 px; detalhes não são garantidos na menor dimensão. Os 34 pares de contraste calculados atingiram seus limites isolados; isso não comprova acessibilidade integral.
 
-Foram calculados 17 pares de contraste por modo, 34 no total, com luminância relativa sRGB. Todos atingiram os limites de triagem (4,5:1 para texto e 3:1 para foco/contorno de controle). Exemplos claro/escuro:
+Antes de promover os ativos, homologar a fidelidade vetorial, lettering e paleta, reconciliar com a S04 e preservar Alto/OSSA, identificadores de presets e preferências individuais. Integrar no Design System sem modificar regras de negócio. Validar aplicação real em três resoluções, duas aparências e três paletas; aprovar diferenças visuais intencionais antes de substituir snapshots. Executar pnpm verify e CI. Preservar a referência artística e eliminar candidatos redundantes após promoção.
 
-| Par | Claro | Escuro |
-| --- | ---: | ---: |
-| Texto / fundo | 15,66 | 15,66 |
-| Texto secundário / fundo | 5,70 | 10,11 |
-| Texto do botão / primária | 11,69 | 7,96 |
-| Acento / superfície de acento | 5,38 | 7,49 |
-| Foco / fundo | 5,15 | 10,79 |
-| Contorno do controle / superfície | 4,47 | 5,04 |
-
-Triagem de pares isolados não comprova conformidade WCAG da interface.
-
-## Critérios antes da integração
-
-1. Aprovação humana da geometria e da paleta; refinamento e exportação das assinaturas definitivas.
-2. Reconciliar com a S04 homologada, preservando presets Alto e OSSA, identificadores de paleta e preferências da conta.
-3. Integrar os ativos no Design System e substituir somente valores do preset Concentus; preservar tokens e componentes, salvo ajustes ópticos justificados.
-4. Executar a aplicação e verificar as três paletas, os dois modos e os três viewports de referência; revisar contraste, foco, legibilidade e overflow. Capturas candidatas com diff e aprovação humana antes de atualizar referências canônicas.
-5. Executar pnpm verify e CI aplicáveis. Remover os candidatos redundantes ao promover os ativos, conforme a política de higiene, e atualizar documentação de design.
-
-Nesta revisão não foram alterados código de produção, snapshots, contratos da S04, dependências, migrações ou dados. Não foram executados testes da aplicação, CI local ou revisão independente. Sem delegação.
+Sem alterações em código de produção, snapshots, contratos da S04, dependências ou migrações. Não foram executados testes da aplicação nem revisão independente nesta etapa.
