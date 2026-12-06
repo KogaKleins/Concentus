@@ -1,7 +1,7 @@
 # S04 — Planejamento de decisões estruturais
 
 Marco 0.3.0. Baseline `64d275e` na `main`. Os quatro blocos de planejamento
-foram aprovados pelo responsável. A implementação aguarda autorização explícita.
+foram aprovados pelo responsável, que também autorizou a implementação.
 O [contrato da S04](S04-tenancy-authorization.md) define o escopo e a
 [matriz de aceite](S04-criteria.md) detalha a evidência exigida. As decisões
 seguem a [diretriz de proporcionalidade do projeto](../development.md#autonomia-delimitada).

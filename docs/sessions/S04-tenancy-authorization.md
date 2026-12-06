@@ -3,7 +3,7 @@
 Status inicial: planejada. Marco: 0.3.0.
 Modelo recomendado: **GPT-6.2 Sol Extra**.
 Pré-requisito: [S03 — Identidade e autenticação](S03-identity.md) homologada.
-Planejamento aprovado pelo responsável em 04/12/2026. Execução aguarda autorização explícita.
+Planejamento aprovado pelo responsável em 04/12/2026. A execução foi autorizada e a homologação humana permanece pendente.
 
 ## Instruções e escopo
 Leia ../../AGENTS.md, ../roadmap.md e as referências abaixo. Critérios são mínimos e vinculantes; concretize detalhes técnicos da entrega sem alterar regras aprovadas. Para ambiguidades de negócio/segurança, obtenha decisão humana antes de implementar a parte afetada. Atualize critérios específicos e IDs somente com aprovação. Não iniciar a próxima sessão sem homologação humana. Consulte docs/testing.md para critérios negativos aplicáveis, e não simule controles.

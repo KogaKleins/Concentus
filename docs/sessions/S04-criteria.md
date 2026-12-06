@@ -2,10 +2,9 @@
 
 Critérios da S04 derivados do [contrato](S04-tenancy-authorization.md) e dos
 [quatro blocos de planejamento aprovados](S04-planning.md) em 04/12/2026.
-Todos os cenários estão planejados. A autoria independente dos testes, o
-registro de RED e a ativação no catálogo aguardam autorização de execução.
-Cada critério requer as verificações indicadas, mesmo quando o mesmo teste
-for utilizado para comprovar mais de um critério.
+O catálogo de testes registra os resultados da execução. Cada critério requer
+as verificações indicadas, mesmo quando o mesmo teste for utilizado para
+comprovar mais de um critério. A evidência visual também requer homologação humana.
 
 ## Organizações e ciclo de vida
 
