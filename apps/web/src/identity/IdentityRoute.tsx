@@ -62,10 +62,12 @@ export function IdentityRoute({
   path,
   appearance,
   identity,
+  destination,
 }: {
   path: '/entrar' | '/verificar-email' | '/conta';
   appearance: AppearanceSettings;
   identity: ReturnType<typeof useIdentity>;
+  destination?: string | null;
 }) {
   const [verified, setVerified] = useState(false);
   const { account } = identity;
@@ -149,7 +151,7 @@ export function IdentityRoute({
               focusAfterAction.current = path === '/conta';
               identity.setAccount(value);
               setVerified(false);
-              navigate('/conta');
+              navigate(destination ?? '/conta');
             }}
           />
         )}

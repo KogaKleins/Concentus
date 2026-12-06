@@ -2,6 +2,8 @@ import 'reflect-metadata';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { Controller, Get, Module } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
+import { AdministrationContext } from './administration/context.js';
+import { AdministrationController, administrationProvider } from './administration/controller.js';
 import { healthResponse } from './health-contract.js';
 import { identityConfig } from './identity/config.js';
 import { IdentityController, identityProvider } from './identity/identity-controller.js';
@@ -16,8 +18,14 @@ class HealthController {
 }
 
 @Module({
-  controllers: [HealthController, IdentityController],
+  controllers: [HealthController, IdentityController, AdministrationController],
   providers: [
+    {
+      provide: administrationProvider,
+      inject: [identityProvider],
+      useFactory: (identity: IdentityService | null) =>
+        identity ? new AdministrationContext(identity) : null,
+    },
     {
       provide: identityProvider,
       useFactory: () => {
@@ -35,7 +43,7 @@ async function bootstrap(): Promise<void> {
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Porta inválida.');
   const api = await NestFactory.create(AppModule, { abortOnError: false, bodyParser: false });
   api.use(
-    '/api/identity',
+    ['/api/identity', '/api/organizations', '/api/platform'],
     (_request: IncomingMessage, response: ServerResponse, next: () => void) => {
       response.setHeader('Cache-Control', 'no-store');
       response.setHeader('Referrer-Policy', 'no-referrer');

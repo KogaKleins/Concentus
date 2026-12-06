@@ -48,6 +48,7 @@ printf 'Execução Playwright Docker: %s\n' "$run_id" >&2
 
 outbox="$lease_dir/outbox"
 mkdir -m 0700 -- "$outbox"
+mkdir -m 0700 -- "$outbox/identity" "$outbox/platform"
 database_container="$prefix-postgres"
 database_volume="$prefix-pg-socket"
 image="concentus/playwright:test-$run_id"
@@ -157,14 +158,14 @@ if [[ $database_ready != true ]]; then
 fi
 
 socket_mount="type=volume,source=$database_volume,target=/var/run/postgresql,readonly"
-outbox_mount="type=bind,source=$outbox,target=/identity-outbox"
+outbox_mount="type=bind,source=$outbox,target=/fixture-outbox"
 database_suffix='@localhost/concentus_browser?host=%2Fvar%2Frun%2Fpostgresql'
 run_and_wait docker run --name "$prefix-seed" --platform linux/amd64 --network none --cap-drop ALL --security-opt no-new-privileges \
   "${common_labels[@]}" --label "$namespace.component=seed" \
   --user "$test_uid:$test_gid" --mount "$socket_mount" --mount "$outbox_mount" \
   --env "DATABASE_URL=postgresql://concentus_browser:synthetic-browser-db$database_suffix" \
-  --env CONCENTUS_LOCAL_IDENTITY=1 --env CONCENTUS_MAIL_OUTBOX=/identity-outbox \
-  --entrypoint sh "$image" -ec 'pnpm db:migrate && pnpm db:seed:demo' >&2
+  --env CONCENTUS_LOCAL_IDENTITY=1 --env CONCENTUS_MAIL_OUTBOX=/fixture-outbox/identity \
+  --entrypoint sh "$image" -ec 'pnpm db:migrate && pnpm db:seed:demo && umask 077 && pnpm --silent platform:bootstrap 3d5acb71-c8b5-48ba-bd2b-474d342e280f > /fixture-outbox/platform/bootstrap' >&2
 docker exec -i --env PGPASSWORD=synthetic-browser-db "$database_container" psql -X -q -v ON_ERROR_STOP=1 \
   -U concentus_browser -d concentus_browser \
   > /dev/null <<'SQL'
@@ -173,12 +174,15 @@ SQL
 docker exec -i --env PGPASSWORD=synthetic-browser-db "$database_container" psql -X -q -v ON_ERROR_STOP=1 \
   -U concentus_browser -d concentus_browser -v runtime_role=concentus_browser_api \
   < database/roles/identity-runtime.sql
+docker exec -i --env PGPASSWORD=synthetic-browser-db "$database_container" psql -X -q -v ON_ERROR_STOP=1 \
+  -U concentus_browser -d concentus_browser -v runtime_role=concentus_browser_api \
+  < database/roles/administration-runtime.sql
 
 run_and_wait docker run --name "$prefix-browser" --platform linux/amd64 --init --network none --shm-size=1g --cap-drop ALL \
   "${common_labels[@]}" --label "$namespace.component=browser" \
   --security-opt no-new-privileges --user "$test_uid:$test_gid" \
   --env CI --env CONCENTUS_VISUAL_CANDIDATES \
   --env "CONCENTUS_E2E_DATABASE_URL=postgresql://concentus_browser_api:synthetic-browser-api$database_suffix" \
-  --env CONCENTUS_E2E_OUTBOX=/identity-outbox \
+  --env CONCENTUS_E2E_OUTBOX=/fixture-outbox/identity --env CONCENTUS_E2E_BOOTSTRAP=/fixture-outbox/platform/bootstrap \
   --mount "$socket_mount" --mount "$outbox_mount,readonly" \
   "${mounts[@]}" "$image" --output "$artifact_root/$run_id" "$@"
