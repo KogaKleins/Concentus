@@ -1,4 +1,4 @@
-// Cada título de aceite é registrado aqui e usado tanto pelo runner quanto pelo catálogo.
+// O catálogo confere os títulos de aceite registrados com os cenários descobertos pelo runner.
 const viewports = [
   { width: 390, height: 844 },
   { width: 768, height: 1024 },
@@ -66,6 +66,139 @@ export const acceptance = {
       audit: 'SEC-005.2 — registra eventos sem segredos e impede a edição pelo papel da API',
     },
   },
+  s04Contract: {
+    layer: 'integration',
+    path: 'apps/api/test/s04-contract.integration.ts',
+    titles: {
+      ownOrganizations: 'SEC-002.19 — OpenAPI documenta get /api/organizations',
+      organization: 'SEC-002.19 — OpenAPI documenta get /api/organizations/{id}',
+      settings: 'SEC-002.19 — OpenAPI documenta patch /api/organizations/{id}',
+      memberships: 'SEC-002.19 — OpenAPI documenta get /api/organizations/{id}/memberships',
+      membershipChange:
+        'SEC-002.19 — OpenAPI documenta patch /api/organizations/{id}/memberships/{membershipId}',
+      platformOrganizations: 'SEC-002.19 — OpenAPI documenta get /api/platform/organizations',
+      platformCreate: 'SEC-002.19 — OpenAPI documenta post /api/platform/organizations',
+      platformStatus:
+        'SEC-002.19 — OpenAPI documenta patch /api/platform/organizations/{id}/status',
+      administrators: 'SEC-002.19 — OpenAPI documenta get /api/platform/administrators',
+      administratorGrant: 'SEC-002.19 — OpenAPI documenta post /api/platform/administrators',
+      administratorStatus:
+        'SEC-002.19 — OpenAPI documenta patch /api/platform/administrators/{accountId}',
+      mfaStatus: 'SEC-002.19 — OpenAPI documenta get /api/platform/mfa/status',
+      mfaEnroll: 'SEC-002.19 — OpenAPI documenta post /api/platform/mfa/enroll',
+      mfaConfirm: 'SEC-002.19 — OpenAPI documenta post /api/platform/mfa/confirm',
+      mfaVerify: 'SEC-002.19 — OpenAPI documenta post /api/platform/mfa/verify',
+      mfaRecover: 'SEC-002.19 — OpenAPI documenta post /api/platform/mfa/recover',
+      mfaReplace: 'SEC-002.19 — OpenAPI documenta post /api/platform/mfa/replace',
+      mfaRecoveryCodes: 'SEC-002.19 — OpenAPI documenta post /api/platform/mfa/recovery-codes',
+    },
+  },
+  s04Tenancy: {
+    layer: 'integration',
+    path: 'apps/api/test/s04-tenancy.integration.ts',
+    titles: {
+      cumulativeRoles:
+        'ORG-001.2 AUT-001.1 AUT-001.2 AUT-002.2 SEC-003.1 — papéis acumulam dentro do vínculo e a elevação no próprio vínculo é recusada',
+      membershipStatus:
+        'ORG-001.3 ORG-001.4 SEC-002.8 SEC-003.11 SEC-003.13 — desativação de vínculo afeta A, preserva B e reativação restaura apenas membro',
+      settings:
+        'ORG-001.7 ORG-001.8 ORG-001.11 AUT-002.4 SEC-002.7 SEC-002.19 — configurações rejeitam dados e atores inválidos e preservam identificador',
+      rowLevelSecurity:
+        'SEC-003.2 SEC-003.3 SEC-003.4 SEC-003.5 — runtime não privilegiado, escrita limitada e mesma conexão limpa após commit e rollback',
+      auditTransactions:
+        'SEC-005.3 SEC-005.5 SEC-005.6 — auditoria persiste sucesso e negação e erro de gravação reverte configuração',
+      membershipRevocationOrder:
+        'SEC-003.16 SEC-003.22 — revogação de vínculo conclui primeiro ou aguarda a operação em A',
+      roleRevocationOrder:
+        'SEC-003.21 SEC-003.22 — revogação de papel conclui primeiro ou aguarda a operação em A',
+      sessionRevocationOrder:
+        'SEC-003.18 SEC-003.22 — revogação de sessão conclui primeiro ou aguarda a operação em A',
+      lastAdministrator:
+        'ORG-002.1 SEC-005.6 — remoção concorrente de papel e vínculo preserva último administrador institucional',
+      databaseGrants:
+        'SEC-003.14 SEC-005.4 — execução de projeções e acesso a auditoria exigem grants específicos',
+      ownOrganizationProjection:
+        'SEC-003.13 — a projeção de seletor SQL depende da conta e recusa referência a vínculo alheio',
+      runtimeIsolation:
+        'SEC-003.2 SEC-002.11 — inicialização recusa runtime capaz de assumir proprietário técnico e chave TOTP igual à de identidade',
+      privateOperations:
+        'AUT-002.1 SEC-002.19 — cada operação privada rejeita ausência de sessão com contrato da S03',
+    },
+  },
+  s04Platform: {
+    layer: 'integration',
+    path: 'apps/api/test/s04-platform.integration.ts',
+    titles: {
+      bootstrap:
+        'SEC-002.5 SEC-002.14 — bootstrap limita o destinatário, verifica validade e encerra atomicamente uma vez',
+      proofAndSessionLifetime:
+        'SEC-002.3 SEC-002.4 SEC-002.7 SEC-002.9 SEC-002.13 — MFA gira a sessão, consome TOTP uma vez e delimita as provas',
+      organizationLifecycle:
+        'ORG-001.1 ORG-001.5 ORG-001.10 ORG-001.13 AUT-002.3 SEC-003.15 — administração global cria vínculos atomicamente, preserva histórico e não concede acesso institucional',
+      plannedReplacement:
+        'SEC-002.15 SEC-002.16 SEC-002.18 — troca planejada comprova fatores, reverte falha e regenera códigos após confirmação recente',
+      rateLimits:
+        'SEC-002.12 — rajadas concorrentes de bootstrap, MFA e recuperação não ultrapassam o limite por conta',
+      lastAdministrator:
+        'ORG-002.2 SEC-002.10 SEC-003.19 SEC-003.22 — concessões pendentes não contam e retiradas concorrentes preservam um admin efetivo',
+      suspensionFirst:
+        'SEC-003.17 SEC-003.22 — suspensão e alteração aguardam o mesmo tenant (suspensão primeiro: true)',
+      institutionalMutationFirst:
+        'SEC-003.17 SEC-003.22 — suspensão e alteração aguardam o mesmo tenant (suspensão primeiro: false)',
+      replacementFirst:
+        'SEC-003.19 SEC-003.20 SEC-003.22 — troca de TOTP e operação sensível respeitam a ordem (troca primeiro: true)',
+      globalMutationBeforeReplacement:
+        'SEC-003.19 SEC-003.20 SEC-003.22 — troca de TOTP e operação sensível respeitam a ordem (troca primeiro: false)',
+      grantRevocationFirst:
+        'SEC-003.19 SEC-003.22 — concessão global é revalidada após lock (revogação primeiro: true)',
+      globalMutationBeforeRevocation:
+        'SEC-003.19 SEC-003.22 — concessão global é revalidada após lock (revogação primeiro: false)',
+      recovery:
+        'SEC-002.6 SEC-002.11 SEC-002.17 SEC-002.18 — recuperar por código não dá autoridade e somente uma prova concorrente pode substituir o fator',
+      statusConfirmationExpiry:
+        'SEC-002.4 SEC-003.17 — suspensão revalida a confirmação após o lock do tenant',
+      pagination:
+        'AUT-002.5 — três listagens mantêm página padrão, máximo de 50 e desempate estável',
+    },
+  },
+  s04Seed: {
+    layer: 'integration',
+    path: 'apps/api/test/s04-seed.integration.ts',
+    titles: {
+      repeatableDemo:
+        'ORG-001.6 — seed público cria os dois tenants, é idempotente e exige banco descartável',
+    },
+  },
+  s04Capabilities: {
+    layer: 'unit',
+    path: 'apps/api/test/s04-capabilities.test.ts',
+    titles: {
+      case1: 'AUT-001.1 AUT-001.2 — capacidades acumulam apenas papéis aplicáveis e conhecidos',
+    },
+  },
+  s04Load: {
+    layer: 'integration',
+    path: 'apps/api/test/s04-load.integration.ts',
+    titles: {
+      case1: 'ENG-001.15 ENG-001.16 ENG-001.17 — carga autenticada de listagens e configurações',
+    },
+  },
+  s04Theme: {
+    layer: 'unit',
+    path: 'apps/web/src/appearance/s04-theme.test.mjs',
+    titles: { case1: 'ORG-001.12 — catálogo e fallback preservam o modo da conta' },
+  },
+  s04Browser: {
+    layer: 'e2e',
+    path: 'tests/e2e/administration.spec.mts',
+    titles: {
+      case1:
+        'SEC-003.6 SEC-003.7 SEC-003.8 SEC-003.9 SEC-003.10 SEC-003.11 ORG-001.7 ORG-001.8 ORG-001.9 ENG-001.18 — seleção, isolamento, persistência e aparência reais',
+      case2:
+        'SEC-002.3 SEC-002.5 SEC-002.6 SEC-002.16 ORG-001.10 ENG-001.18 — plataforma, bootstrap e recuperação pelo navegador',
+      case3: 'SEC-003.12 — seletor abre um vínculo elegível, oferece vários e mostra estado vazio',
+    },
+  },
   identityBrowser: {
     layer: 'e2e',
     path: 'tests/e2e/identity.spec.mts',
@@ -110,6 +243,7 @@ export const acceptance = {
     titles: {
       concorrencia: 'ENG-001.4 — migração inicial concorre com reaplicação e registra uma versão',
       rollback: 'ENG-001.4 — erro de SQL reverte DDL e histórico da transação',
+      identityUpgrade: 'ENG-001.14 — atualizar da 002 preserva conta, preferência e sessão',
       restauracao:
         'ENG-001.5 — restauração da baseline em banco isolado preserva dado e aceita atualização',
     },

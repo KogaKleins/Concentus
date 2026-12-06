@@ -29,7 +29,7 @@ function accountView({ id, email, name, appearance }: Account): Account {
   return { id, email, name, appearance };
 }
 
-type Authorized = {
+export type Authorized = {
   database: IdentityDatabase;
   account: Account & { password_hash: string };
   session: SessionRow;
@@ -39,7 +39,7 @@ type Authorized = {
 type Throttled = { retryAfter: number };
 
 export class IdentityService {
-  private readonly database: IdentityDatabase;
+  readonly database: IdentityDatabase;
 
   constructor(readonly config: IdentityConfig) {
     this.database = identityDatabase(config.connectionString);
@@ -68,7 +68,7 @@ export class IdentityService {
       .digest('base64url');
   }
 
-  private async limit(
+  async limit(
     database: IdentityDatabase,
     scope: string,
     identifier: string,
@@ -202,7 +202,7 @@ export class IdentityService {
     });
   }
 
-  private async withSession<T>(
+  async withSession<T>(
     token: string | undefined,
     operation: (authorized: Authorized) => Promise<T>,
   ) {

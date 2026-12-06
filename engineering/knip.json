@@ -5,7 +5,10 @@
       "project": ["*.{mjs,mts}", "{engineering,scripts,tests}/**/*.{mjs,mts}"]
     },
     "apps/api": {
-      "entry": ["src/{main,migrate,identity-local,print-openapi}.ts", "test/*.ts"],
+      "entry": [
+        "src/{main,migrate,identity-local,print-openapi,administration-seed,platform-bootstrap}.ts",
+        "test/*.ts"
+      ],
       "project": ["{src,test}/**/*.ts"]
     },
     "apps/web": {

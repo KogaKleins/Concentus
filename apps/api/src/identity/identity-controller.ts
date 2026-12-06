@@ -25,7 +25,7 @@ import { freshToken, IdentityService } from './identity-service.js';
 
 export const identityProvider = Symbol('IdentityService');
 
-function fail(status: number, code: string, message: string): never {
+export function fail(status: number, code: string, message: string): never {
   throw new HttpException({ code, message }, status);
 }
 
@@ -66,11 +66,11 @@ function limited(response: ServerResponse, seconds: number): never {
   return fail(429, 'rate_limited', 'Muitas tentativas. Tente mais tarde.');
 }
 
-function cookieName(kind: 'csrf' | 'session', secure: boolean) {
+export function cookieName(kind: 'csrf' | 'session', secure: boolean) {
   return (secure ? '__Host-' : '') + 'concentus_' + kind;
 }
 
-function readCookie(request: IncomingMessage, name: string) {
+export function readCookie(request: IncomingMessage, name: string) {
   const matching = request.headers.cookie
     ?.split(';')
     .map((value) => value.trim())
@@ -80,7 +80,7 @@ function readCookie(request: IncomingMessage, name: string) {
   return value && tokenPattern.test(value) ? value : undefined;
 }
 
-function setCookie(
+export function setCookie(
   response: ServerResponse,
   secure: boolean,
   kind: 'csrf' | 'session',
@@ -93,7 +93,7 @@ function setCookie(
   response.appendHeader('Set-Cookie', parts.join('; '));
 }
 
-function clientAddress(request: IncomingMessage) {
+export function clientAddress(request: IncomingMessage) {
   const address = request.socket.remoteAddress ?? '';
   const forwarded = request.headers['x-real-ip'];
   if (
@@ -107,7 +107,7 @@ function clientAddress(request: IncomingMessage) {
   return address;
 }
 
-function equalToken(received: unknown, expected: string) {
+export function equalToken(received: unknown, expected: string) {
   return (
     typeof received === 'string' &&
     tokenPattern.test(received) &&
@@ -115,7 +115,7 @@ function equalToken(received: unknown, expected: string) {
   );
 }
 
-async function readInput<T extends z.ZodType>(
+export async function readInput<T extends z.ZodType>(
   request: IncomingMessage,
   schema: T,
 ): Promise<z.output<T>> {

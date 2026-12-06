@@ -15,9 +15,10 @@ export function useLocation(): string {
   return useSyncExternalStore(subscribe, () => window.location.pathname + window.location.search);
 }
 
-export function navigate(href: string) {
+export function navigate(href: string, replace = false) {
   if (href !== window.location.pathname + window.location.search) {
-    window.history.pushState(null, '', href);
+    if (replace) window.history.replaceState(null, '', href);
+    else window.history.pushState(null, '', href);
     window.dispatchEvent(new Event(navigationEvent));
   }
 }

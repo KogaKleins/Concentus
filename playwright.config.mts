@@ -7,6 +7,7 @@ const identityEnvironment = browserDatabase
       CONCENTUS_LOCAL_IDENTITY: '1',
       CONCENTUS_ORIGIN: 'http://127.0.0.1:5173',
       CONCENTUS_IDENTITY_SECRET: '2'.repeat(64),
+      CONCENTUS_TOTP_KEY: '3'.repeat(64),
     }
   : {};
 

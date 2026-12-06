@@ -1,3 +1,4 @@
+import { RouteLink } from '../ui';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { AppearanceSettings } from '../appearance/AppearanceControl';
 import {
@@ -122,6 +123,10 @@ export function AccountPage({
           Sair
         </Button>
       </PageHeading>
+      <nav aria-label="Espaços da conta" className="ds-row">
+        <RouteLink href="/organizacoes">Minhas organizações</RouteLink>
+        <RouteLink href="/plataforma">Plataforma</RouteLink>
+      </nav>
       {message && (
         <div role={message.error ? 'alert' : 'status'}>
           <Notice tone={message.error ? 'danger' : 'success'} title="Minha conta">
@@ -146,6 +151,12 @@ export function AccountPage({
               Salvar perfil
             </Button>
           </form>
+          <details>
+            <summary>Referência da conta para administração</summary>
+            <Field label="Identificador da conta">
+              <TextInput value={account.id} readOnly />
+            </Field>
+          </details>
         </section>
         <section className="account-section" aria-labelledby="appearance-heading">
           <h2 id="appearance-heading">Aparência</h2>

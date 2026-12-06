@@ -69,7 +69,7 @@ pnpm test:catalog test-results/engineering-<id-da-execução>
 `test` e `test:load` usam o build local. `test:e2e` gera o build dos servidores
 de teste no contêiner visual. O catálogo cruza a
 descoberta e os resultados dos runners com as matrizes vigentes
-([S02](docs/sessions/S02-criteria.md) e [S03](docs/sessions/S03-criteria.md)) e os
+([S02](docs/sessions/S02-criteria.md), [S03](docs/sessions/S03-criteria.md) e [S04](docs/sessions/S04-criteria.md)) e os
 cenários obrigatórios de `tests/acceptance.mjs`, usados também pelos testes.
 O catálogo registra o aceite histórico e a validação automatizada atual em campos próprios.
 Os aceites manuais de novos critérios registram ID, commit, método e referência
@@ -80,7 +80,7 @@ no `load.json` do seu diretório exclusivo. A cobertura HTML e JSON fica em
 `coverage/`, e os traces e diffs em `test-results/playwright/`.
 A medição histórica de `GET /api/health` permanece em
 `artifacts/s02/load.json`. Os perfis de carga versionados descrevem volumes
-para sessões de domínio. A medição inicial usa apenas a resposta fixa do health.
+para sessões de domínio. O health tem medição própria. A S04 mede também as listagens autenticadas e atualizações institucionais em um banco descartável, com relatório próprio de carga.
 
 ### Migrações e contrato HTTP
 
@@ -89,7 +89,7 @@ PostgreSQL local de desenvolvimento. SQL em `database/migrations/` é aplicado
 explicitamente pelo Kysely, com histórico e transação no PostgreSQL. Os testes
 de integração iniciam e descartam seu próprio banco. A recuperação exercitada
 usa backup e restauração em banco separado. `pnpm openapi` imprime o contrato
-OpenAPI 3.1 do health e da identidade a partir dos schemas Zod.
+OpenAPI 3.1 do health, da identidade e da administração a partir dos schemas Zod.
 
 ### Identidade de demonstração
 
@@ -103,7 +103,8 @@ export DATABASE_URL='postgresql://concentus_local:SENHA_LOCAL@127.0.0.1:5432/con
 export CONCENTUS_LOCAL_IDENTITY=1
 export CONCENTUS_ORIGIN='http://127.0.0.1:5173'
 export CONCENTUS_IDENTITY_SECRET="$(node -p "require('node:crypto').randomBytes(32).toString('hex')")"
-export CONCENTUS_MAIL_OUTBOX="$PWD/.tmp/s03/mail"
+export CONCENTUS_TOTP_KEY="$(node -p "require('node:crypto').randomBytes(32).toString('hex')")"
+export CONCENTUS_MAIL_OUTBOX="$PWD/.tmp/s04/mail"
 pnpm build
 pnpm db:migrate
 pnpm db:seed:demo
@@ -115,15 +116,42 @@ e defina uma senha local descartável para ele com `\password` no `psql`.
 ```bash
 docker compose exec -T postgres psql -U concentus_local -d concentus_demo \
   -v runtime_role=concentus_identity_demo < database/roles/identity-runtime.sql
+docker compose exec -T postgres psql -U concentus_local -d concentus_demo \
+  -v runtime_role=concentus_identity_demo < database/roles/administration-runtime.sql
 export DATABASE_URL='postgresql://concentus_identity_demo:SENHA_DO_PAPEL@127.0.0.1:5432/concentus_demo'
 pnpm dev
 ```
 
-O seed cria duas contas sintéticas. `musica@concentus.test` já está
-verificada. Para `ensaio@concentus.test`, copie o código da mensagem JSON na
-caixa privada e cole em **Verificar e-mail**. As duas contas de demonstração
-usam a senha `Demonstração local de pauta e estante`. O seed pode ser
-reaplicado sem recriar contas ou mensagens.
+O seed cria Aurora e Horizonte e contas sintéticas. Todas usam a senha
+`Demonstração local de pauta e estante`.
+
+- `musica@concentus.test` administra Aurora e é membro de Horizonte.
+- `gestao@concentus.test` administra Horizonte e é membro de Aurora.
+- `pauta@concentus.test` tem apenas Aurora como organização elegível.
+- `ensaio@concentus.test` tem um vínculo desativado. Para verificar o e-mail,
+  copie o código da caixa privada e cole em **Verificar e-mail**.
+- `plataforma@concentus.test` é a conta verificada para o bootstrap da
+  administração da plataforma.
+
+O seed pode ser reaplicado sem duplicar contas, vínculos ou mensagens. Acesse
+`/organizacoes` para escolher a organização e trocar seu preset quando tiver
+autorização. A demonstração começa com Concentus em Aurora e Alto em Horizonte.
+
+### Bootstrap e TOTP de demonstração
+
+Com a conexão do operador apontando para o banco descartável, execute
+`pnpm platform:bootstrap 3d5acb71-c8b5-48ba-bd2b-474d342e280f`. O comando
+exibe um código privado de uso único para a conta sintética de plataforma.
+Entre com essa conta em sessão comum e abra `/plataforma` para confirmar
+senha, código e TOTP. Configure o autenticador com a chave exibida e guarde
+os códigos de recuperação offline. Use **Minha conta** para consultar a
+referência de uma conta verificada a ser indicada como admin institucional.
+
+O operador de banco pode conceder acesso ao bootstrap e à consulta dos
+eventos administrativos indicando papéis separados com `-v bootstrap_role=…`
+e `-v audit_role=…` ao aplicar `administration-runtime.sql`. Reserve
+`CONCENTUS_TOTP_KEY` para cifrar os segredos TOTP e preserve a chave entre
+reinícios do mesmo ambiente.
 
 Com a conexão do operador no shell, o comando `pnpm identity:provision` recebe pela entrada padrão um objeto JSON
 com `email`, `name` e `password`. Ele exige modo local e PostgreSQL local,
