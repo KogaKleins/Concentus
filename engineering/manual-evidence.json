@@ -22,5 +22,11 @@
     "commit": "85994bd0e699dc60e5f8e62d0f90a26266047222",
     "reference": "docs/sessions/S03-identity.md#aceite-visual",
     "method": "Aceite humano expresso das 24 capturas finais, com quatro interfaces, três resoluções e dois modos."
+  },
+  {
+    "id": "ENG-001.18",
+    "commit": "71cb41382fc50a8f345ebdeab5c19e0254de7472",
+    "reference": "docs/sessions/S04-tenancy-authorization.md#homologação-humana",
+    "method": "Inspeção funcional da demonstração e aceite humano das interfaces como baseline funcional. O aceite da configuração completa de TOTP e da recuperação se apoia na automação. O acabamento estético será tratado na CV02."
   }
 ]

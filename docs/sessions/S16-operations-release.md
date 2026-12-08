@@ -16,6 +16,12 @@ restauração a partir de backup externo criptografado em ambiente
 autorizado. Medir o dimensionamento preferencial antes de atribuir
 capacidade operacional.
 
+Para a administração inicial, documentar a origem da conta global verificada
+que será usada no bootstrap de uma instalação vazia. Antes da implantação,
+avaliar a recuperação operacional extraordinária em caso de perda de todos os
+fatores e códigos e preservar autorização e auditoria conforme as
+[decisões da S04](S04-planning.md#bloco-2--bootstrap-mfa-e-recuperação).
+
 ## Fora do escopo
 Deploy ou release automática, dados reais, mudanças de infraestrutura não autorizadas.
 

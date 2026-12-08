@@ -11,6 +11,8 @@ import {
   useAppearance,
   type AppearanceSettings,
 } from './appearance/AppearanceControl';
+import { AdministrationRoute } from './administration/AdministrationRoute';
+import { managementDestination } from './administration/shared';
 import { Demo } from './demo/Demo';
 import { organizationId } from './demo/fixtures';
 import { Notice } from './design-system';
@@ -85,6 +87,11 @@ function Foundation({
               </RouteLink>
             )}
           </div>
+          {!missing && (
+            <p>
+              <RouteLink href="/organizacoes">Minhas organizações</RouteLink>
+            </p>
+          )}
           {import.meta.env.DEV && !missing && (
             <p>
               <RouteLink href="/design-lab">Abrir Design Lab</RouteLink>
@@ -116,6 +123,8 @@ function App() {
     identityEnabled,
   );
   const identityPath = path === '/entrar' || path === '/verificar-email' || path === '/conta';
+  const management =
+    path === '/organizacoes' || path.startsWith('/organizacoes/') || path === '/plataforma';
   const organizationKey = organizationId(url.searchParams.get('orquestra') ?? '');
   usePageFocus(
     location,
@@ -154,7 +163,19 @@ function App() {
           appearance={appearance}
         />
       ) : identityPath ? (
-        <IdentityRoute path={path} appearance={appearance} identity={identity} />
+        <IdentityRoute
+          path={path}
+          appearance={appearance}
+          identity={identity}
+          destination={managementDestination(url.search)}
+        />
+      ) : management ? (
+        <AdministrationRoute
+          path={path}
+          query={url.searchParams}
+          identity={identity}
+          appearance={appearance}
+        />
       ) : (
         <Foundation
           missing={path !== '/'}

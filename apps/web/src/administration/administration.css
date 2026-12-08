@@ -1,0 +1,67 @@
+.management-main {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.management-main .identity-section {
+  min-inline-size: 0;
+}
+
+.management-main .organization-icon {
+  display: inline-grid;
+  position: static;
+  flex: none;
+  inline-size: var(--space-8);
+  block-size: var(--space-8);
+}
+
+.management-form {
+  max-inline-size: 38rem;
+}
+
+.management-main h2 {
+  margin-block-end: var(--space-3);
+}
+
+.management-main summary {
+  cursor: pointer;
+  margin-block-end: var(--space-2);
+}
+
+.management-main td > .ds-button {
+  margin-block-start: var(--space-2);
+}
+
+.management-organizations {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+}
+
+.management-organization {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.management-organization:hover {
+  background: var(--muted);
+}
+
+.management-pager {
+  margin-block-start: var(--space-4);
+}
+
+.management-codes {
+  display: grid;
+  gap: var(--space-2);
+  list-style: disc inside;
+  overflow-wrap: anywhere;
+  margin-block: var(--space-4);
+}

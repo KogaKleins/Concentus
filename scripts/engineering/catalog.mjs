@@ -200,6 +200,7 @@ const sources = [
   },
   { session: 'S02', file: 'S02-criteria.md' },
   { session: 'S03', file: 'S03-criteria.md' },
+  { session: 'S04', file: 'S04-criteria.md' },
 ];
 
 export async function criteriaFromContracts() {
@@ -215,7 +216,7 @@ export async function criteriaFromContracts() {
         id,
         session,
         description: text.trim(),
-        manual: ['ENG-001.9', 'ENG-001.12', 'ENG-002.4', 'ID-001.7'].includes(id),
+        manual: ['ENG-001.9', 'ENG-001.12', 'ENG-002.4', 'ID-001.7', 'ENG-001.18'].includes(id),
       });
       if (approved)
         evidence.push({

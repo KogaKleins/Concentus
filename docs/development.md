@@ -7,6 +7,14 @@ O roteiro (roadmap.md) é a ordem oficial. Um contrato por sessão; detalhamento
 Git: commits pequenos e verificáveis; main direta ou branch/PR a critério da tarefa. Agentes podem editar, commitar e integrar na main dentro do escopo autorizado após verificações aplicáveis e revisões críticas exigidas. PR e proteção da main são opcionais, não são pré-requisitos de nenhuma sessão. Não usar force push, apagar branches/histórico ou sobrescrever mudanças concorrentes. S02 configura CI em push e PR; checks são critérios de qualidade, não exigência de ruleset. Se proteção for adotada futuramente, registrar seu estado real e respeitá-la. Homologação humana de sessão, decisões estruturais, revisão de arquivos sensíveis e autorização de release/deploy permanecem obrigatórias. CI sem credenciais de produção, permissões mínimas; workflows, instruções, testes de aceite, políticas, dependências e migrações sensíveis requerem revisão explícita. O agente não altera seus mecanismos de verificação para obter sucesso. Nenhum deploy automático inicial.
 
 ## Autonomia delimitada
+
+Dimensionar cada solução de forma proporcional à complexidade, ao risco, à
+necessidade concreta e à capacidade de manutenção do projeto. Priorizar
+mecanismos consolidados e reutilizar os existentes quando forem suficientes.
+Justificar a adoção de novos controles pelo risco que mitigam ou pelo requisito
+que atendem. Toda solução deve cumprir os requisitos homologados de isolamento,
+autorização e segurança.
+
 O agente pode decidir detalhes reversíveis de baixo risco: versões estáveis compatíveis, estrutura de arquivos, nomes internos, componentes, utilitários, pequenos ajustes de tooling, e dependências auxiliares estritamente necessárias (por exemplo, roteamento React e ícones), sem adicionar framework concorrente. Verificar licença compatível, manutenção, vulnerabilidades conhecidas, custo e necessidade; registrar justificativa e lockfile. Não instalar globalmente, elevar privilégios, conceder acesso externo, introduzir SaaS/custo, mudar arquitetura, dados/contratos públicos, política de negócio, segurança, retenção, gates ou escopo sem autorização. Se houver dúvida material, agrupar perguntas num checkpoint único antes da parte afetada, avançando o restante seguro. Decisão de baixo risco não exige rodada adicional; decisões estruturais são aprovadas pelo humano e registradas no documento vigente ou contrato correspondente.
 
 ## Demonstração e uso real
