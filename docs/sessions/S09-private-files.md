@@ -9,6 +9,8 @@ Leia ../../AGENTS.md, ../roadmap.md e as referências abaixo. Critérios são m�
 
 Escolher implementação S3 compatível com aprovação humana; upload individual, metadados, chaves opacas, limites, allowlist, detecção tipo real, quarentena, antimalware e acesso privado; UI de upload, progresso, retry seguro, preview suportado e falhas. Material separado de versão imutável e blob, ponteiro vigente inicial; acesso técnico apenas a gestores autorizados no escopo antes de S10, sem acesso musical e sem histórico de versões ainda. Introduzir corpus sintético/licenciado conforme testing.md, com manifesto e hashes. Se processamento exigir jobs, introduzir aqui pg-boss/worker ou outbox aprovado, reutilizável em S14. Definir formatos/tamanhos/limites de upload, download e retenção técnica conforme política aprovada. Registrar métricas de upload/processamento e limites.
 
+Por CV02-D27/D44, implementar também fotografia de perfil pessoal após a infraestrutura segura de arquivos. O objeto pertence à conta global, não a tenant artificial. Antes do código, decidir com o responsável propriedade, autorização, visibilidade, privacidade, limites, validação e processamento de imagem, substituição/remoção, retenção e critérios atômicos positivos/negativos (incluindo acesso entre contas e falha de processamento). Reutilizar mecanismos seguros sem relaxar isolamento institucional. Integrar ao avatar da CV02. S15 valida a experiência; R05 verifica disponibilidade antes da V1. Sem chat ou perfil comunitário antecipado.
+
 ## Fora do escopo
 Upload em lote/versões (S11), distribuição completa (S10), provedor de produção sem aprovação.
 

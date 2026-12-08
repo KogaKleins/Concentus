@@ -72,3 +72,7 @@ assinaturas verticais e do símbolo isolado claro bicolor ficam como
 pendência leve de completude, sem bloquear o aceite. Os ativos existentes
 e o favicon compõem a referência visual aprovada. Veja o
 [registro da homologação](sessions/S01-CV-design-system.md#homologação-humana).
+
+## Evolução aprovada — CV02
+
+O [contrato CV02](sessions/CV02-design-system.md), [decisões](sessions/CV02-decisions.md) e [matriz](sessions/CV02-criteria.md) definem a evolução para Design System 2.0 / Ateliê V16. Até homologação da implementação, a baseline histórica permanece registrada; durante CV02 prevalece o contrato no escopo de sucessão explicitamente autorizado. Após aceite, atualizar este documento para refletir a baseline vigente, sem apagar o histórico. Marca revisão 03 em [cv02](design-system/cv02/README.md).
