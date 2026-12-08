@@ -9,6 +9,8 @@ Leia ../../AGENTS.md, ../roadmap.md e as referências abaixo. Critérios são m�
 
 Refinar design homologado, responsividade, navegação, componentes, estados, visualizador de partituras, acessibilidade WCAG 2.2 AA como objetivo, revisão de claro/escuro/system já disponíveis desde S01 e da consistência de tokens/paletas, PWA instalável com cache somente estático; revisar uso real mobile/tablet/desktop e feedback autorizado. Percorrer demonstração integrada com maestro e músico, revisar pesquisa/filtros/paginação, estados, mensagens, progresso, prevenção de duplicidade e retry; verificar que não existem controles essenciais sem implementação.
 
+Validar fotografia de perfil implementada na S09 (CV02-D27/D44): inclusão, apresentação/fallback, alteração e remoção conforme contrato S09, privacidade, uso em diferentes dimensões e temas. Não criar novo recurso nesta sessão.
+
 ## Fora do escopo
 Redesenhar identidade sem aprovação, offline privado, app nativo, funcionalidades novas.
 

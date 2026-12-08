@@ -3,8 +3,10 @@
 ## Finalidade
 Centralizar organização de músicos, acervo, distribuição musical e comunicação. Um músico encontra sua partitura vigente sem procurar em conversas; um gestor prepara partes e acompanha faltantes. Mobile-first no consumo e desktop para operações complexas. Identidade estrutural única, contexto por nome e monograma, direção instrumental e contemporânea (B). Claro, escuro e sistema são preferências individuais. Na S04, o administrador da organização escolhe um dos três presets homologados, Concentus, Alto ou OSSA, e a organização guarda o identificador selecionado. Concentus é o padrão. Editor de paletas, logotipos institucionais próprios e white-label completo ficam fora da V1 inicial.
 
+A [CV02](sessions/CV02-design-system.md) define a evolução para Ateliê/DS 2.0, com experiência adaptativa por capacidades contextuais (consumo e gestão), não por tipos rígidos de usuário. A baseline anterior permanece vigente até homologação da implementação.
+
 ## Escopo aprovado
-- Identidade: conta global, autenticação, recuperação, convites, vínculos independentes.
+- Identidade: conta global, autenticação, recuperação, convites, vínculos independentes e fotografia de perfil pessoal antes da V1 (S09; validação S15).
 - Organização: organizações isoladas, membros, naipes, instrumentos, vozes, grupos permanentes/temporários, cargos e lideranças.
 - Acervo: bibliotecas, pastas opcionais, obras, materiais (inclusive independentes) e arquivos privados; versões retidas.
 - Distribuição: públicos segmentados, planos musicais opcionais, atribuições padrão e por obra, publicação e upload em lote com sugestões determinísticas revisáveis.
