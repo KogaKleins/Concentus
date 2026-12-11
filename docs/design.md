@@ -21,6 +21,9 @@ Toda alteração visual exige execução real, interação, inspeção de captur
 
 As referências aprovadas estão nos [tokens semânticos](../apps/web/src/appearance/tokens.css), nos [componentes da galeria](../apps/web/src/demo/Demo.tsx) e no [seletor de aparência](../apps/web/src/appearance/AppearanceControl.tsx). Cada sessão implementa e testa ambos os modos desde sua primeira tela. S15 revisa consistência e acessibilidade, não introduz dark pela primeira vez.
 
+## Transição CV02 — Design System 2.0
+A [especificação consolidada CV02](sessions/CV02-design-system-2.md) registra a direção artística e as 39 decisões humanas aprovadas em 10/12/2026. A [referência Ateliê v16](design-system/referencias/cv02-atelie/README.md) é visual e não funcional. A implementação ainda não foi autorizada; o Design System 1.0 descrito abaixo continua sendo a baseline técnica vigente até integração e homologação da CV02. Para o retorno do agente, seguir [CV02-retorno-agente](sessions/CV02-retorno-agente.md). Conflitos entre baseline e direção futura devem ser explicitados no plano; não alterar regras funcionais ou de segurança.
+
 ## Complemento visual — Design System 1.0
 
 A referência v02 de marca e iconografia e a paleta OSSA (preto/dourado) foram aprovadas pelo responsável. A direção B, fontes Instrument Sans/Instrument Serif e paletas Concentus/Alto permanecem vigentes. OSSA é um terceiro preset, claro/escuro/system, sem editor institucional antecipado. A marca é própria, com versões vetoriais em [brand](../apps/web/src/design-system/brand); seu dourado é parte da identidade, não autorização para colorir a interface inteira. Use versão adequada à superfície; não usar AudioLines ou outro ícone stock como marca. Favicon próprio; ícones PWA completos serão integrados em S15.

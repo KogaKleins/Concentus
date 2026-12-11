@@ -12,6 +12,9 @@
 ## Checkpoint visual anterior à S02
 A S01 permanece homologada. O [complemento S01-CV](sessions/S01-CV-design-system.md) consolida a identidade, os tokens, os componentes e o Design Lab e serviu de referência para a S02.
 
+## Checkpoint visual posterior à S04 — CV02
+A S04 permanece homologada. Antes da S05, executar a [CV02 — Design System 2.0](sessions/CV02-design-system-2.md). As 39 deliberações foram aprovadas pelo responsável em 10/12/2026 (38 integrais, D05.2 com ressalva). O primeiro retorno está autorizado **somente para auditoria e planejamento** conforme o [contrato de retorno](sessions/CV02-retorno-agente.md). Não iniciar implementação ou S05 sem autorização humana posterior. A CV02 é complemento visual, não uma nova sessão S numerada nem auditoria formal R; preserva os 21 marcos originais.
+
 ## Ordem e modelo exatos
 
 | ID | Marco | Objetivo | Modelo recomendado | Estado |
@@ -21,6 +24,7 @@ A S01 permanece homologada. O [complemento S01-CV](sessions/S01-CV-design-system
 | [R01](sessions/R01-foundation-review.md) | 0.1.0 | Auditoria da fundação | GPT-6.2 Sol Extra | Homologada |
 | [S03](sessions/S03-identity.md) | 0.2.0 | Identidade e autenticação | GPT-6.2 Sol Extra | Homologada |
 | [S04](sessions/S04-tenancy-authorization.md) | 0.3.0 | Multi-tenancy, RBAC e administração | GPT-6.2 Sol Extra | Homologada |
+| [CV02](sessions/CV02-design-system-2.md) | Complemento visual pós-S04 | Design System 2.0; primeiro retorno diagnóstico | GPT-6.2 Sol Extra | Deliberações aprovadas; auditoria/planejamento autorizados; implementação não autorizada |
 | [S05](sessions/S05-members.md) | 0.3.0 | Membros, convites e recuperação | GPT-6.2 Sol Alto | Planejada |
 | [R02](sessions/R02-identity-security-review.md) | 0.3.0 | Auditoria de identidade e isolamento | GPT-6.2 Astra Médio | Planejada |
 | [S06](sessions/S06-musical-structure.md) | 0.4.0 | Estrutura musical | GPT-6.2 Sol Alto | Planejada |
@@ -111,7 +115,7 @@ critérios, as evidências de CI e a referência histórica à decisão sobre Ca
 [registro da S04](sessions/S04-tenancy-authorization.md#homologação-humana)
 documenta o aceite das interfaces como baseline funcional, os limites da
 verificação manual de TOTP e recuperação e as evidências automatizadas.
-A próxima atividade definida pelo responsável é a CV02, com escopo a definir.
+A próxima atividade definida pelo responsável é a CV02. O escopo visual foi aprovado em 10/12/2026; consulte o checkpoint acima. A homologação da implementação e a autorização da S05 permanecem pendentes.
 
 ## Definition of Done — versão 1.0
 R05 só recomenda lançamento quando:

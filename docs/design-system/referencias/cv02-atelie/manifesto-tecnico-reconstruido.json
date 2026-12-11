@@ -1,0 +1,57 @@
+{
+  "estado": "reconstruído do HTML; não é o manifesto original; verificar identificação semântica e licenças antes da integração",
+  "html_sha256": "e7fb710d319dfac254e842d1549e6fe67edc27c63b96a2d9e6a12bfe5f844b3d",
+  "assets": [
+    {
+      "id": "concert",
+      "sha256": "68df5757b9b1b9f8117911abb31d5bf6dec601c8b966b5543db7dfe2ccfbe842",
+      "bytes": 42884,
+      "width": 1280,
+      "height": 640,
+      "origem": "HTML Ateliê v16; origem fotográfica/licença não verificadas",
+      "status": "provisório",
+      "finalidade_candidata": "login e identidade editorial"
+    },
+    {
+      "id": "community",
+      "sha256": "9e9c45bc060c518edb8c43f573229798c1236f9aa858ac69c4a6dae098d55450",
+      "bytes": 34872,
+      "width": 960,
+      "height": 540,
+      "origem": "HTML Ateliê v16; origem fotográfica/licença não verificadas",
+      "status": "provisório",
+      "finalidade_candidata": "conteúdo comunitário futuro"
+    },
+    {
+      "id": "score",
+      "sha256": "22e15528f30e7d87dd0b8fb39a7dbf4a60fa00b1fcc5f34f0e8ade72b6a06e5b",
+      "bytes": 67090,
+      "width": 1280,
+      "height": 720,
+      "origem": "HTML Ateliê v16; origem fotográfica/licença não verificadas",
+      "status": "provisório",
+      "finalidade_candidata": "ensaio real quando disponível"
+    },
+    {
+      "id": "stand",
+      "sha256": "c233431e822f180b6f659eebf4f2a01a2d0fedb55d95e8fb67bae1cfe148ad61",
+      "bytes": 29202,
+      "width": 800,
+      "height": 400,
+      "origem": "HTML Ateliê v16; origem fotográfica/licença não verificadas",
+      "status": "provisório",
+      "finalidade_candidata": "apoio editorial a ensaios e acervo"
+    },
+    {
+      "id": "brass",
+      "sha256": "5f30fe986857c3f45cb3468ac9b5c0b873ed6f3227fd3c7b0655e612dcda5180",
+      "bytes": 53600,
+      "width": 1120,
+      "height": 630,
+      "origem": "HTML Ateliê v16; origem fotográfica/licença não verificadas",
+      "status": "provisório",
+      "finalidade_candidata": "cabeçalho expressivo"
+    }
+  ],
+  "total_bytes": 227648
+}

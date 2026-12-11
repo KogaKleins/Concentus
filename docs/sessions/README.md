@@ -8,6 +8,7 @@ Leia o [roteiro oficial](../roadmap.md) antes de escolher um contrato. Cada arqu
 - [R01 — Auditoria da fundação](R01-foundation-review.md) — GPT-6.2 Sol Extra
 - [S03 — Identidade e autenticação](S03-identity.md) — GPT-6.2 Sol Extra
 - [S04 — Multi-tenancy, RBAC e administração](S04-tenancy-authorization.md) — GPT-6.2 Sol Extra
+- [CV02 — Design System 2.0 (complemento visual pós-S04)](CV02-design-system-2.md) — GPT-6.2 Sol Extra; [retorno exclusivamente para auditoria e planejamento](CV02-retorno-agente.md), implementação não autorizada
 - [S05 — Membros, convites e recuperação](S05-members.md) — GPT-6.2 Sol Alto
 - [R02 — Auditoria de identidade e isolamento](R02-identity-security-review.md) — GPT-6.2 Astra Médio
 - [S06 — Estrutura musical](S06-musical-structure.md) — GPT-6.2 Sol Alto
